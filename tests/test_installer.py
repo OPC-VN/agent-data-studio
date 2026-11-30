@@ -128,6 +128,16 @@ def test_plugin_check_refuses_a_second_skill_folder(source_fixture, folder):
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="installer chạy trên Windows")
+def test_plugin_check_ignores_empty_leftover_adapter_folders(source_fixture):
+    """`git pull` sau khi gỡ adapter để lại thư mục rỗng: không phải thư mục skill thứ hai."""
+    source = source_fixture
+    for folder in (".claude/skills/pbi-model", ".agents/skills/pbi-model"):
+        (source / folder).mkdir(parents=True)
+    result = run_install(source, only_plugin=True)
+    assert result.returncode == 0, result.stdout[-1500:] + result.stderr[-1500:]
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="installer chạy trên Windows")
 def test_plugin_check_needs_skills(source_fixture):
     source = source_fixture
     shutil.rmtree(source / "skills")

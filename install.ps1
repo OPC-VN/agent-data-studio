@@ -79,7 +79,8 @@ function Test-AdsSkillLayout([string]$Root) {
         Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'SKILL.md') -PathType Leaf })
     if ($found.Count -eq 0) { return "Không thấy skill nào ở skills\<tên>\SKILL.md trong repo." }
     foreach ($extra in @('.claude\skills', '.agents\skills')) {
-        if (Test-Path -LiteralPath (Join-Path $Root $extra)) {
+        # Thư mục rỗng do `git pull` để lại sau khi gỡ adapter không tính; chỉ tính khi còn SKILL.md.
+        if (@(Get-ChildItem -LiteralPath (Join-Path $Root $extra) -Recurse -Filter 'SKILL.md' -File -ErrorAction SilentlyContinue).Count) {
             return "Có thư mục skill thứ hai $extra — skill chỉ ở skills\, host đọc qua plugin đã cài; gỡ thư mục này."
         }
     }

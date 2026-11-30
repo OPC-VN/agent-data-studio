@@ -138,7 +138,9 @@ else { Report FAIL source 'MCP entrypoint missing.' }
 if ($Hosts -contains 'codex' -or $Hosts -contains 'antigravity' -or $Hosts -contains 'claude') {
     $skillDirs = @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'skills') -Directory -ErrorAction SilentlyContinue |
         Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'SKILL.md') -PathType Leaf })
-    $extraDirs = @(@('.claude\skills', '.agents\skills') | Where-Object { Test-Path -LiteralPath (Join-Path $repoRoot $_) })
+    # Thư mục rỗng do `git pull` để lại sau khi gỡ adapter không tính; chỉ tính khi còn SKILL.md.
+    $extraDirs = @(@('.claude\skills', '.agents\skills') | Where-Object {
+        @(Get-ChildItem -LiteralPath (Join-Path $repoRoot $_) -Recurse -Filter 'SKILL.md' -File -ErrorAction SilentlyContinue).Count })
     if ($extraDirs.Count) { Report FAIL skills "Second skill folder $($extraDirs -join ', '): skills live only in skills\ and hosts read them through the installed plugin; remove it." }
     elseif ($skillDirs.Count -eq 0) { Report FAIL skills 'No skills\<name>\SKILL.md found in the checkout.' }
     else { Report PASS skills "$($skillDirs.Count) skill(s) in skills\. Hosts read them through the plugin; whether it is installed is not checked here (INSTALL.md, Cài skill qua plugin)." }

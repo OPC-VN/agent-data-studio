@@ -209,10 +209,22 @@ def test_doctor_fails_on_a_second_skill_folder(doctor_checkout, folder):
     """Chuẩn OpcOS SPR-109: skill chỉ ở skills/, host đọc qua plugin đã cài."""
     source, env = doctor_checkout
     (source / folder / "pbi-model").mkdir(parents=True)
+    (source / folder / "pbi-model" / "SKILL.md").write_text("---\nname: pbi-model\ndescription: d\n---\n", encoding="utf-8")
     _, stdout, _ = _doctor(source, env)
     lines = _lines(stdout, "skills")
     assert len(lines) == 1 and lines[0].startswith("[FAIL]"), stdout
     assert folder.split("/")[0] in lines[0], lines
+
+
+@pytest.mark.skipif(not POWERSHELL or sys.platform != "win32", reason="Windows PowerShell required")
+def test_doctor_ignores_empty_leftover_adapter_folders(doctor_checkout):
+    """`git pull` sau khi gỡ adapter để lại thư mục rỗng: không phải thư mục skill thứ hai."""
+    source, env = doctor_checkout
+    for folder in (".claude/skills/pbi-model", ".agents/skills/pbi-model"):
+        (source / folder).mkdir(parents=True)
+    _, stdout, _ = _doctor(source, env)
+    lines = _lines(stdout, "skills")
+    assert len(lines) == 1 and lines[0].startswith("[PASS]"), stdout
 
 
 @pytest.mark.skipif(not POWERSHELL or sys.platform != "win32", reason="Windows PowerShell required")
