@@ -6,6 +6,12 @@ Agent Data Studio gives AI agents a shared set of data analysis skills, scripts 
 
 **First time here?** Paste the prompt from the install section below into your AI app, or follow the [step-by-step starter guide in Vietnamese](START-HERE.md). The [installation website](docs/install/index.html) and [repository map](INDEX.md) provide more detail.
 
+## Get started in the OpcOS ecosystem
+
+Follow INSTALL.md and open the included CSV. Ask for its column names, row count and columns with missing values. Direct Power BI Desktop work requires Windows.
+
+[Detailed guide](INSTALL.md) · [Explore OpcOS](https://opc-vn.github.io/opcos/)
+
 ## Install — paste one prompt into your AI app
 
 Open Codex, Claude Code, Claude Desktop or Google Antigravity on Windows and paste the prompt below as is. The agent reads [INSTALL.md](INSTALL.md), the guide written for agents (in Vietnamese), checks the machine, **asks you first** before installing any software, then installs, runs doctor and reports every line back.

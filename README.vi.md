@@ -6,6 +6,12 @@ Agent Data Studio là bộ công cụ và hướng dẫn để làm việc với
 
 **Mới dùng lần đầu?** Dán yêu cầu ở mục cài đặt bên dưới vào ứng dụng AI của bạn, hoặc làm theo [Bắt đầu tại đây](START-HERE.md). Trang [cài đặt trên website](docs/install/index.html) trình bày từng bước; [INDEX.md](INDEX.md) là bản đồ repo.
 
+## Bắt đầu trong hệ OpcOS
+
+Mở hướng dẫn cài và bắt đầu với tệp CSV mẫu. Mở tệp CSV đi kèm. Yêu cầu liệt kê các cột, đếm dòng và chỉ ra cột nào có ô trống.
+
+[Hướng dẫn chi tiết](INSTALL.md) · [Tìm hiểu hệ OpcOS](https://opc-vn.github.io/opcos/)
+
 ## Cài đặt — dán một yêu cầu vào ứng dụng AI của bạn
 
 Mở Codex, Claude Code, Claude Desktop hoặc Google Antigravity trên Windows rồi dán nguyên văn yêu cầu dưới đây. Agent đọc [INSTALL.md](INSTALL.md) — hướng dẫn dành cho agent — rồi kiểm tra máy, **hỏi bạn trước** khi cài thêm phần mềm, cài, chạy doctor và báo lại từng dòng.
