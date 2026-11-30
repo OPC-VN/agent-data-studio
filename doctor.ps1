@@ -134,12 +134,14 @@ if ($Preflight) {
 
 if (Test-Path -LiteralPath $server -PathType Leaf) { Report PASS source 'MCP entrypoint exists.' }
 else { Report FAIL source 'MCP entrypoint missing.' }
-$adapterPaths = @()
-if ($Hosts -contains 'codex' -or $Hosts -contains 'antigravity') { $adapterPaths += '.agents\skills' }
-if ($Hosts -contains 'claude') { $adapterPaths += '.claude\skills' }
-foreach ($relative in $adapterPaths) {
-    if (Test-Path -LiteralPath (Join-Path $repoRoot $relative) -PathType Container) { Report PASS adapter "$relative exists." }
-    else { Report FAIL adapter "$relative missing." }
+# Chuẩn OpcOS (SPR-109): skill chỉ ở skills\<tên>\SKILL.md, host đọc qua plugin đã cài; Claude Desktop không nạp skill.
+if ($Hosts -contains 'codex' -or $Hosts -contains 'antigravity' -or $Hosts -contains 'claude') {
+    $skillDirs = @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'skills') -Directory -ErrorAction SilentlyContinue |
+        Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'SKILL.md') -PathType Leaf })
+    $extraDirs = @(@('.claude\skills', '.agents\skills') | Where-Object { Test-Path -LiteralPath (Join-Path $repoRoot $_) })
+    if ($extraDirs.Count) { Report FAIL skills "Second skill folder $($extraDirs -join ', '): skills live only in skills\ and hosts read them through the installed plugin; remove it." }
+    elseif ($skillDirs.Count -eq 0) { Report FAIL skills 'No skills\<name>\SKILL.md found in the checkout.' }
+    else { Report PASS skills "$($skillDirs.Count) skill(s) in skills\. Hosts read them through the plugin; whether it is installed is not checked here (INSTALL.md, Cài skill qua plugin)." }
 }
 $station = Join-Path $repoRoot 'workspace'
 $binding = Join-Path $repoRoot '.ads-binding.json'

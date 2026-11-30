@@ -18,7 +18,7 @@ Nếu người dùng đã nêu việc cụ thể, trả lời thẳng quy trình
 | Muốn tìm kinh nghiệm cũ | `pbi-recall` |
 | Muốn phát hành lên Service/Fabric | `pbi-publish` sau khi người dùng yêu cầu rõ; kiểm năng lực và quyền thực tế của host trước khi thao tác |
 
-Các tệp lệnh `/pbi-*` trong `commands/` là nguồn hướng dẫn. Dùng cú pháp slash chỉ khi host hiện tại thực sự nhận lệnh đó; nếu không, yêu cầu bằng ngôn ngữ tự nhiên, ví dụ “chạy quy trình pbi-new theo repo này”. Adapter project-local cần được kiểm trên từng host, chưa coi là đã nghiệm thu chỉ vì tệp tồn tại.
+Các tệp lệnh `/pbi-*` trong `commands/` là nguồn hướng dẫn. Dùng cú pháp slash chỉ khi host hiện tại thực sự nhận lệnh đó; nếu không, yêu cầu bằng ngôn ngữ tự nhiên, ví dụ “chạy quy trình pbi-new theo repo này”. Claude nạp lệnh qua plugin; Codex và Antigravity không nạp `commands/`, quy trình đi qua skill `pbi-knowledge`. Việc nạp cần được kiểm trên từng host, chưa coi là đã nghiệm thu chỉ vì đã cài.
 
 Khi MCP đã bật, gọi `knowledge_status` và `list_templates` để báo trạng thái thật. Nếu tool chưa có, nói rõ giới hạn hiện tại và tiếp tục với bước chỉ cần file/CSV. Công cụ Microsoft MCP là tích hợp riêng; không mặc định có sẵn hoặc tự kế thừa chính sách an toàn dữ liệu của studio.
 

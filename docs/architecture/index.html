@@ -126,7 +126,7 @@
     <figure class="arch-diagram reveal" tabindex="0" role="group" aria-label="Sơ đồ tổng thể, cuộn ngang được trên màn hẹp">
       <svg class="wide" viewBox="0 0 960 560" role="img" aria-labelledby="arch-t arch-d" xmlns="http://www.w3.org/2000/svg">
         <title id="arch-t">Sơ đồ tổng thể Agent Data Studio</title>
-        <desc id="arch-d">Bốn host gọi MCP server qua stdio. MCP server gồm shim mcp_server_powerbi.py, package powerbi_agent với 16 công cụ và lớp policy cho truy vấn DAX. Server nối tới Power BI Desktop qua ADOMD.NET, Power BI Service qua REST (chưa nghiệm thu) và file .pbip. Host đọc skill, lệnh, agent từ repo qua adapter. Server ghi hồ sơ, audit vào trạm dữ liệu. MCP của Microsoft là tuỳ chọn, chạy song song và không đi qua policy.</desc>
+        <desc id="arch-d">Bốn host gọi MCP server qua stdio. MCP server gồm shim mcp_server_powerbi.py, package powerbi_agent với 16 công cụ và lớp policy cho truy vấn DAX. Server nối tới Power BI Desktop qua ADOMD.NET, Power BI Service qua REST (chưa nghiệm thu) và file .pbip. Host đọc skill, lệnh, agent qua plugin đã cài, nguồn là repo. Server ghi hồ sơ, audit vào trạm dữ liệu. MCP của Microsoft là tuỳ chọn, chạy song song và không đi qua policy.</desc>
         <defs>
           <marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
           <marker id="ah1m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-mute" d="M0 0L10 5L0 10z"/></marker>
@@ -174,10 +174,10 @@
         <text x="150" y="386" text-anchor="middle" class="t-b" font-size="13">Repo: skills/ · commands/ · agents/</text>
         <text x="150" y="410" text-anchor="middle" font-size="12.5" class="t-mute">9 skill · 8 lệnh · 2 agent</text>
         <text x="150" y="432" text-anchor="middle" font-size="12.5" class="t-mute">nguồn sự thật duy nhất</text>
-        <text x="150" y="458" text-anchor="middle" font-size="12" class="t-mono t-mute">.claude/skills/ · .agents/skills/</text>
-        <text x="150" y="478" text-anchor="middle" font-size="11.5" class="t-mute">adapter host đọc</text>
+        <text x="150" y="458" text-anchor="middle" font-size="12" class="t-mono t-mute">plugin agent-data-studio</text>
+        <text x="150" y="478" text-anchor="middle" font-size="11.5" class="t-mute">host đọc skills/ qua plugin</text>
         <line class="ln-mute" x1="120" y1="360" x2="120" y2="296" marker-end="url(#ah1m)"/>
-        <text x="128" y="334" font-size="12" class="t-mute">đọc qua adapter</text>
+        <text x="128" y="334" font-size="12" class="t-mute">đọc qua plugin</text>
         <!-- Station -->
         <rect class="n" x="320" y="360" width="310" height="140" rx="12"/>
         <text x="475" y="386" text-anchor="middle" class="t-b" font-size="14">Trạm dữ liệu (ngoài Git)</text>
@@ -206,12 +206,12 @@
       <table class="tbl">
         <thead><tr><th>Khối</th><th>Vai trò</th><th>Nằm ở đâu / giao thức</th></tr></thead>
         <tbody>
-          <tr><td class="lbl">Host</td><td>Ứng dụng AI chạy agent; gọi MCP server, đọc skill qua adapter</td><td>Claude Code · Codex · Antigravity · Claude Desktop (chỉ MCP)</td></tr>
+          <tr><td class="lbl">Host</td><td>Ứng dụng AI chạy agent; gọi MCP server, đọc skill qua plugin</td><td>Claude Code · Codex · Antigravity · Claude Desktop (chỉ MCP)</td></tr>
           <tr><td class="lbl">MCP server</td><td>16 công cụ; chính sách cho mọi truy vấn DAX</td><td><code>mcp_server_powerbi.py</code> (shim) → <code>powerbi_agent/</code>, transport stdio</td></tr>
           <tr><td class="lbl">Power BI Desktop</td><td>Truy vấn và ghi model đang mở (engine live)</td><td>ADOMD.NET / AMO-TOM → <code>localhost:&lt;port&gt;</code>, tự dò tiến trình msmdsrv</td></tr>
           <tr><td class="lbl">Power BI Service</td><td>Truy vấn dataset đã publish — <span class="tag-warn">chưa nghiệm thu</span></td><td>REST <code>executeQueries</code>, xác thực MSAL</td></tr>
           <tr><td class="lbl">File .pbip</td><td>Model dạng TMDL, report dạng PBIR; chỉ ghi trang khi file đóng</td><td>Thư mục báo cáo của người dùng</td></tr>
-          <tr><td class="lbl">skills/ · commands/ · agents/</td><td>Sổ tay, lệnh, agent chuyên trách — nguồn duy nhất</td><td>Repo; adapter <code>.claude/skills/</code>, <code>.agents/skills/</code></td></tr>
+          <tr><td class="lbl">skills/ · commands/ · agents/</td><td>Sổ tay, lệnh, agent chuyên trách — nguồn duy nhất</td><td>Repo; host đọc qua plugin đã cài</td></tr>
           <tr><td class="lbl">Trạm dữ liệu</td><td>Hồ sơ dự án, tri thức, audit, PII blocklist</td><td><code>workspace/</code> hoặc <code>ADS_DATA</code>, ngoài Git</td></tr>
           <tr><td class="lbl">powerbi-modeling-mcp</td><td>Modeling hàng loạt (tuỳ chọn); không đi qua policy của studio</td><td>Cài riêng, host gọi trực tiếp</td></tr>
         </tbody>
@@ -343,7 +343,7 @@
     <div class="sec-head reveal">
       <span class="eyebrow"><span class="dot"></span>Skill</span>
       <h2>9 skill: nguồn sự thật duy nhất ở skills/</h2>
-      <p>Adapter của từng host chỉ trỏ về đây; không chép, không cache. Sắp theo <code class="inline">chain_position</code> trong frontmatter.</p>
+      <p>Host đọc skill ở đây qua plugin đã cài; repo không có bản chép cho từng host. Sắp theo <code class="inline">chain_position</code> trong frontmatter.</p>
     </div>
     <div class="tbl-wrap reveal" tabindex="0" role="region" aria-label="Bảng 9 skill, cuộn ngang được">
       <table class="tbl">
@@ -459,12 +459,12 @@
     </div>
     <div class="tbl-wrap reveal" tabindex="0" role="region" aria-label="Bảng bốn host, cuộn ngang được">
       <table class="tbl">
-        <thead><tr><th>Host</th><th><code>-Hosts</code></th><th>File hướng dẫn</th><th>Adapter skill</th><th>Cấu hình MCP của người dùng</th></tr></thead>
+        <thead><tr><th>Host</th><th><code>-Hosts</code></th><th>File hướng dẫn</th><th>Skill</th><th>Cấu hình MCP của người dùng</th></tr></thead>
         <tbody>
-          <tr><td class="lbl">Codex (CLI, desktop)</td><td><code>codex</code></td><td><code>AGENTS.md</code></td><td><code>.agents/skills/</code></td><td><code>~/.codex/config.toml</code></td></tr>
-          <tr><td class="lbl">Claude Code</td><td><code>claude</code></td><td><code>.claude/CLAUDE.md</code> → <code>AGENTS.md</code></td><td><code>.claude/skills/</code></td><td><code>~/.claude.json</code></td></tr>
+          <tr><td class="lbl">Codex (CLI, desktop)</td><td><code>codex</code></td><td><code>AGENTS.md</code></td><td>plugin</td><td><code>~/.codex/config.toml</code></td></tr>
+          <tr><td class="lbl">Claude Code</td><td><code>claude</code></td><td><code>.claude/CLAUDE.md</code> → <code>AGENTS.md</code></td><td>plugin</td><td><code>~/.claude.json</code></td></tr>
           <tr><td class="lbl">Claude Desktop</td><td><code>claude-desktop</code></td><td>—</td><td>— (chỉ MCP)</td><td><code>%APPDATA%\Claude\claude_desktop_config.json</code></td></tr>
-          <tr><td class="lbl">Antigravity</td><td><code>antigravity</code></td><td><code>GEMINI.md</code> → <code>AGENTS.md</code></td><td><code>.agents/skills/</code></td><td><code>~/.gemini/antigravity/mcp_config.json</code></td></tr>
+          <tr><td class="lbl">Antigravity</td><td><code>antigravity</code></td><td><code>GEMINI.md</code> → <code>AGENTS.md</code></td><td>plugin (qua OpcOS)</td><td><code>~/.gemini/antigravity/mcp_config.json</code></td></tr>
         </tbody>
       </table>
     </div>
@@ -645,7 +645,7 @@
         <ol class="ig-track">
           <li class="ig-step" style="--i:1"><span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-download"/></svg><span class="ig-num">2</span></span>
             <div class="ig-body"><h4>Cài và đăng ký host</h4><span class="kbd">install.ps1 -Hosts codex,claude,…</span>
-              <p>Tạo <code class="inline">.venv</code> và <code class="inline">workspace/</code>, gộp mục MCP vào cấu hình người dùng của từng host, kiểm adapter. Không truyền <code class="inline">-Hosts</code> thì chọn <code class="inline">codex</code>.</p></div></li>
+              <p>Tạo <code class="inline">.venv</code> và <code class="inline">workspace/</code>, gộp mục MCP vào cấu hình người dùng của từng host, kiểm skill trong repo. Không truyền <code class="inline">-Hosts</code> thì chọn <code class="inline">codex</code>.</p></div></li>
         </ol>
       </li>
       <li class="ig-phase c-ok">

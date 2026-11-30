@@ -8,7 +8,7 @@
     - Dò ADOMD.NET (đa phiên bản).
     - Đăng ký MCP vào Claude Code / Codex / Antigravity, trỏ về CHÍNH thư mục này
       (merge vào cấu hình có sẵn, có backup .bak, không xoá server khác).
-    - Kiểm adapter skill trong repo để từng host đọc cùng một nguồn.
+    - Kiểm skill trong repo (chỉ ở skills/); host đọc skill qua plugin đã cài.
   Có thể đọc cấu hình đời cũ để chuyển các khoá không mật khẩu; không sao chép credential.
 
 .EXAMPLE
@@ -26,7 +26,7 @@
   Máy có OpcOS: truyền --upgrade cho `opcos-runtime ensure` để nâng venv runtime lên đúng lock hiện tại.
   Không đặt cờ này mà ensure báo RT_STALE (tệp khai sinh của repo này) thì bộ cài tự thử lại một lần với --upgrade.
 .PARAMETER Only
-  Chỉ kiểm adapter skill tại repo; không sao chép skill vào thư mục host.
+  Chỉ kiểm skill tại repo (chỉ ở skills/, không có thư mục skill thứ hai); không sao chép skill vào thư mục host.
 #>
 [CmdletBinding()]
 param(
@@ -38,7 +38,7 @@ param(
     [string]   $Only
 )
 
-# -Only plugin: chỉ kiểm adapter; không dựng trạm, config, binding hay đăng ký host.
+# -Only plugin: chỉ kiểm skill trong repo; không dựng trạm, config, binding hay đăng ký host.
 # KHÔNG overload $SkipHosts: -SkipHosts có hợp đồng riêng ("không đụng thư mục host nào"),
 # nếu dùng chung cờ thì -SkipHosts sẽ vẫn ghi skill/lệnh vào host — sai tài liệu.
 $SkipMcp    = $SkipHosts
@@ -72,6 +72,19 @@ function Step($m)  { Write-Host "`n=== $m ===" -ForegroundColor Magenta }
 # `$command, $rest = $args` làm $rest thành CHUỖI khi chỉ có một đối số -> splat tách từng ký tự:
 # `Invoke-Native $venvPy --version` chạy `python - - v e r ...` = đọc script từ stdin, treo ở console. Giữ mảng.
 function Invoke-Native { $ErrorActionPreference = 'Continue'; $command = $args[0]; $rest = @($args | Select-Object -Skip 1); & $command @rest }
+
+# Chuẩn OpcOS (SPR-109): skill chỉ ở skills/<tên>/SKILL.md, host đọc qua plugin đã cài. Trả về chuỗi lỗi, hoặc $null khi đúng.
+function Test-AdsSkillLayout([string]$Root) {
+    $found = @(Get-ChildItem -LiteralPath (Join-Path $Root 'skills') -Directory -ErrorAction SilentlyContinue |
+        Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'SKILL.md') -PathType Leaf })
+    if ($found.Count -eq 0) { return "Không thấy skill nào ở skills\<tên>\SKILL.md trong repo." }
+    foreach ($extra in @('.claude\skills', '.agents\skills')) {
+        if (Test-Path -LiteralPath (Join-Path $Root $extra)) {
+            return "Có thư mục skill thứ hai $extra — skill chỉ ở skills\, host đọc qua plugin đã cài; gỡ thư mục này."
+        }
+    }
+    return $null
+}
 
 # Ghi file UTF-8 KHÔNG BOM (an toàn cho JSON/TOML)
 function Write-Utf8NoBom([string]$Path, [string]$Text) {
@@ -120,11 +133,9 @@ if ($env:POWERBI_INSTALL_PYTHON -and -not $SkipVenv -and -not (Test-Path (Join-P
 }
 
 if ($Only -eq "plugin") {
-    $adapterScript = Join-Path $Root 'scripts\build_host_adapters.py'
-    $adapterPython = if ($env:POWERBI_INSTALL_PYTHON) { $env:POWERBI_INSTALL_PYTHON } else { 'python' }
-    Invoke-Native $adapterPython $adapterScript --check
-    if ($LASTEXITCODE -ne 0) { Err "Adapter skill lệch nguồn; chạy generator trong repo và review trước khi cài."; exit 1 }
-    Ok "Adapter skill trong repo đồng bộ. Không thay đổi trạm hay host."
+    $layoutProblem = Test-AdsSkillLayout $Root
+    if ($layoutProblem) { Err $layoutProblem; exit 1 }
+    Ok "Skill chỉ ở skills\; host đọc qua plugin đã cài. Không thay đổi trạm hay host."
     exit 0
 }
 
@@ -769,12 +780,11 @@ if ($SkipMcp) {
     if ($Hosts -contains "claude-desktop") { Register-ClaudeDesktop }
 }
 
-# ---- Bước 4: host đọc adapter trong repo; nội dung gốc chỉ ở skills/ ----
-Step "4/4 Kiểm adapter skill tại repo"
-$adapterPy = if (Test-Path $venvPy) { $venvPy } else { 'python' }
-Invoke-Native $adapterPy (Join-Path $Root 'scripts\build_host_adapters.py') --check
-if ($LASTEXITCODE -ne 0) { Err "Adapter skill lệch nguồn; chạy generator trong repo và review trước khi cài." }
-else { Ok "Adapter project-local đồng bộ với 9 skill gốc; không sao chép skill sang host." }
+# ---- Bước 4: skill chỉ ở skills/, host đọc qua plugin đã cài ----
+Step "4/4 Kiểm skill tại repo"
+$layoutProblem = Test-AdsSkillLayout $Root
+if ($layoutProblem) { Err $layoutProblem }
+else { Ok "Skill chỉ ở skills\; host đọc qua plugin đã cài, không sao chép skill sang host." }
 
 # ---- Smoke test ----
 # Không chỉ kiểm import: kiểm luôn 2 năng lực người dùng đụng vào đầu tiên (kit + Knowledge Dir),
@@ -824,6 +834,7 @@ VIỆC CẦN LÀM TIẾP — 3 bước:
   3. /pbi-help    -> agent tự liệt kê năng lực và định tuyến việc của bạn.
 
 Server tại : $Root
-Cập nhật riêng phần quy trình (không đụng venv/MCP): .\install.ps1 -Only plugin
+Skill và lệnh: cài hoặc cập nhật plugin theo INSTALL.md mục «Cài skill qua plugin»
+Kiểm riêng skill trong repo (không đụng venv/MCP): .\install.ps1 -Only plugin
 Gỡ cài     : .\uninstall.ps1
 "@ -ForegroundColor Gray

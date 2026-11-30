@@ -114,7 +114,7 @@ class TestSourceBoundary:
         "install.ps1", "uninstall.ps1", "doctor.ps1", "update.ps1", "pack.ps1", "mcp_server_powerbi.py",
     }
     ALLOWED_ROOT_DIRS = {
-        ".claude-plugin", ".codex-plugin", ".claude", ".agents", ".github", "docs", "hosts", "plugins", "powerbi_agent",
+        ".claude-plugin", ".codex-plugin", ".claude", ".github", "docs", "hosts", "plugins", "powerbi_agent",
         "report-templates", "samples", "scripts", "tests", "locks",
         "skills", "commands", "agents", "templates", "workflows", "upstream", "LICENSES",
     }

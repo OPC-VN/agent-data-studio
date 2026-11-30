@@ -4,7 +4,7 @@
 - `pbi-knowledge` — quản lý dự án và tri thức trong trạm; các tool tri thức cần MCP đang chạy.
 - Các skill Power BI còn lại — dùng theo nhu cầu và công cụ thực tế; `pbi-publish` cần quyền/đích Service hoặc Fabric được kiểm.
 
-Skill, script, reference và workflow có nguồn ở repo này. Dữ liệu dự án ở `workspace/` (basic, bị Git bỏ qua) hoặc trạm ngoài được chọn qua `ADS_DATA`; không chép skill sang trạm. Các lệnh `/pbi-*` chỉ gọi trực tiếp khi host hỗ trợ; nếu không, yêu cầu bằng ngôn ngữ tự nhiên theo tệp `commands/`. Adapter từng host cần được nghiệm thu thực tế.
+Skill, script, reference và workflow có nguồn ở repo này. Dữ liệu dự án ở `workspace/` (basic, bị Git bỏ qua) hoặc trạm ngoài được chọn qua `ADS_DATA`; không chép skill sang trạm. Các lệnh `/pbi-*` chỉ gọi trực tiếp khi host hỗ trợ; nếu không, yêu cầu bằng ngôn ngữ tự nhiên theo tệp `commands/`. Host đọc skill qua plugin đã cài; việc nạp trên từng host cần được nghiệm thu thực tế.
 
 Loại: **G** gộp nội dung studio + Microsoft · **K** chỉ nội dung studio (có thể trỏ reference Microsoft của skill khác) · **M** chỉ Microsoft.
 Reference Microsoft hiện là **bản chép nguyên văn** (v0.3.16, khoá sha256); chỉ dẫn chính trong `SKILL.md` được viết bằng tiếng Việt.

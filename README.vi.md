@@ -44,9 +44,9 @@ cd "$env:USERPROFILE\agent-data-studio"
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Hosts codex
 ```
 
-Thay `codex` bằng giá trị trong bảng. Script tạo `workspace/` ngay trong repo và gộp MCP vào cấu hình người dùng của host (ví dụ `~/.codex/config.toml`) cạnh các server sẵn có; mọi thư mục mở trong host dùng chung server của checkout này, nên mỗi máy trỏ một checkout ([giới hạn](hosts/README.md#mcp-được-đăng-ký-ở-cấu-hình-người-dùng)). Đóng và mở lại ứng dụng AI tại thư mục repo; xem [hướng dẫn từng host](hosts/README.md). Script kiểm tra adapter skill tại chỗ; mọi skill, script và quy trình gốc luôn thuộc repo.
+Thay `codex` bằng giá trị trong bảng. Script tạo `workspace/` ngay trong repo và gộp MCP vào cấu hình người dùng của host (ví dụ `~/.codex/config.toml`) cạnh các server sẵn có; mọi thư mục mở trong host dùng chung server của checkout này, nên mỗi máy trỏ một checkout ([giới hạn](hosts/README.md#mcp-được-đăng-ký-ở-cấu-hình-người-dùng)). Đóng và mở lại ứng dụng AI tại thư mục repo; xem [hướng dẫn từng host](hosts/README.md). Host đọc skill qua plugin, cài riêng theo [INSTALL.md](INSTALL.md) mục «Cài skill qua plugin»; script chỉ kiểm skill trong repo; mọi skill, script và quy trình gốc luôn thuộc repo.
 
-Sau cài, chạy `.\doctor.ps1 -Hosts <host>` trong PowerShell để kiểm tra source, adapter, môi trường Python và MCP. Doctor ghi rõ tầng nào chưa được kiểm trực tiếp. Nếu chính sách máy tổ chức chặn script, hãy nhờ IT hỗ trợ theo quy định của tổ chức. `.\update.ps1` cho xem trước bản Git; nhánh áp dụng commit đã review hiện chỉ hỗ trợ khi dependency không đổi và vẫn cần mở lại host. Xem [START-HERE.md](START-HERE.md) để cập nhật có guard và gỡ đăng ký host.
+Sau cài, chạy `.\doctor.ps1 -Hosts <host>` trong PowerShell để kiểm tra source, skill, môi trường Python và MCP. Doctor ghi rõ tầng nào chưa được kiểm trực tiếp. Nếu chính sách máy tổ chức chặn script, hãy nhờ IT hỗ trợ theo quy định của tổ chức. `.\update.ps1` cho xem trước bản Git; nhánh áp dụng commit đã review hiện chỉ hỗ trợ khi dependency không đổi và vẫn cần mở lại host. Xem [START-HERE.md](START-HERE.md) để cập nhật có guard và gỡ đăng ký host.
 
 ## Thử ngay, chưa cần Power BI
 
@@ -62,7 +62,7 @@ Truy vấn DAX đi qua policy phía server với giới hạn số dòng và nh�
 
 ## Nguồn và dữ liệu
 
-Mã nguồn được cập nhật qua Git tại repo này. Adapter `.agents/skills/` và `.claude/skills/` trỏ về `skills/`, còn script chạy từ repo. Không sửa bản copy trong cache plugin hoặc thư mục máy để thay đổi quy trình của repo. `workspace/`, `.venv/`, cấu hình thực và file đăng nhập bị loại khỏi Git. Hãy xem `git status` trước khi commit.
+Mã nguồn được cập nhật qua Git tại repo này. Host đọc `skills/` qua plugin `agent-data-studio` đã cài, repo không có bản chép thứ hai cho từng host; script chạy từ repo. Không sửa bản copy trong cache plugin hoặc thư mục máy để thay đổi quy trình của repo. `workspace/`, `.venv/`, cấu hình thực và file đăng nhập bị loại khỏi Git. Hãy xem `git status` trước khi commit.
 
 Asset mẫu của KPIM (hồ sơ bộ dữ liệu, kit `kpim-business-light`, `Project_Management.xlsx`) thuộc sở hữu của KPIM; KPIM cho phép sử dụng và phân phối cùng repo theo giấy phép MIT. Cách ghi nguồn xem [NOTICE.md](NOTICE.md).
 

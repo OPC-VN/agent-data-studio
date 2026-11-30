@@ -24,6 +24,6 @@ Nếu đầu vào chỉ là CSV, thực hiện bước 0–1 để khảo sát v
 | 7 | Publish nếu được yêu cầu | `skills/pbi-publish/SKILL.md` | Kiểm quyền, đích, kết quả triển khai, binding và refresh bằng bằng chứng của host/Service. Đường publish chưa được nghiệm thu tổng quát. |
 | 8 | Đóng dự án | `skills/pbi-knowledge/SKILL.md`, `commands/pbi-done.md`, `agents/pbi-knowledge-curator.md` | Artifact bàn giao đầy đủ theo phạm vi thực tế; bài học tái dùng được đối chiếu và lưu trong trạm. |
 
-Các tệp `commands/pbi-*.md` có thể được gọi bằng `/pbi-*` khi host nhận lệnh. Host không hỗ trợ thì yêu cầu bằng ngôn ngữ tự nhiên với tên quy trình. Tệp adapter tồn tại chưa chứng minh host đã chạy được lệnh.
+Các tệp `commands/pbi-*.md` có thể được gọi bằng `/pbi-*` khi host nhận lệnh. Host không hỗ trợ thì yêu cầu bằng ngôn ngữ tự nhiên với tên quy trình. Claude nạp lệnh từ plugin; Codex và Antigravity không nạp `commands/`, quy trình đi qua skill `pbi-knowledge`.
 
 Số không khớp thì quay lại định nghĩa chỉ số hoặc model. Visual trống hay rebind sai thì quay lại bước dựng. Thiết kế không đạt thì sửa Brief rồi kiểm trang lại. Mỗi cổng ghi bằng chứng vào `projects/<slug>/artifacts/VERIFICATION` của trạm.
