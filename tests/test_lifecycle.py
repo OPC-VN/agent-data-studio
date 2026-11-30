@@ -110,8 +110,8 @@ def test_doctor_reads_only_selected_host(tmp_path):
     (source / "mcp_server_powerbi.py").write_text("pass\n", encoding="utf-8")
     shutil.copytree(REPO / "powerbi_agent", source / "powerbi_agent",
                     ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-    (source / ".agents" / "skills").mkdir(parents=True)
-    (source / ".claude" / "skills").mkdir(parents=True)
+    (source / "skills" / "pbi-model").mkdir(parents=True)
+    (source / "skills" / "pbi-model" / "SKILL.md").write_text("---\nname: pbi-model\ndescription: d\n---\n", encoding="utf-8")
     profile = tmp_path / "profile"
     (profile / ".codex").mkdir(parents=True)
     (profile / ".claude.json").write_text('{"mcpServers": {', encoding="utf-8")

@@ -50,7 +50,7 @@ cd "$env:USERPROFILE\agent-data-studio"
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Hosts codex
 ```
 
-Replace `codex` with the value from the table. The installer prepares the ignored `workspace/` station and merges the MCP entry into the host's user-level configuration (for example `~/.codex/config.toml`) next to your other servers, so every folder you open in that host shares the server of this checkout; point each machine at one checkout ([limits, in Vietnamese](hosts/README.md#mcp-được-đăng-ký-ở-cấu-hình-người-dùng)). Restart the AI app in the repository folder; see the [host guides](hosts/README.md). The original skills, scripts and workflows run from this repository. The installer checks thin, local skill adapters instead of copying skills into global host folders.
+Replace `codex` with the value from the table. The installer prepares the ignored `workspace/` station and merges the MCP entry into the host's user-level configuration (for example `~/.codex/config.toml`) next to your other servers, so every folder you open in that host shares the server of this checkout; point each machine at one checkout ([limits, in Vietnamese](hosts/README.md#mcp-được-đăng-ký-ở-cấu-hình-người-dùng)). Restart the AI app in the repository folder; see the [host guides](hosts/README.md). The original skills, scripts and workflows run from this repository. Hosts read the skills through the plugin, which you install separately ([INSTALL.md](INSTALL.md), section «Cài skill qua plugin»); the installer checks the skills in the repository and copies nothing into global host folders.
 
 Run `.\doctor.ps1 -Hosts <host>` in PowerShell after setup. It reports source, Python and MCP registration checks, while live Power BI and host skill loading still need to be verified in the host. If your organization blocks scripts, ask IT to authorize the setup under its policy. `.\update.ps1` previews a Git update; applying a reviewed commit currently requires unchanged dependencies and ignore rules and leaves host restart pending. See [START-HERE.md](START-HERE.md) for the guarded update and uninstall steps.
 
@@ -68,7 +68,7 @@ The server applies row limits, a DAX policy and audit logging. These guard again
 
 ## Repository and local data
 
-Git updates the source in this repository. `.agents/skills/` and `.claude/skills/` are thin entry points to `skills/`; scripts run from the repository. Do not edit plugin cache copies to change this source. Git excludes `workspace/`, `.venv/`, local configuration and credentials. Check `git status` before every commit.
+Git updates the source in this repository. Hosts read `skills/` through the installed `agent-data-studio` plugin; the repository keeps no second copy for each host, and scripts run from the repository. Do not edit plugin cache copies to change this source. Git excludes `workspace/`, `.venv/`, local configuration and credentials. Check `git status` before every commit.
 
 The KPIM sample assets (dataset profiles, the `kpim-business-light` kit and `Project_Management.xlsx`) are owned by KPIM, which permits their use and distribution with this repository under the MIT license; see [NOTICE.md](NOTICE.md) for attribution.
 

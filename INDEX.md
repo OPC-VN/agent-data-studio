@@ -16,8 +16,7 @@
 |---|---|---|
 | [`powerbi_agent/`](powerbi_agent/) · [`mcp_server_powerbi.py`](mcp_server_powerbi.py) | Engine MCP và 16 công cụ | Có |
 | [`skills/`](skills/) · [`commands/`](commands/) · [`agents/`](agents/) | Nguồn gốc của skill, quy trình và agent | Có |
-| [`.agents/skills/`](.agents/skills/) · [`.claude/skills/`](.claude/skills/) | Adapter mỏng để host tìm skill trong repo | Có |
-| [`scripts/`](scripts/) · [`install.ps1`](install.ps1) | Script thực thi, cập nhật adapter và bộ cài | Có |
+| [`scripts/`](scripts/) · [`install.ps1`](install.ps1) | Script thực thi và bộ cài | Có |
 | [`INSTALL.md`](INSTALL.md) | Hướng dẫn cài dành cho AI agent và bản gốc của prompt copy-dán | Có |
 | [`hosts/`](hosts/) | Hướng dẫn đăng ký MCP cho từng ứng dụng AI | Có |
 | [`samples/`](samples/) | Dữ liệu tổng hợp cho bài thử đầu tiên | Có |

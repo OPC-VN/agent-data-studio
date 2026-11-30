@@ -28,7 +28,7 @@ NO_INSTANCE_DISCOVERY = (
 # v0.7.1 WP-C: 7 dòng `prereq` (PowerShell, ExecutionPolicy, Git, Python, ADOMD.NET, Node, az) đứng TRƯỚC
 # các dòng cũ; thứ tự/nhãn các dòng cũ giữ nguyên.
 PREREQ_AREAS = ["prereq"] * 7
-DEFAULT_AREAS = PREREQ_AREAS + ["source", "adapter", "station", "python", "import", "driver", "syntax",
+DEFAULT_AREAS = PREREQ_AREAS + ["source", "skills", "station", "python", "import", "driver", "syntax",
                                 "startup", "connection", "mcp", "host"]
 
 
@@ -43,7 +43,8 @@ def doctor_checkout(tmp_path):
     shutil.copytree(REPO / "powerbi_agent", source / "powerbi_agent",
                     ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     (source / "powerbi_agent" / "discovery.py").write_text(NO_INSTANCE_DISCOVERY, encoding="utf-8")
-    (source / ".agents" / "skills").mkdir(parents=True)
+    (source / "skills" / "pbi-model").mkdir(parents=True)
+    (source / "skills" / "pbi-model" / "SKILL.md").write_text("---\nname: pbi-model\ndescription: d\n---\n", encoding="utf-8")
     profile = tmp_path / "profile"
     profile.mkdir()
     env = os.environ.copy()
@@ -125,7 +126,7 @@ def station_checkout(doctor_checkout, tmp_path):
         handle.write(NO_CONNECT_QUERY)
     # Đủ dấu hiệu checkout để engine chọn trạm theo ADS_DATA như khi chạy thật.
     (source / "install.ps1").write_text("# checkout giả cho test\n", encoding="utf-8")
-    (source / "skills").mkdir()
+    (source / "skills").mkdir(exist_ok=True)
     station = tmp_path / "Trạm giả Đức"
     station.mkdir()
     (station / "CANARY.txt").write_text("canary\n", encoding="utf-8")
@@ -202,6 +203,26 @@ def test_doctor_accepts_agy_command_for_antigravity(doctor_checkout, tmp_path):
 
 
 # ---- v0.7.1 WP-C — nhóm `prereq` + cờ -Preflight ----
+@pytest.mark.skipif(not POWERSHELL or sys.platform != "win32", reason="Windows PowerShell required")
+@pytest.mark.parametrize("folder", [".claude/skills", ".agents/skills"])
+def test_doctor_fails_on_a_second_skill_folder(doctor_checkout, folder):
+    """Chuẩn OpcOS SPR-109: skill chỉ ở skills/, host đọc qua plugin đã cài."""
+    source, env = doctor_checkout
+    (source / folder / "pbi-model").mkdir(parents=True)
+    _, stdout, _ = _doctor(source, env)
+    lines = _lines(stdout, "skills")
+    assert len(lines) == 1 and lines[0].startswith("[FAIL]"), stdout
+    assert folder.split("/")[0] in lines[0], lines
+
+
+@pytest.mark.skipif(not POWERSHELL or sys.platform != "win32", reason="Windows PowerShell required")
+def test_doctor_passes_skills_in_one_folder(doctor_checkout):
+    source, env = doctor_checkout
+    _, stdout, _ = _doctor(source, env)
+    lines = _lines(stdout, "skills")
+    assert len(lines) == 1 and lines[0].startswith("[PASS]"), stdout
+
+
 def _lines(stdout, area):
     return [line for line in stdout.splitlines() if re.match(rf"^\[(PASS|WARN|FAIL|NOT_CHECKED)\] {area}:", line)]
 
@@ -299,7 +320,7 @@ def test_doctor_claude_desktop_reads_appdata_config_and_install_path(doctor_chec
 
     assert "[PASS] mcp: claude-desktop points to this checkout." in stdout, stdout + stderr
     assert "[PASS] host: claude-desktop app installed (claude.ai installer)" in stdout, stdout
-    assert not _lines(stdout, "adapter")  # MCP-only: không có adapter skill cho Claude Desktop
+    assert not _lines(stdout, "skills")  # MCP-only: Claude Desktop không nạp skill
     assert "[PASS] startup:" in stdout
 
     shutil.rmtree(local / "AnthropicClaude")

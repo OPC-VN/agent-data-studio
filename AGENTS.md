@@ -66,7 +66,6 @@ agent-data-studio/
 ├─ report-templates/             ▸3  kit VISUAL trang báo cáo (PBIR) cho apply_template
 │  └─ kpim-business-light/           kit mẫu, 12 block đã sanitize
 │
-├─ .agents/skills/ · .claude/skills/  adapter mỏng trỏ về skills/ gốc trong repo
 ├─ .claude-plugin/ · .codex-plugin/  manifest plugin tùy chọn
 ├─ workspace/                        trạm basic, toàn bộ bị Git bỏ qua
 ├─ install.ps1 · uninstall.ps1       cài/gỡ kết nối host; mặc định chỉ Codex
@@ -85,8 +84,8 @@ tiến trình, không đổi chính sách máy.
 
 Theo [`START-HERE.md`](START-HERE.md) và [`README.vi.md`](README.vi.md). Bộ cài chạy tại
 checkout, tạo trạm basic `workspace/` và đăng ký **host được chọn**; mặc định chỉ Codex.
-Trạm riêng phải chọn tường minh qua `ADS_DATA` trước cài. Đọc skill từ `skills/` qua adapter
-project-local, không lấy bản copy/cache làm nguồn thực thi. Sau khi cài, mở phiên host mới,
+Trạm riêng phải chọn tường minh qua `ADS_DATA` trước cài. Host đọc skill qua plugin
+`agent-data-studio` đã cài (nguồn là `skills/` của repo), không có bản chép trong repo. Sau khi cài, mở phiên host mới,
 kiểm đường source/trạm, rồi thực hành `samples/sales-demo.csv` trước khi dùng Power BI Desktop.
 
 MCP Microsoft là tích hợp tùy chọn độc lập; quyền và policy của nó không tự kế thừa policy
@@ -173,8 +172,8 @@ basic hoặc hỏi user nơi ngoài repo; (2) mọi file dự án ghi vào `proj
 
 - Python 3.11+, ruff (line 120), pytest — chạy `pytest tests -m "not integration"` + ruff trước commit.
 - `mcp_server_powerbi.py` là shim back-compat: host đăng ký file này — GIỮ bề mặt import.
-- Skill là nguồn duy nhất ở `skills/`; adapter `.agents/skills/` và `.claude/skills/`
-  chỉ dẫn host đọc nguồn này. Không sửa bản cache/plugin thay nguồn.
+- Skill là nguồn duy nhất ở `skills/`, xếp phẳng; host đọc qua plugin đã cài. Không dựng `.claude/skills/`,
+  `.agents/skills/` hay bản chép nào khác (chuẩn repo OpcOS). Không sửa bản cache/plugin thay nguồn.
 - `.ps1` phải UTF-8 **có BOM** (PowerShell 5.1 + tiếng Việt); JSON PBIR ghi UTF-8 **không BOM**.
 - KHÔNG commit: `workspace/`, `.ads-binding.json`, `.env*`, `config.env`, `policy.json`, `.venv/`, kit chứa binding nghiệp vụ thật (sanitize trước),
   schema model khách (distill ghi ra NGOÀI repo), tham chiếu máy cá nhân.
@@ -186,9 +185,9 @@ basic hoặc hỏi user nơi ngoài repo; (2) mọi file dự án ghi vào `proj
 
 | Host | File hướng dẫn | Skills | MCP config |
 |---|---|---|---|
-| Claude Code | `.claude/CLAUDE.md` (`@../AGENTS.md`) → trỏ về đây | `.claude/skills/` → `skills/` | cấu hình Claude của host |
-| Codex CLI/desktop | `AGENTS.md` (file này, native) | `.agents/skills/` → `skills/` | cấu hình Codex của host |
-| Antigravity | `GEMINI.md` → trỏ về đây | `.agents/skills/` → `skills/` | cấu hình Antigravity của host |
+| Claude Code | `.claude/CLAUDE.md` (`@../AGENTS.md`) → trỏ về đây | plugin → `skills/`; lệnh `/pbi-*` từ `commands/` | cấu hình Claude của host |
+| Codex CLI/desktop | `AGENTS.md` (file này, native) | plugin → `skills/`; quy trình `/pbi-*` qua skill `pbi-knowledge` | cấu hình Codex của host |
+| Antigravity | `GEMINI.md` → trỏ về đây | plugin cài qua OpcOS → `skills/`; quy trình qua skill `pbi-knowledge` | cấu hình Antigravity của host |
 
 ## 7. Ghi cấu hình host
 

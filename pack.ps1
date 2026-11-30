@@ -27,7 +27,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Không kiểm được Git index.' }
 if ($forced) { throw 'Git index có file bị ignore nhưng đã track; kiểm tra trước khi đóng gói.' }
 $tracked = @(& git -C $Root ls-tree -r --name-only HEAD)
 if ($LASTEXITCODE -ne 0 -or $tracked.Count -eq 0) { throw 'Không kiểm được danh sách file trong HEAD.' }
-$allowedRoots = @('.agents', '.claude', '.claude-plugin', '.codex-plugin', '.github',
+$allowedRoots = @('.claude', '.claude-plugin', '.codex-plugin', '.github',
     'LICENSES', 'agents', 'commands', 'docs', 'hosts',
     'locks', 'powerbi_agent', 'report-templates', 'samples', 'scripts', 'skills', 'templates',
     'tests', 'upstream', 'workflows')

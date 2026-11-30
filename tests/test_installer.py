@@ -20,7 +20,6 @@ def source_fixture(tmp_path):
         shutil.copy2(REPO / name, source / name)
     (source / ".env.example").write_text("POWERBI_AGGREGATE_ONLY=1\n", encoding="utf-8")
     (source / "scripts").mkdir()
-    shutil.copy2(REPO / "scripts" / "build_host_adapters.py", source / "scripts" / "build_host_adapters.py")
     shutil.copy2(REPO / "scripts" / "ads-venv.ps1", source / "scripts" / "ads-venv.ps1")
     for skill in (REPO / "skills").iterdir():
         if skill.is_dir() and (skill / "SKILL.md").exists():
@@ -33,11 +32,6 @@ def source_fixture(tmp_path):
         target = source / "commands" / command.name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text("---\ndescription: Test command.\n---\n", encoding="utf-8")
-    generated = subprocess.run(
-        [sys.executable, str(source / "scripts" / "build_host_adapters.py")],
-        capture_output=True, text=True,
-    )
-    assert generated.returncode == 0, generated.stderr
     return source
 
 
@@ -112,12 +106,35 @@ def test_forced_tracked_workspace_refused_before_write(source_fixture):
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="installer chạy trên Windows")
-def test_adapter_check_does_not_create_station(source_fixture):
+def test_plugin_check_does_not_create_station(source_fixture):
     source = source_fixture
     (source / ".ads-binding.json").write_text("{}", encoding="utf-8")
     result = run_install(source, only_plugin=True)
     assert result.returncode == 0, result.stdout[-1500:] + result.stderr[-1500:]
     assert not (source / "workspace").exists()
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="installer chạy trên Windows")
+@pytest.mark.parametrize("folder", [".claude/skills", ".agents/skills"])
+def test_plugin_check_refuses_a_second_skill_folder(source_fixture, folder):
+    """Chuẩn OpcOS SPR-109: skill chỉ ở skills/, host đọc qua plugin đã cài; không dựng lại adapter."""
+    source = source_fixture
+    adapter = source / folder / "pbi-model" / "SKILL.md"
+    adapter.parent.mkdir(parents=True)
+    adapter.write_text("---\nname: pbi-model\ndescription: x\n---\n", encoding="utf-8")
+    result = run_install(source, only_plugin=True)
+    assert result.returncode != 0, result.stdout[-1500:]
+    assert folder.replace("/", "\\") in result.stdout or folder in result.stdout, result.stdout[-1500:]
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="installer chạy trên Windows")
+def test_plugin_check_needs_skills(source_fixture):
+    source = source_fixture
+    shutil.rmtree(source / "skills")
+    result = run_install(source, only_plugin=True)
+    assert result.returncode != 0, result.stdout[-1500:]
+    # stdout của PowerShell 5.1 mất dấu tiếng Việt; khớp phần ASCII của đúng câu báo lỗi.
+    assert "SKILL.md trong repo." in result.stdout, result.stdout[-1500:]
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="installer chạy trên Windows")

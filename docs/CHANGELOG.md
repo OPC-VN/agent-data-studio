@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.0 — 2026-11-30 — Skill chỉ ở một nơi, đọc qua plugin
+
+- **Đổi cách host thấy skill:** gỡ adapter `.claude/skills/` và `.agents/skills/`; skill chỉ nằm ở `skills/` và
+  Claude Code, Codex, Antigravity đọc qua plugin đã cài. Mở repo mà chưa cài plugin thì host không thấy skill —
+  cài theo `INSTALL.md` mục «Cài skill qua plugin». Mở repo khi đã cài plugin hết thấy mỗi skill hai lần.
+- Lệnh `/pbi-*` chỉ Claude nạp từ plugin; Codex và Antigravity đi qua skill `pbi-knowledge`.
+- `install.ps1 -Only plugin` và bước 4/4 kiểm skill trong repo thay cho kiểm adapter; `doctor.ps1` có mục `skills`
+  thay mục `adapter`, báo FAIL khi còn thư mục skill thứ hai. Bỏ `scripts/build_host_adapters.py`.
+- Cập nhật về sau: `git pull` chưa đủ, phải cập nhật plugin (lệnh ở `INSTALL.md`).
+
 ## 0.8.1 — 2026-11-08
 
 - **Venv MCP ở runtime OpcOS** (SPR-61 TK7): `runtime/mcp`, giải phóng khi gỡ; khoá powerbi sinh lại.

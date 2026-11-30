@@ -438,7 +438,7 @@
         <ul>
           <li><b>Công cụ cho trang PBIR</b> — có thể áp dụng bố cục và gắn field khi đầu vào phù hợp; người dùng nghiệm thu bản render trong Power BI Desktop.</li>
           <li><b>Policy ở server</b> — truy vấn qua công cụ DAX của repo được kiểm tra và ghi nhật ký; vẫn cần quyền truy cập phù hợp ở nguồn dữ liệu.</li>
-          <li><b>Một source cho bốn host</b> — repo có adapter skill cho Codex, Claude Code và Antigravity; tab chat của Claude Desktop chỉ nhận công cụ MCP. Cần kiểm tra việc nạp skill và MCP trên từng host sau cài đặt.</li>
+          <li><b>Một source cho bốn host</b> — Codex, Claude Code và Antigravity đọc skill qua plugin đã cài; tab chat của Claude Desktop chỉ nhận công cụ MCP. Cần kiểm tra việc nạp skill và MCP trên từng host sau cài đặt.</li>
           <li><b>Có dữ liệu mẫu để thử</b> — bắt đầu từ CSV đi kèm trước khi kết nối với báo cáo Power BI của bạn.</li>
           <li><b>Tài liệu dự án cùng trạm</b> — ghi chú, quyết định và kết quả được lưu để bạn và AI tra lại khi cần.</li>
         </ul>
@@ -467,7 +467,7 @@
     </div>
     <div class="layers reveal">
       <div class="layer"><span class="lnum">SOURCE</span><div><h3>skills/ · powerbi_agent/ · scripts/</h3><p>Kỹ năng, engine, công cụ cài và kiểm tra. Bốn host cùng dùng source này; Claude Desktop (tab chat) chỉ dùng phần MCP.</p></div></div>
-      <div class="layer"><span class="lnum">HOST</span><div><h3>.agents/skills/ · .claude/skills/</h3><p>Adapter cho Codex, Antigravity và Claude Code; Claude Desktop không nạp skill. Xác nhận khả năng nạp trong từng host sau cài.</p></div></div>
+      <div class="layer"><span class="lnum">HOST</span><div><h3>plugin agent-data-studio</h3><p>Codex, Antigravity và Claude Code đọc skill trong skills/ qua plugin đã cài; Claude Desktop không nạp skill. Xác nhận khả năng nạp trong từng host sau cài.</p></div></div>
       <div class="layer"><span class="lnum">WORK</span><div><h3>workspace/projects/ · knowledge/ · outputs/</h3><p>Nơi lưu dữ liệu công việc mặc định. Trạm riêng ngoài repo được hỗ trợ qua <code class="inline">ADS_DATA</code>.</p></div></div>
     </div>
   </div>
