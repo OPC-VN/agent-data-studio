@@ -1,6 +1,6 @@
 # docs/ — Website Agent Data Studio
 
-Thư mục này là source của website GitHub Pages tại [ducnguyen.vn/agent-data-studio](https://ducnguyen.vn/agent-data-studio/). Nội dung đang sửa trong repo chỉ xuất hiện trên website sau khi được phát hành.
+Thư mục này là source của website GitHub Pages tại [opc-os.one/sites/plugins/agent-data-studio](https://opc-os.one/sites/plugins/agent-data-studio/). Nội dung đang sửa trong repo chỉ xuất hiện trên website sau khi được phát hành.
 
 | Đường dẫn | Vai trò |
 |---|---|
