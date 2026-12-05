@@ -4,7 +4,7 @@
       "command": "${OPCOS_RUNTIME}\\mcp\\agent-data-studio\\powerbi\\Scripts\\python.exe",
       "args": ["${CLAUDE_PLUGIN_ROOT}\\mcp_server_powerbi.py"],
       "env": {
-        "ADS_DATA": "${OPCOS_WORKSPACES}\\data",
+        "ADS_DATA": "${OPCOS_WORKSPACES}\\_STUDIOS\\agent-data-studio",
         "PYTHONUNBUFFERED": "1"
       }
     }

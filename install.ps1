@@ -228,7 +228,21 @@ $stationRoot = if ($requestedStation) {
     $requestedStation
 } elseif ($priorStation) {
     $priorStation
-} else { Join-Path $Root "workspace" }
+} else {
+    try {
+        . (Join-Path $Root 'scripts\opcos-station.ps1')
+        $resolverPython = if ($SkipVenv) { $env:POWERBI_INSTALL_PYTHON }
+        $opcos = Resolve-OpcosAdsStation $Root $resolverPython
+    } catch {
+        [Console]::Error.WriteLine("WS_BAD_CONFIG: $($_.Exception.Message)")
+        exit 2
+    }
+    if ($opcos) {
+        if ($opcos.Stderr) { [Console]::Error.Write($opcos.Stderr) }
+        if ($opcos.ExitCode -ne 0) { exit $opcos.ExitCode }
+        $opcos.Path
+    } else { Join-Path $Root "workspace" }
+}
 $repoFull = [System.IO.Path]::GetFullPath($Root).TrimEnd('\')
 $workspaceFull = [System.IO.Path]::GetFullPath((Join-Path $Root "workspace")).TrimEnd('\')
 $stationRoot = [System.IO.Path]::GetFullPath($stationRoot).TrimEnd('\')

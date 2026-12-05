@@ -20,7 +20,8 @@ def source_fixture(tmp_path):
         shutil.copy2(REPO / name, source / name)
     (source / ".env.example").write_text("POWERBI_AGGREGATE_ONLY=1\n", encoding="utf-8")
     (source / "scripts").mkdir()
-    shutil.copy2(REPO / "scripts" / "ads-venv.ps1", source / "scripts" / "ads-venv.ps1")
+    for name in ("ads-venv.ps1", "opcos-station.ps1"):
+        shutil.copy2(REPO / "scripts" / name, source / "scripts" / name)
     for skill in (REPO / "skills").iterdir():
         if skill.is_dir() and (skill / "SKILL.md").exists():
             target = source / "skills" / skill.name

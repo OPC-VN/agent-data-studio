@@ -106,7 +106,8 @@ def test_doctor_reads_only_selected_host(tmp_path):
     source.mkdir()
     shutil.copy2(REPO / "doctor.ps1", source / "doctor.ps1")
     (source / "scripts").mkdir(exist_ok=True)
-    shutil.copy2(REPO / "scripts" / "ads-venv.ps1", source / "scripts" / "ads-venv.ps1")
+    for name in ("ads-venv.ps1", "opcos-station.ps1"):
+        shutil.copy2(REPO / "scripts" / name, source / "scripts" / name)
     (source / "mcp_server_powerbi.py").write_text("pass\n", encoding="utf-8")
     shutil.copytree(REPO / "powerbi_agent", source / "powerbi_agent",
                     ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
@@ -160,7 +161,8 @@ def test_update_preflights_candidate_without_changing_checkout(tmp_path):
     shutil.copy2(REPO / "update.ps1", upstream / "update.ps1")
     (upstream / "scripts").mkdir()
     shutil.copy2(REPO / "scripts" / "update_release.py", upstream / "scripts" / "update_release.py")
-    shutil.copy2(REPO / "scripts" / "ads-venv.ps1", upstream / "scripts" / "ads-venv.ps1")
+    for name in ("ads-venv.ps1", "opcos-station.ps1"):
+        shutil.copy2(REPO / "scripts" / name, upstream / "scripts" / name)
     (upstream / "powerbi_agent").mkdir()
     (upstream / "powerbi_agent" / "__init__.py").write_text("", encoding="utf-8")
     shutil.copy2(REPO / "powerbi_agent" / "_env.py", upstream / "powerbi_agent" / "_env.py")
@@ -253,7 +255,8 @@ def test_update_apply_and_failed_candidate_preserve_station(tmp_path):
     shutil.copy2(REPO / "update.ps1", upstream / "update.ps1")
     (upstream / "scripts").mkdir()
     shutil.copy2(REPO / "scripts" / "update_release.py", upstream / "scripts" / "update_release.py")
-    shutil.copy2(REPO / "scripts" / "ads-venv.ps1", upstream / "scripts" / "ads-venv.ps1")
+    for name in ("ads-venv.ps1", "opcos-station.ps1"):
+        shutil.copy2(REPO / "scripts" / name, upstream / "scripts" / name)
     (upstream / "powerbi_agent").mkdir()
     (upstream / "powerbi_agent" / "__init__.py").write_text("", encoding="utf-8")
     shutil.copy2(REPO / "powerbi_agent" / "_env.py", upstream / "powerbi_agent" / "_env.py")

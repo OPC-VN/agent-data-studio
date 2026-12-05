@@ -21,6 +21,26 @@ function Report($state, $area, $detail) {
 # PS 5.1 + Stop biến stderr của lệnh native thành lỗi dừng khi stderr bị chuyển hướng -> đánh giá bằng $LASTEXITCODE.
 function Invoke-Native { $ErrorActionPreference = 'Continue'; $command = $args[0]; $rest = @($args | Select-Object -Skip 1); & $command @rest }
 
+$binding = Join-Path $repoRoot '.ads-binding.json'
+$opcosStation = $null
+$stationWarning = $null
+if (-not $Preflight -and -not $env:ADS_DATA -and -not (Test-Path -LiteralPath $binding -PathType Leaf) -and
+    (([string]$env:OPCOS_ROOT).Trim() -or ([string]$env:OPCOS_WORKSPACES).Trim())) {
+    try {
+        . (Join-Path $repoRoot 'scripts\opcos-station.ps1')
+        $opcos = Resolve-OpcosAdsStation $repoRoot $env:POWERBI_INSTALL_PYTHON
+        $opcosStation = $opcos.Path
+        if ($opcos.ExitCode -ne 0) {
+            $stationWarning = $opcos.Stderr.Trim()
+            if ($stationWarning -notmatch '^WS_[A-Z_]+:') {
+                $stationWarning = "WS_BAD_CONFIG: OpcOS station resolver exited $($opcos.ExitCode). $stationWarning".TrimEnd()
+            }
+        } elseif ($opcos.Stderr) { [Console]::Error.Write($opcos.Stderr) }
+    } catch {
+        $stationWarning = "WS_BAD_CONFIG: $($_.Exception.Message)"
+    }
+}
+
 # Kết quả powerbi_agent.adomd.find_adomd_dlls() (JSON, cùng nguồn với engine + install.ps1) -> một câu.
 function Get-AdomdDiskSummary($info) {
     if ($null -eq $info) { return @{ Found = $null; Tabular = $null; Text = 'DLL on disk not checked.' } }
@@ -93,8 +113,10 @@ if ($prereqPython -and $prereqPython[2]) {
     Report FAIL prereq "Python $pyRange not found (tried py launcher, python, python3). Install Python 3.12: winget install --id Python.Python.3.12 -e"
 }
 $adomdProbe = @'
-import json, sys
+import json, os, sys
 sys.path.insert(0, sys.argv[1])
+if sys.argv[2:3] and sys.argv[2]:
+    os.environ['ADS_DATA'] = sys.argv[2]
 from powerbi_agent.adomd import find_adomd_dlls
 try:
     from powerbi_agent import _env
@@ -107,7 +129,7 @@ $adomdInfo = $null
 $adomdWhy = 'Python unavailable.'
 if (-not (Test-Path -LiteralPath (Join-Path $repoRoot 'powerbi_agent\adomd.py') -PathType Leaf)) { $adomdWhy = 'powerbi_agent\adomd.py missing in checkout.' }
 elseif ($prereqPython) {
-    $adomdOut = @(Invoke-Native $prereqPython[0] @($prereqPython[1]) -c $adomdProbe $repoRoot 2>$null)
+    $adomdOut = @(Invoke-Native $prereqPython[0] @($prereqPython[1]) -c $adomdProbe $repoRoot $opcosStation 2>$null)
     $adomdLine = @($adomdOut | ForEach-Object { "$_" } | Where-Object { $_.StartsWith('ADOMD_JSON ') } | Select-Object -Last 1)
     if ($LASTEXITCODE -eq 0 -and $adomdLine.Count -eq 1) {
         try { $adomdInfo = $adomdLine[0].Substring(11) | ConvertFrom-Json } catch { $adomdInfo = $null }
@@ -146,7 +168,6 @@ if ($Hosts -contains 'codex' -or $Hosts -contains 'antigravity' -or $Hosts -cont
     else { Report PASS skills "$($skillDirs.Count) skill(s) in skills\. Hosts read them through the plugin; whether it is installed is not checked here (INSTALL.md, Cài skill qua plugin)." }
 }
 $station = Join-Path $repoRoot 'workspace'
-$binding = Join-Path $repoRoot '.ads-binding.json'
 if (Test-Path -LiteralPath $binding -PathType Leaf) {
     try {
         $data = Get-Content -LiteralPath $binding -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -157,6 +178,12 @@ if (Test-Path -LiteralPath $binding -PathType Leaf) {
     } catch { Report FAIL station 'Binding malformed.' }
 } elseif ($env:ADS_DATA) {
     Report WARN station 'ADS_DATA is set but this checkout has no station binding. Run install.ps1 to confirm the existing station.'
+} elseif ($stationWarning) {
+    Report WARN station ($stationWarning -replace '\r?\n', ' ')
+} elseif ($opcosStation) {
+    if (Test-Path -LiteralPath $opcosStation -PathType Container) {
+        Report PASS station "OpcOS station exists: $opcosStation"
+    } else { Report WARN station "OpcOS station has not been created: $opcosStation" }
 } elseif (Test-Path -LiteralPath $station -PathType Container) { Report PASS station 'Basic workspace exists.' }
 else { Report WARN station 'Basic workspace has not been created.' }
 $venvPython = Join-Path (Resolve-AdsVenvRoot $repoRoot) 'Scripts\python.exe'
@@ -176,6 +203,8 @@ from pathlib import Path
 root, server, profile, selected = sys.argv[1:5]
 probe_desktop = sys.argv[5:6] == ["1"]
 appdata = sys.argv[6] if len(sys.argv) > 6 else ""
+if sys.argv[7:8] and sys.argv[7]:
+    os.environ["ADS_DATA"] = sys.argv[7]
 sys.path.insert(0, root)
 print("IMPORT_" + ("PASS" if all(importlib.util.find_spec(x) for x in ("powerbi_agent", "mcp", "pydantic", "dotenv")) else "FAIL"))
 print("DRIVER_" + ("PASS" if all(importlib.util.find_spec(x) for x in ("clr", "pyadomd")) else "WARN"))
@@ -295,7 +324,7 @@ for host, kind, relative in (
     $probeErr = [IO.Path]::ChangeExtension($probeFile, '.err')
     $proc = $null
     try {
-        $probeArgs = @($probeFile, $repoRoot, $server, [string]$env:USERPROFILE, ($Hosts -join ','), $(if ($ProbeDesktop) { '1' } else { '0' }), [string]$env:APPDATA) | ForEach-Object {
+        $probeArgs = @($probeFile, $repoRoot, $server, [string]$env:USERPROFILE, ($Hosts -join ','), $(if ($ProbeDesktop) { '1' } else { '0' }), [string]$env:APPDATA, [string]$opcosStation) | ForEach-Object {
             # Quy tắc tách tham số Windows: nhân đôi dấu \ đứng trước " hoặc ở cuối, rồi bọc trong ".
             '"' + (([string]$_ -replace '(\\*)"', '$1$1\"') -replace '(\\+)$', '$1$1') + '"'
         }

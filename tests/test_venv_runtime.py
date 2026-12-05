@@ -15,6 +15,7 @@ from pathlib import Path
 import pytest
 
 from test_installer import source_fixture  # noqa: F401 (nguồn giả dùng chung)
+from test_station_resolver import fake_opcos_station
 
 REPO = Path(__file__).resolve().parents[1]
 POWERSHELL = shutil.which("powershell") or shutil.which("pwsh")
@@ -76,8 +77,8 @@ exit 0
 
 def _clean_env(home: Path) -> dict[str, str]:
     env = os.environ.copy()
-    for name in ("OPCOS_RUNTIME", "OPCOS_ROOT", "ADS_DATA", "POWERBI_PROJECT_DIR", "POWERBI_POLICY_FILE",
-                 "POWERBI_AUDIT_DIR", "ADS_SECRETS_FILE", "POWERBI_INSTALL_PYTHON"):
+    for name in ("OPCOS_RUNTIME", "OPCOS_ROOT", "OPCOS_WORKSPACES", "ADS_DATA", "POWERBI_PROJECT_DIR",
+                 "POWERBI_POLICY_FILE", "POWERBI_AUDIT_DIR", "ADS_SECRETS_FILE", "POWERBI_INSTALL_PYTHON"):
         env.pop(name, None)
     home.mkdir(parents=True, exist_ok=True)
     env["USERPROFILE"] = str(home)
@@ -420,6 +421,7 @@ def test_cli_found_via_opcos_root_when_not_sibling_of_runtime(source_fixture):
     base = source.parent / "opcos"
     env = _clean_env(source.parent / "fakehome")
     _, _, log = _fake_opcos(base, env)
+    fake_opcos_station(base, source)
     env["OPCOS_RUNTIME"] = str(source.parent / "elsewhere" / "rt")  # R\.. không chứa system\
     env["OPCOS_ROOT"] = str(base)
     result = _ps("-File", str(source / "install.ps1"), "-SkipHosts", env=env, cwd=source)
@@ -472,7 +474,7 @@ def test_mcp_json_points_runtime():
     server = data["mcpServers"]["powerbi-mcp-bridge"]
     assert server["command"] == "${OPCOS_RUNTIME}\\mcp\\agent-data-studio\\powerbi\\Scripts\\python.exe"
     assert server["args"] == ["${CLAUDE_PLUGIN_ROOT}\\mcp_server_powerbi.py"]
-    assert server["env"] == {"ADS_DATA": "${OPCOS_WORKSPACES}\\data", "PYTHONUNBUFFERED": "1"}
+    assert server["env"] == {"ADS_DATA": "${OPCOS_WORKSPACES}\\_STUDIOS\\agent-data-studio", "PYTHONUNBUFFERED": "1"}
 
 
 # ---------------------------------------------------------------- khai báo nhu cầu
