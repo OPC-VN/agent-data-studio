@@ -1,6 +1,6 @@
 # Ghi nguồn asset KPIM
 
-Author: Nguyễn Quang Đức (Tobi) — https://ducnguyen.vn
+Author: Nguyễn Quang Đức (Tobi) — https://opc-os.one
 
 Một số tài liệu tham khảo trong `references/kpim/` được viết lại từ ý tưởng của bộ skill nội bộ `kpim-skills` của tác giả Nguyễn Quang Đức; đây là ghi công ý tưởng, không phải chép văn bản.
 

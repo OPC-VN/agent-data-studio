@@ -1,0 +1,9 @@
+{
+  "name": "Agent Data Studio",
+  "tagline": "Start with AI and data, then step by step to Power BI: install in a repo, try sample data, work with Power BI",
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "publishable": true
+}

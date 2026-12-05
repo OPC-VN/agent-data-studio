@@ -183,7 +183,7 @@ def test_retired_pages_redirect_with_fallbacks(rel, target):
     text = read(rel)
     canonical = f'<link rel="canonical" href="https://opc-os.one/sites/plugins/agent-data-studio/{target}">'
     assert canonical in text, f"{rel}: thiếu canonical tới {target}"
-    assert 'http-equiv="refresh"' not in text, (
+    assert not re.search(r"http-equiv\s*=\s*[\"']?refresh", text, re.IGNORECASE), (
         f"{rel}: không dùng meta refresh (hub OpcOS chặn); khi tắt JS dùng link bấm tay"
     )
     assert "location.replace" in text and "location.hash" in text, f"{rel}: redirect bằng JS phải giữ fragment"
