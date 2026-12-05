@@ -181,7 +181,7 @@ def test_main_pages_no_longer_link_retired_pages(rel):
 @pytest.mark.parametrize("rel,target", REDIRECTS.items())
 def test_retired_pages_redirect_with_fallbacks(rel, target):
     text = read(rel)
-    canonical = f'<link rel="canonical" href="https://ducnguyen.vn/agent-data-studio/{target}">'
+    canonical = f'<link rel="canonical" href="https://opc-os.one/sites/plugins/agent-data-studio/{target}">'
     assert canonical in text, f"{rel}: thiếu canonical tới {target}"
     assert 'http-equiv="refresh"' not in text, (
         f"{rel}: không dùng meta refresh (hub OpcOS chặn); khi tắt JS dùng link bấm tay"
