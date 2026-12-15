@@ -8,9 +8,10 @@ Agent Data Studio là bộ công cụ và hướng dẫn để làm việc với
 
 ## Bắt đầu trong hệ OpcOS
 
-Mở hướng dẫn cài và bắt đầu với tệp CSV mẫu. Mở tệp CSV đi kèm. Yêu cầu liệt kê các cột, đếm dòng và chỉ ra cột nào có ô trống.
+- **Khi cài tích hợp trong OpcOS:** Đọc và tuân thủ quy tắc OpcOS; thư mục trạm phân giải tự động qua `OPCOS_WORKSPACES` và `workspace.station.json` (`ws-resolve`), tách hẳn dữ liệu khỏi mã nguồn.
+- **Khi cài riêng lẻ (không có OpcOS):** Bỏ qua phần OpcOS, chỉ đọc và làm theo [INSTALL.md](INSTALL.md) cùng cấu trúc trạm độc lập của chính repo này.
 
-[Hướng dẫn chi tiết](INSTALL.md) · [Tìm hiểu hệ OpcOS](https://opc-vn.github.io/opcos/)
+[Hướng dẫn chi tiết](INSTALL.md) · [Vai trò hệ sinh thái](ECOSYSTEM.md) · [Tìm hiểu OpcOS](https://opc-os.one/)
 
 ## Cài đặt — dán một yêu cầu vào ứng dụng AI của bạn
 
@@ -72,10 +73,10 @@ Mã nguồn được cập nhật qua Git tại repo này. Host đọc `skills/`
 
 Asset mẫu của KPIM (hồ sơ bộ dữ liệu, kit `kpim-business-light`, `Project_Management.xlsx`) thuộc sở hữu của KPIM; KPIM cho phép sử dụng và phân phối cùng repo theo giấy phép MIT. Cách ghi nguồn xem [NOTICE.md](NOTICE.md).
 
-[Hướng dẫn cài từng host](hosts/README.md) · [Bản đồ repo](INDEX.md) · [Website](https://ducnguyen.vn/agent-data-studio/) · [Giấy phép MIT](LICENSE)
+[Hướng dẫn cài từng host](hosts/README.md) · [Bản đồ repo](INDEX.md) · [Website](https://opc-os.one/sites/plugins/agent-data-studio/) · [Giấy phép MIT](LICENSE)
 
 ## Tác giả
 
 **Nguyễn Quang Đức** (Tobi) — nhà sáng lập, CEO KPIM và đồng sáng lập COMPA Class; chuyên gia Data/AI và giảng viên công nghệ tại Việt Nam.
 
-Website: https://ducnguyen.vn · GitHub: [@ducnguyen221](https://github.com/ducnguyen221) · Liên hệ: ducnguyen.ams@gmail.com
+Website: https://opc-os.one/ · GitHub: [OPC-VN](https://github.com/OPC-VN) · Liên hệ: ducnguyen.ams@gmail.com
