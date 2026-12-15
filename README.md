@@ -72,7 +72,7 @@ Git updates the source in this repository. Hosts read `skills/` through the inst
 
 The KPIM sample assets (dataset profiles, the `kpim-business-light` kit and `Project_Management.xlsx`) are owned by KPIM, which permits their use and distribution with this repository under the MIT license; see [NOTICE.md](NOTICE.md) for attribution.
 
-[Host guides](hosts/README.md) · [Repository map](INDEX.md) · [Website](https://ducnguyen.vn/agent-data-studio/) · [MIT license](LICENSE)
+[Host guides](hosts/README.md) · [Repository map](INDEX.md) · [Website](https://opc-os.one/sites/plugins/agent-data-studio/) · [MIT license](LICENSE)
 
 ## 🤝 ACD Ecosystem Integration
 
@@ -82,4 +82,4 @@ Khai báo vai của repo trong hệ thống nhiều repo ACD (Role, Upstream, Do
 
 **Nguyễn Quang Đức** (Tobi) — founder and CEO of KPIM and co-founder of COMPA Class; Data/AI practitioner and instructor in Vietnam.
 
-Website: https://ducnguyen.vn · GitHub: [@ducnguyen221](https://github.com/ducnguyen221) · Contact: ducnguyen.ams@gmail.com
+Website: https://opc-os.one/ · GitHub: [OPC-VN](https://github.com/OPC-VN) · Contact: ducnguyen.ams@gmail.com
