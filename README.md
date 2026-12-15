@@ -8,9 +8,10 @@ Agent Data Studio gives AI agents a shared set of data analysis skills, scripts 
 
 ## Get started in the OpcOS ecosystem
 
-Follow INSTALL.md and open the included CSV. Ask for its column names, row count and columns with missing values. Direct Power BI Desktop work requires Windows.
+- **Integrated in OpcOS:** Follow OpcOS workspace rules; the working station resolves automatically via `OPCOS_WORKSPACES` and `workspace.station.json` (`ws-resolve`), keeping all working data outside the repository.
+- **Standalone (without OpcOS):** Ignore OpcOS integration and follow [INSTALL.md](INSTALL.md); runtime dependencies and station outputs stay self-contained under your own local station folder.
 
-[Detailed guide](INSTALL.md) · [Explore OpcOS](https://opc-vn.github.io/opcos/)
+[User guide](INSTALL.md) · [Ecosystem role](ECOSYSTEM.md) · [Explore OpcOS](https://opc-os.one/)
 
 ## Install — paste one prompt into your AI app
 
