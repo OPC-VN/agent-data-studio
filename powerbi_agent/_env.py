@@ -1,13 +1,18 @@
 """Hợp đồng env: config.env, credential và dữ liệu tách khỏi mã nguồn.
 
-`ADS_DATA` trỏ thư mục dữ liệu của máy. Nếu chưa đặt, basic dùng `workspace/`
-trong checkout; thư mục này bị loại hoàn toàn khỏi Git. Mã nguồn không được
-đọc dữ liệu từ thư mục package hoặc site-packages.
+Engine chọn ADS_DATA, binding của bộ cài hoặc bộ phân giải station_resolve.py.
+Chế độ basic dùng workspace/ trong checkout. Git bỏ qua toàn bộ thư mục này.
+Mã nguồn không được đọc dữ liệu từ thư mục package hoặc site-packages.
 """
 
-import os
+from __future__ import annotations
+
 import json
+import os
 import re
+import subprocess
+import sys
+from pathlib import Path
 
 _PKG_PARENT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _BINDING_FILE = os.path.join(_PKG_PARENT, ".ads-binding.json")
@@ -87,6 +92,27 @@ def _bound_data_dir() -> str | None:
     return _validated_station(data["station_root"], external_only=True)
 
 
+def _resolved_data_dir() -> str | None:
+    resolver = Path(_PKG_PARENT) / "scripts" / "station_resolve.py"
+    try:
+        result = subprocess.run(
+            [sys.executable, "-X", "utf8", "-B", str(resolver), "root"],
+            stdin=subprocess.DEVNULL, capture_output=True, encoding="utf-8",
+            env={**os.environ, "PYTHONIOENCODING": "utf-8"}, timeout=40,
+        )
+    except (OSError, UnicodeError, subprocess.TimeoutExpired) as exc:
+        raise RuntimeError(f"WS_BAD_CONFIG: Không nhận được đường dẫn trạm từ {resolver.name}: {exc}") from exc
+    error = result.stderr.strip()
+    if result.returncode == 3 and error.startswith("WS_STATION_UNSET:"):
+        return None
+    if result.returncode:
+        raise RuntimeError(error or f"WS_BAD_CONFIG: {resolver.name} thoát với mã {result.returncode}.")
+    lines = result.stdout.splitlines()
+    if len(lines) != 1 or "\x00" in lines[0] or not Path(lines[0]).is_absolute():
+        raise RuntimeError(f"WS_BAD_CONFIG: {resolver.name} phải in đúng một đường tuyệt đối tới trạm dữ liệu.")
+    return _validated_station(lines[0])
+
+
 def data_dir() -> str:
     if not all(os.path.exists(os.path.join(_PKG_PARENT, item)) for item in (
         "install.ps1", "mcp_server_powerbi.py", "skills"
@@ -103,7 +129,7 @@ def data_dir() -> str:
         ".env", "knowledge.config.json", "policy.json"
     )):
         raise RuntimeError("Phát hiện cấu hình dữ liệu đời cũ ở source; chọn ADS_DATA rồi chạy lại installer trước khi mở phiên mới.")
-    return bound or _validated_station(os.path.join(_PKG_PARENT, "workspace"))
+    return bound or _resolved_data_dir() or _validated_station(os.path.join(_PKG_PARENT, "workspace"))
 
 
 def env_file() -> str:
