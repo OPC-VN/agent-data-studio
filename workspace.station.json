@@ -1,1 +1,23 @@
-{"version": 1, "repo_key": "agent-data-studio", "station_env": "WS_AGENT_DATA_STUDIO", "area_id": "data"}
+{
+  "version": 2,
+  "repo_key": "agent-data-studio",
+  "station_env": "WS_AGENT_DATA_STUDIO",
+  "area_id": "data",
+  "station_kind": "studio",
+  "clients": false,
+  "standalone_dir": "workspace",
+  "legacy_envs": ["ADS_DATA"],
+  "slots": {
+    "audit": "audit",
+    "files": "files",
+    "kits": "kits",
+    "knowledge": "knowledge",
+    "lab": "lab",
+    "out": "out",
+    "outputs": "outputs",
+    "projects": "projects",
+    "templates": "templates",
+    "state": "state"
+  },
+  "standalone_scaffold": ["audit", "knowledge", "projects", "templates", "out"]
+}

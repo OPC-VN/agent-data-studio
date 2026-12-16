@@ -2,3 +2,6 @@
 # -text: never convert line endings, otherwise checkout on Windows changes bytes and the lock breaks.
 skills/*/references/microsoft/** -text
 LICENSES/** -text
+
+# Keep the station resolver byte-identical to the shared template on Windows too.
+scripts/station_resolve.py -text
