@@ -1,6 +1,6 @@
 ---
 name: pbi-knowledge
-description: "Knowledge workflow for data and Power BI projects. Use the ignored basic workspace or selected external ADS_DATA station; keep engine and skills in the repository. Use when: setting up project storage, recalling lessons, scanning reports, managing private kits or closing projects with /pbi-* commands. Not: discovery interviews -> data-discovery; report-page editing -> pbi-build; data queries -> pbi-analysis."
+description: "Knowledge workflow for data and Power BI projects. Store work in the resolved data station and keep engine and skills in the repository. Use when: setting up project storage, recalling lessons, scanning reports, managing private kits or closing projects with /pbi-* commands. Not: discovery interviews -> data-discovery; report-page editing -> pbi-build; data queries -> pbi-analysis."
 metadata:
   group: powerbi
   chain_position: 0
@@ -12,7 +12,7 @@ metadata:
 # pbi-knowledge — Knowledge OS (lối vào & lối ra của mọi dự án)
 
 ## Mục đích
-Giữ tri thức dự án trong **trạm dữ liệu** (`workspace/` mặc định, hoặc `ADS_DATA` ngoài repo), nạp kinh nghiệm cũ trước khi hỏi người dùng, và đóng gói bài học tái dùng khi
+Giữ tri thức dự án trong **trạm dữ liệu** do engine chọn. Thứ tự là `ADS_DATA` (biến cũ còn nhận), liên kết đã lưu, rồi bộ phân giải v2 (`WS_AGENT_DATA_STUDIO`, cấu hình cục bộ, trạm OpcOS hoặc `workspace/` cho chế độ basic). Nạp kinh nghiệm cũ trước khi hỏi người dùng và đóng gói bài học tái dùng khi
 kết thúc — để lần sau làm nhanh và đúng hơn.
 
 ## Trước / Sau trong chuỗi

@@ -1,5 +1,12 @@
 # Changelog
 
+## Chưa phát hành
+
+- `workspace.station.json` dùng hợp đồng trạm v2, khai các thư mục chức năng và giữ `workspace/` cho chế độ basic.
+- Engine và điểm vào PowerShell dùng `scripts/station_resolve.py root` để chọn trạm khi chưa có lựa chọn ưu tiên.
+  `ADS_DATA` là biến cũ còn nhận và vẫn được kiểm tra với liên kết trạm đã lưu.
+- RQ-787: bộ kiểm thử chuyển bộ nhớ đệm phân tích mô-đun của PowerShell vào thư mục tạm của pytest.
+
 ## 0.9.0 — 2026-11-30 — Skill chỉ ở một nơi, đọc qua plugin
 
 - **Đổi cách host thấy skill:** gỡ adapter `.claude/skills/` và `.agents/skills/`; skill chỉ nằm ở `skills/` và
