@@ -111,6 +111,37 @@ def test_rf5_engine_follows_station_env(checkout, tmp_path, monkeypatch):
         assert _env.data_dir() == str(station)
 
 
+def test_engine_reuses_station_resolution_during_startup(checkout, tmp_path, monkeypatch):
+    station = tmp_path / "station"
+    monkeypatch.setenv("WS_AGENT_DATA_STUDIO", str(station))
+    run = _env.subprocess.run
+    calls = []
+
+    def count_calls(*args, **kwargs):
+        calls.append(args[0])
+        return run(*args, **kwargs)
+
+    monkeypatch.setattr(_env.subprocess, "run", count_calls)
+    assert _env.env_file() == str(station / "config.env")
+    assert _env.data_dir() == str(station)
+    assert _env.secrets_file() == str(station / "secrets.env")
+    assert len(calls) == 1
+
+    moved = tmp_path / "moved station"
+    monkeypatch.setenv("WS_AGENT_DATA_STUDIO", str(moved))
+    assert _env.data_dir() == str(moved)
+    assert len(calls) == 2
+
+
+def test_engine_rejects_station_env_pointing_to_plugin_cache(checkout, tmp_path, monkeypatch):
+    cache = tmp_path / ".codex/plugins/cache/agent-data-studio/station"
+    monkeypatch.setenv("WS_AGENT_DATA_STUDIO", str(cache))
+    with pytest.raises(RuntimeError, match="WS_STATION_UNSET:.*bộ nhớ đệm"):
+        _env.data_dir()
+    assert not cache.exists()
+    assert not (checkout / "workspace").exists()
+
+
 @pytest.mark.parametrize("shell", ["pwsh", "powershell"])
 def test_rf5_powershell_follows_station_env(checkout, tmp_path, monkeypatch, shell):
     executable = shutil.which(shell)

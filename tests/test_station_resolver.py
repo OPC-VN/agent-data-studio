@@ -211,6 +211,40 @@ def test_doctor_reports_resolved_station_without_binding(station_case):
     assert not default.exists()
 
 
+def test_doctor_reports_station_with_only_station_env(station_case):
+    source, _, station, env = station_case
+    env.pop("OPCOS_ROOT")
+    env["WS_AGENT_DATA_STUDIO"] = str(station)
+    station.mkdir(parents=True)
+    (source / "workspace").mkdir()
+
+    result = _run(source, env, "doctor")
+
+    assert f"[PASS] station: OpcOS station exists: {station}" in result.stdout, result.stdout + result.stderr
+    assert "Basic workspace exists" not in result.stdout
+
+
+@pytest.mark.parametrize("entrypoint", ["doctor", "install"])
+def test_local_station_link_without_opcos_env(station_case, entrypoint):
+    source, _, station, env = station_case
+    env.pop("OPCOS_ROOT")
+    station.mkdir(parents=True)
+    _write_json(source / "studio.local.json", {"station": str(station)})
+    (source / "workspace").mkdir()
+
+    result = _run(source, env, entrypoint)
+
+    if entrypoint == "doctor":
+        assert f"[PASS] station: OpcOS station exists: {station}" in result.stdout, result.stdout + result.stderr
+        assert "Basic workspace exists" not in result.stdout
+    else:
+        assert result.returncode == 0, result.stdout + result.stderr
+        assert json.loads((source / ".ads-binding.json").read_text(encoding="utf-8")) == {
+            "station_root": str(station)
+        }
+        assert (station / "config.env").is_file()
+
+
 @pytest.mark.parametrize("missing, expected", [
     ("workspace.station.json", "WS_BAD_MANIFEST:"),
     ("system/operations/lib/ws_resolve.py", "WS_BAD_CONFIG:"),

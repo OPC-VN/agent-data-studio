@@ -3,7 +3,9 @@ function Resolve-OpcosAdsStation([string]$RepoRoot, [string]$Python) {
     $opcosRoot = ([string]$env:OPCOS_ROOT).Trim()
     $workspaces = ([string]$env:OPCOS_WORKSPACES).Trim()
     $stationEnv = ([string]$env:WS_AGENT_DATA_STUDIO).Trim()
-    if (-not $opcosRoot -and -not $workspaces -and -not $stationEnv) { return }
+    $localLink = Test-Path -LiteralPath (Join-Path $RepoRoot 'studio.local.json')
+    # Không cấu hình trạm v2: caller dùng basic, tương ứng WS_STATION_UNSET của bộ phân giải.
+    if (-not $opcosRoot -and -not $workspaces -and -not $stationEnv -and -not $localLink) { return }
 
     $resolver = Join-Path $RepoRoot 'scripts\station_resolve.py'
     if (-not (Test-Path -LiteralPath $resolver -PathType Leaf)) { throw "Station resolver not found: $resolver" }

@@ -5,6 +5,7 @@
 - `workspace.station.json` dùng hợp đồng trạm v2, khai các thư mục chức năng và giữ `workspace/` cho chế độ basic.
 - Engine và điểm vào PowerShell dùng `scripts/station_resolve.py root` để chọn trạm khi chưa có lựa chọn ưu tiên.
   `ADS_DATA` là biến cũ còn nhận và vẫn được kiểm tra với liên kết trạm đã lưu.
+- Máy có OpcOS, chưa có liên kết trạm và chưa đặt `ADS_DATA` nay dùng trạm `_STUDIOS/agent-data-studio` thay vì `workspace/` của checkout. Để tiếp tục dùng dữ liệu cũ, đặt `ADS_DATA` tới thư mục đó hoặc chạy bộ cài để xác nhận trạm đang chứa dữ liệu.
 - RQ-787: bộ kiểm thử chuyển bộ nhớ đệm phân tích mô-đun của PowerShell vào thư mục tạm của pytest.
 
 ## 0.9.0 — 2026-11-30 — Skill chỉ ở một nơi, đọc qua plugin

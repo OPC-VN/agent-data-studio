@@ -12,10 +12,12 @@ import os
 import re
 import subprocess
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 _PKG_PARENT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _BINDING_FILE = os.path.join(_PKG_PARENT, ".ads-binding.json")
+_STATION_ENV = ("WS_AGENT_DATA_STUDIO", "OPCOS_ROOT", "OPCOS_WORKSPACES")
 
 
 def _inside(path: str, root: str) -> bool:
@@ -93,24 +95,46 @@ def _bound_data_dir() -> str | None:
 
 
 def _resolved_data_dir() -> str | None:
-    resolver = Path(_PKG_PARENT) / "scripts" / "station_resolve.py"
+    root = Path(_PKG_PARENT)
+    resolver = root / "scripts" / "station_resolve.py"
+    station_env = tuple(os.environ.get(name, "") for name in _STATION_ENV)
+    link = root / "studio.local.json"
+    try:
+        link_stat = link.stat()
+        link_revision = (link_stat.st_mtime_ns, link_stat.st_size, link_stat.st_ino)
+    except FileNotFoundError:
+        link_revision = None
+    # Các checkout tối thiểu đời cũ vẫn chạy basic khi chưa cấu hình trạm v2.
+    if not any(value.strip() for value in station_env) and link_revision is None and not resolver.exists():
+        return None
+    resolved = _resolve_station(resolver, station_env, link_revision)
+    return _validated_station(resolved) if resolved is not None else None
+
+
+@lru_cache(maxsize=8)
+def _resolve_station(
+    resolver: Path, station_env: tuple[str, ...], link_revision: tuple[int, int, int] | None
+) -> str | None:
+    # Nạp cấu hình và đăng ký tool cùng dùng một kết quả phân giải trong tiến trình.
+    env = {**os.environ, **dict(zip(_STATION_ENV, station_env, strict=True)), "PYTHONIOENCODING": "utf-8"}
     try:
         result = subprocess.run(
             [sys.executable, "-X", "utf8", "-B", str(resolver), "root"],
             stdin=subprocess.DEVNULL, capture_output=True, encoding="utf-8",
-            env={**os.environ, "PYTHONIOENCODING": "utf-8"}, timeout=40,
+            env=env, timeout=40,
         )
     except (OSError, UnicodeError, subprocess.TimeoutExpired) as exc:
         raise RuntimeError(f"WS_BAD_CONFIG: Không nhận được đường dẫn trạm từ {resolver.name}: {exc}") from exc
     error = result.stderr.strip()
-    if result.returncode == 3 and error.startswith("WS_STATION_UNSET:"):
+    if (result.returncode == 3 and error.startswith("WS_STATION_UNSET:")
+            and not any(value.strip() for value in station_env) and link_revision is None):
         return None
     if result.returncode:
         raise RuntimeError(error or f"WS_BAD_CONFIG: {resolver.name} thoát với mã {result.returncode}.")
     lines = result.stdout.splitlines()
     if len(lines) != 1 or "\x00" in lines[0] or not Path(lines[0]).is_absolute():
         raise RuntimeError(f"WS_BAD_CONFIG: {resolver.name} phải in đúng một đường tuyệt đối tới trạm dữ liệu.")
-    return _validated_station(lines[0])
+    return lines[0]
 
 
 def data_dir() -> str:
