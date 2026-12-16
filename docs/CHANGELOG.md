@@ -1,6 +1,6 @@
 # Changelog
 
-## Chưa phát hành
+## 0.10.0 — 2026-12-16 — Hợp đồng trạm v2
 
 - `workspace.station.json` dùng hợp đồng trạm v2, khai các thư mục chức năng và giữ `workspace/` cho chế độ basic.
 - Engine và điểm vào PowerShell dùng `scripts/station_resolve.py root` để chọn trạm khi chưa có lựa chọn ưu tiên.
