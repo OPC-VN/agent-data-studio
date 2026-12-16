@@ -7,8 +7,11 @@
 ## 0. Ranh giới source và dữ liệu
 
 **Engine, script, skill, workflow và template public chạy từ repo này. Dữ liệu riêng
-nằm ở trạm:** `workspace/` ngay trong repo cho chế độ basic (Git bỏ qua toàn bộ), hoặc
-thư mục ngoài repo qua `ADS_DATA` cho trạm riêng. Không chép engine/skill sang trạm.
+nằm ở trạm.** Engine ưu tiên biến tương thích `ADS_DATA`, rồi liên kết do bộ cài lưu
+(`.ads-binding.json`). Nếu chưa chọn trạm, `scripts/station_resolve.py root` dùng
+tệp `workspace.station.json` v2 để phân giải `WS_AGENT_DATA_STUDIO`, cấu hình cục bộ
+hoặc trạm OpcOS. Chế độ basic dùng `workspace/` trong checkout (Git bỏ qua toàn bộ).
+Nếu `ADS_DATA` khác liên kết đã lưu, engine dừng và yêu cầu xác nhận trạm. Không chép engine/skill sang trạm.
 
 `workspace/` là dữ liệu riêng dù nằm trong checkout: không commit, đóng gói hay chia sẻ cả
 folder này. `.gitignore` không ngăn được `git add -f` hoặc file đã track; trước khi phát hành
@@ -84,7 +87,7 @@ tiến trình, không đổi chính sách máy.
 
 Theo [`START-HERE.md`](START-HERE.md) và [`README.vi.md`](README.vi.md). Bộ cài chạy tại
 checkout, tạo trạm basic `workspace/` và đăng ký **host được chọn**; mặc định chỉ Codex.
-Trạm riêng phải chọn tường minh qua `ADS_DATA` trước cài. Host đọc skill qua plugin
+Xem thứ tự chọn trạm và cách chỉ định trạm riêng trong `INSTALL.md`. Host đọc skill qua plugin
 `agent-data-studio` đã cài (nguồn là `skills/` của repo), không có bản chép trong repo. Sau khi cài, mở phiên host mới,
 kiểm đường source/trạm, rồi thực hành `samples/sales-demo.csv` trước khi dùng Power BI Desktop.
 
@@ -147,7 +150,7 @@ Mọi vai đều đọc được an toàn đồng thời — tool ĐỌC (list/d
 
 ## 4b. Knowledge OS — dự án, tri thức, timeline (luồng /pbi-*)
 
-Tri thức làm việc sống trong trạm: `workspace/` cho basic hoặc `ADS_DATA` ngoài repo.
+Tri thức làm việc sống trong trạm do engine chọn theo thứ tự ở mục 0.
 Con trỏ dự án là `POWERBI_PROJECT_DIR` trong `config.env` của trạm; credential không nằm
 trong file này. `knowledge.config.json` đời cũ chỉ được đọc để migrate, không ghi mới.
 Cơ chế đầy đủ: skill `pbi-knowledge`.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.1 — 2026-12-16 — Tài liệu agent khớp trạm v2
+
+- `AGENTS.md` mục 0, mục cài đặt và mục 4b nêu đúng thứ tự chọn trạm v2: `ADS_DATA`, liên kết `.ads-binding.json`, rồi `scripts/station_resolve.py root` (`WS_AGENT_DATA_STUDIO`, cấu hình cục bộ, trạm OpcOS) và `workspace/` ở chế độ basic. Mã không đổi (RQ-851).
+
 ## 0.10.0 — 2026-12-16 — Hợp đồng trạm v2
 
 - `workspace.station.json` dùng hợp đồng trạm v2, khai các thư mục chức năng và giữ `workspace/` cho chế độ basic.
