@@ -26,7 +26,7 @@ _PATH_OVERRIDES = (
 )
 # Cách ly máy có OpcOS: runtime dùng OPCOS_RUNTIME/OPCOS_ROOT, trạm dùng OPCOS_ROOT/OPCOS_WORKSPACES.
 # USERPROFILE/HOME giả còn chặn đường lui qua ~\OpcOS\paths.json. Test cần OpcOS tự dựng cây giả.
-_OPCOS_ENV = ("OPCOS_RUNTIME", "OPCOS_ROOT", "OPCOS_WORKSPACES")
+_OPCOS_ENV = ("OPCOS_RUNTIME", "OPCOS_ROOT", "OPCOS_WORKSPACES", "WS_AGENT_DATA_STUDIO")
 _PROFILE_ENV = ("USERPROFILE", "HOME", "APPDATA", "LOCALAPPDATA")
 _SAVED_ENV = {name: os.environ.get(name) for name in ("ADS_DATA", *_PATH_OVERRIDES, *_OPCOS_ENV, *_PROFILE_ENV)}
 TEST_STATION = tempfile.mkdtemp(prefix="ads-pytest-station-")
@@ -37,8 +37,7 @@ for _name in (*_PATH_OVERRIDES, *_OPCOS_ENV):
 
 
 def _profile_value(name):
-    # APPDATA/LOCALAPPDATA giả nằm dưới hồ sơ giả: PowerShell con ghi cache module (Microsoft\Windows\PowerShell) vào đó,
-    # không rơi ra cwd hay cây thật.
+    # APPDATA/LOCALAPPDATA giả nằm dưới hồ sơ giả cho các công cụ con.
     return {"APPDATA": os.path.join(TEST_PROFILE, "AppData", "Roaming"),
             "LOCALAPPDATA": os.path.join(TEST_PROFILE, "AppData", "Local")}.get(name, TEST_PROFILE)
 
@@ -55,6 +54,15 @@ def _isolated_station(monkeypatch):
         monkeypatch.delenv(name, raising=False)
     for name in _PROFILE_ENV:
         monkeypatch.setenv(name, _profile_value(name))
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _isolated_powershell_cache(tmp_path_factory):
+    # Các env riêng của tiến trình con lấy từ os.environ trong lúc chạy test.
+    cache = tmp_path_factory.getbasetemp() / "PSModuleAnalysisCache"
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setenv("PSModuleAnalysisCachePath", str(cache))
+        yield
 
 
 def pytest_unconfigure(config):
