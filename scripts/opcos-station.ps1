@@ -2,22 +2,23 @@
 function Resolve-OpcosAdsStation([string]$RepoRoot, [string]$Python) {
     $opcosRoot = ([string]$env:OPCOS_ROOT).Trim()
     $workspaces = ([string]$env:OPCOS_WORKSPACES).Trim()
-    if (-not $opcosRoot -and -not $workspaces) { return }
+    $stationEnv = ([string]$env:WS_AGENT_DATA_STUDIO).Trim()
+    $localLink = Test-Path -LiteralPath (Join-Path $RepoRoot 'studio.local.json')
+    # Không cấu hình trạm v2: caller dùng basic, tương ứng WS_STATION_UNSET của bộ phân giải.
+    if (-not $opcosRoot -and -not $workspaces -and -not $stationEnv -and -not $localLink) { return }
 
-    if (-not $opcosRoot) { $opcosRoot = Split-Path -Parent $workspaces.TrimEnd('\', '/') }
-    if (-not $opcosRoot) { throw 'Cannot determine the OpcOS root from OPCOS_WORKSPACES.' }
-    $resolver = Join-Path $opcosRoot 'system\operations\lib\ws_resolve.py'
-    if (-not (Test-Path -LiteralPath $resolver -PathType Leaf)) { throw "OpcOS station resolver not found: $resolver" }
+    $resolver = Join-Path $RepoRoot 'scripts\station_resolve.py'
+    if (-not (Test-Path -LiteralPath $resolver -PathType Leaf)) { throw "Station resolver not found: $resolver" }
     if (-not $Python) {
         $Python = (Get-Command -Name python, py, python3 -CommandType Application -ErrorAction SilentlyContinue |
             Select-Object -First 1).Source
     }
     if (-not $Python) { throw 'Python is unavailable for the OpcOS station resolver.' }
 
-    $manifest = Join-Path $RepoRoot 'workspace.station.json'
     $start = New-Object System.Diagnostics.ProcessStartInfo
     $start.FileName = $Python
-    $start.Arguments = '-X utf8 -B "{0}" station agent-data-studio --manifest "{1}"' -f $resolver, $manifest
+    $start.Arguments = '-X utf8 -B "{0}" root' -f $resolver
+    $start.EnvironmentVariables['PYTHONIOENCODING'] = 'utf-8'
     $start.UseShellExecute = $false
     $start.CreateNoWindow = $true
     $start.RedirectStandardOutput = $true
@@ -26,17 +27,29 @@ function Resolve-OpcosAdsStation([string]$RepoRoot, [string]$Python) {
     $start.StandardErrorEncoding = [Text.Encoding]::UTF8
     $process = [Diagnostics.Process]::Start($start)
     try {
+        $clock = [Diagnostics.Stopwatch]::StartNew()
+        $readOutput = $process.StandardOutput.ReadToEndAsync()
         $readError = $process.StandardError.ReadToEndAsync()
-        $station = $process.StandardOutput.ReadToEnd().TrimEnd("`r", "`n")
+        if (-not $process.WaitForExit(40000)) {
+            $process.Kill()
+            throw 'The OpcOS station resolver timed out after 40 seconds.'
+        }
+        $remaining = [Math]::Max(0, 40000 - $clock.ElapsedMilliseconds)
+        if (-not [Threading.Tasks.Task]::WaitAll(@($readOutput, $readError), [int]$remaining)) {
+            throw 'Timed out reading the OpcOS station resolver output.'
+        }
+        $station = $readOutput.GetAwaiter().GetResult() -replace '\r?\n\z', ''
         $stderr = $readError.GetAwaiter().GetResult()
-        $process.WaitForExit()
         $exitCode = $process.ExitCode
     } finally { $process.Dispose() }
 
     if ($exitCode -ne 0) {
         return [pscustomobject]@{ Path = $null; ExitCode = $exitCode; Stderr = $stderr }
     }
-    if (-not [IO.Path]::IsPathRooted($station) -or $station -match '[\r\n]') {
+    $absolute = if ([IO.Path]::DirectorySeparatorChar -eq '\') {
+        $station -match '^(?:[A-Za-z]:[\\/]|[\\/]{2}[^\\/]+[\\/][^\\/]+)'
+    } else { [IO.Path]::IsPathRooted($station) }
+    if (-not $absolute -or $station -match '[\x00\r\n]') {
         throw 'The OpcOS station resolver must print one absolute path.'
     }
     return [pscustomobject]@{ Path = $station; ExitCode = 0; Stderr = $stderr }

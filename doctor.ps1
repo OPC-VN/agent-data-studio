@@ -24,13 +24,12 @@ function Invoke-Native { $ErrorActionPreference = 'Continue'; $command = $args[0
 $binding = Join-Path $repoRoot '.ads-binding.json'
 $opcosStation = $null
 $stationWarning = $null
-if (-not $Preflight -and -not $env:ADS_DATA -and -not (Test-Path -LiteralPath $binding -PathType Leaf) -and
-    (([string]$env:OPCOS_ROOT).Trim() -or ([string]$env:OPCOS_WORKSPACES).Trim())) {
+if (-not $Preflight -and -not $env:ADS_DATA -and -not (Test-Path -LiteralPath $binding -PathType Leaf)) {
     try {
         . (Join-Path $repoRoot 'scripts\opcos-station.ps1')
         $opcos = Resolve-OpcosAdsStation $repoRoot $env:POWERBI_INSTALL_PYTHON
         $opcosStation = $opcos.Path
-        if ($opcos.ExitCode -ne 0) {
+        if ($opcos -and $opcos.ExitCode -ne 0) {
             $stationWarning = $opcos.Stderr.Trim()
             if ($stationWarning -notmatch '^WS_[A-Z_]+:') {
                 $stationWarning = "WS_BAD_CONFIG: OpcOS station resolver exited $($opcos.ExitCode). $stationWarning".TrimEnd()
@@ -115,21 +114,23 @@ if ($prereqPython -and $prereqPython[2]) {
 $adomdProbe = @'
 import json, os, sys
 sys.path.insert(0, sys.argv[1])
-if sys.argv[2:3] and sys.argv[2]:
-    os.environ['ADS_DATA'] = sys.argv[2]
+if sys.argv[3:4] and sys.argv[3]:
+    os.environ['ADS_DATA'] = sys.argv[3]
 from powerbi_agent.adomd import find_adomd_dlls
-try:
-    from powerbi_agent import _env
-    config = _env.env_file()
-except Exception:
-    config = None
+config = None
+if sys.argv[2:3] != ['1']:
+    try:
+        from powerbi_agent import _env
+        config = _env.env_file()
+    except Exception:
+        pass
 print('ADOMD_JSON ' + json.dumps(find_adomd_dlls(config)))
 '@
 $adomdInfo = $null
 $adomdWhy = 'Python unavailable.'
 if (-not (Test-Path -LiteralPath (Join-Path $repoRoot 'powerbi_agent\adomd.py') -PathType Leaf)) { $adomdWhy = 'powerbi_agent\adomd.py missing in checkout.' }
 elseif ($prereqPython) {
-    $adomdOut = @(Invoke-Native $prereqPython[0] @($prereqPython[1]) -c $adomdProbe $repoRoot $opcosStation 2>$null)
+    $adomdOut = @(Invoke-Native $prereqPython[0] @($prereqPython[1]) -c $adomdProbe $repoRoot ([int][bool]$stationWarning) $opcosStation 2>$null)
     $adomdLine = @($adomdOut | ForEach-Object { "$_" } | Where-Object { $_.StartsWith('ADOMD_JSON ') } | Select-Object -Last 1)
     if ($LASTEXITCODE -eq 0 -and $adomdLine.Count -eq 1) {
         try { $adomdInfo = $adomdLine[0].Substring(11) | ConvertFrom-Json } catch { $adomdInfo = $null }
@@ -205,17 +206,20 @@ probe_desktop = sys.argv[5:6] == ["1"]
 appdata = sys.argv[6] if len(sys.argv) > 6 else ""
 if sys.argv[7:8] and sys.argv[7]:
     os.environ["ADS_DATA"] = sys.argv[7]
+station_unresolved = sys.argv[8:9] == ["1"]
 sys.path.insert(0, root)
 print("IMPORT_" + ("PASS" if all(importlib.util.find_spec(x) for x in ("powerbi_agent", "mcp", "pydantic", "dotenv")) else "FAIL"))
 print("DRIVER_" + ("PASS" if all(importlib.util.find_spec(x) for x in ("clr", "pyadomd")) else "WARN"))
 try:
     # DLL trên đĩa theo đúng hàm engine dùng (không nạp CLR); config.env của trạm thật, chỉ khoá ADOMD_LIB_DIR.
     from powerbi_agent.adomd import find_adomd_dlls
-    try:
-        from powerbi_agent import _env as _real_env
-        _config = _real_env.env_file()
-    except Exception:
-        _config = None
+    _config = None
+    if not station_unresolved:
+        try:
+            from powerbi_agent import _env as _real_env
+            _config = _real_env.env_file()
+        except Exception:
+            pass
     print("DRIVER_DLL " + json.dumps(find_adomd_dlls(_config)))
 except Exception:
     pass
@@ -230,6 +234,9 @@ def station_adomd_lib_dir():
     # (chọn trạm theo quy tắc engine); không nạp biến nào khác, không đọc file secret.
     if "ADOMD_LIB_DIR" in os.environ:
         return None  # biến môi trường thắng config.env như load_dotenv(override=False)
+    if station_unresolved:
+        print("CONNECTION_STATION_UNRESOLVED")
+        return None
     try:
         import io, re, dotenv
         from powerbi_agent import _env
@@ -324,7 +331,7 @@ for host, kind, relative in (
     $probeErr = [IO.Path]::ChangeExtension($probeFile, '.err')
     $proc = $null
     try {
-        $probeArgs = @($probeFile, $repoRoot, $server, [string]$env:USERPROFILE, ($Hosts -join ','), $(if ($ProbeDesktop) { '1' } else { '0' }), [string]$env:APPDATA, [string]$opcosStation) | ForEach-Object {
+        $probeArgs = @($probeFile, $repoRoot, $server, [string]$env:USERPROFILE, ($Hosts -join ','), $(if ($ProbeDesktop) { '1' } else { '0' }), [string]$env:APPDATA, [string]$opcosStation, [int][bool]$stationWarning) | ForEach-Object {
             # Quy tắc tách tham số Windows: nhân đôi dấu \ đứng trước " hoặc ở cuối, rồi bọc trong ".
             '"' + (([string]$_ -replace '(\\*)"', '$1$1\"') -replace '(\\+)$', '$1$1') + '"'
         }

@@ -15,12 +15,7 @@ from test_installer import source_fixture as installer_source  # noqa: F401
 
 
 REPO = Path(__file__).resolve().parents[1]
-MANIFEST = {
-    "version": 1,
-    "repo_key": "agent-data-studio",
-    "station_env": "WS_AGENT_DATA_STUDIO",
-    "area_id": "data",
-}
+MANIFEST = json.loads((REPO / "workspace.station.json").read_text(encoding="utf-8-sig"))
 DEFAULT_STATION = Path("_STUDIOS") / "agent-data-studio"
 pytestmark = pytest.mark.skipif(sys.platform != "win32", reason="điểm vào dùng Windows PowerShell")
 
@@ -41,14 +36,14 @@ def fake_opcos_station(base: Path, source: Path) -> Path:
         parser.add_argument("--manifest", required=True, type=Path)
         args = parser.parse_args()
         expected = {
-            "version": 1,
+            "version": 2,
             "repo_key": "agent-data-studio",
             "station_env": "WS_AGENT_DATA_STUDIO",
             "area_id": "data",
         }
         try:
             manifest = json.loads(args.manifest.read_text(encoding="utf-8-sig"))
-            if manifest != expected or type(manifest["version"]) is not int:
+            if any(manifest.get(key) != value for key, value in expected.items()):
                 raise ValueError("invalid station manifest")
         except (OSError, ValueError):
             print("WS_BAD_MANIFEST: invalid station manifest", file=sys.stderr)
@@ -56,6 +51,7 @@ def fake_opcos_station(base: Path, source: Path) -> Path:
         station_map = Path(__file__).parents[3] / "station-map.json"
         print(json.loads(station_map.read_text(encoding="utf-8"))[args.repo_key])
     '''), encoding="utf-8")
+    shutil.copyfile(REPO / "scripts/station_resolve.py", source / "scripts/station_resolve.py")
     _write_json(source / "workspace.station.json", MANIFEST)
     return _set_station(base, DEFAULT_STATION)
 
@@ -88,9 +84,17 @@ def station_case(installer_source):
 
 
 def _run(source, env, entrypoint="install"):
-    command = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(source / f"{entrypoint}.ps1")]
+    command = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass"]
     if entrypoint == "install":
-        command += ["-SkipVenv", "-SkipHosts"]
+        command += ["-File", str(source / "install.ps1"), "-SkipVenv", "-SkipHosts"]
+    else:
+        # Git chỉ là kiểm tra tiên quyết của doctor, độc lập với các ca chọn trạm.
+        env = {**env, "ADS_TEST_DOCTOR_SCRIPT": str(source / "doctor.ps1")}
+        command += [
+            "-Command",
+            'function git { if ("$args" -ne "--version") { throw "unexpected Git arguments" }; '
+            '"git version 2.40.0 (fixture)" }; & $env:ADS_TEST_DOCTOR_SCRIPT',
+        ]
     return subprocess.run(command, cwd=source.parent, env=env, capture_output=True,
                           text=True, encoding="utf-8", errors="replace", timeout=90)
 
@@ -100,7 +104,7 @@ def _files(root):
 
 
 @pytest.mark.parametrize("field, value", [
-    (None, None), ("version", "1"), ("repo_key", "some-repo"), ("station_env", "WS_OTHER"), ("area_id", "other"),
+    (None, None), ("version", "2"), ("repo_key", "some-repo"), ("station_env", "WS_OTHER"), ("area_id", "other"),
 ], ids=["missing", "version", "repo-key", "station-env", "area-id"])
 def test_install_rejects_bad_manifest_before_writing(station_case, field, value):
     source, _, default, env = station_case
@@ -114,7 +118,8 @@ def test_install_rejects_bad_manifest_before_writing(station_case, field, value)
     result = _run(source, env)
 
     assert result.returncode == 2, result.stdout + result.stderr
-    assert result.stderr.splitlines() == ["WS_BAD_MANIFEST: invalid station manifest"]
+    errors = result.stderr.splitlines()
+    assert len(errors) == 1 and errors[0].startswith("WS_BAD_MANIFEST:")
     assert _files(source.parent) == before
     assert not (source / "workspace").exists()
     assert not default.exists()
@@ -204,6 +209,40 @@ def test_doctor_reports_resolved_station_without_binding(station_case):
     assert f"[PASS] station: OpcOS station exists: {moved}" in result.stdout, result.stdout + result.stderr
     assert not (source / ".ads-binding.json").exists()
     assert not default.exists()
+
+
+def test_doctor_reports_station_with_only_station_env(station_case):
+    source, _, station, env = station_case
+    env.pop("OPCOS_ROOT")
+    env["WS_AGENT_DATA_STUDIO"] = str(station)
+    station.mkdir(parents=True)
+    (source / "workspace").mkdir()
+
+    result = _run(source, env, "doctor")
+
+    assert f"[PASS] station: OpcOS station exists: {station}" in result.stdout, result.stdout + result.stderr
+    assert "Basic workspace exists" not in result.stdout
+
+
+@pytest.mark.parametrize("entrypoint", ["doctor", "install"])
+def test_local_station_link_without_opcos_env(station_case, entrypoint):
+    source, _, station, env = station_case
+    env.pop("OPCOS_ROOT")
+    station.mkdir(parents=True)
+    _write_json(source / "studio.local.json", {"station": str(station)})
+    (source / "workspace").mkdir()
+
+    result = _run(source, env, entrypoint)
+
+    if entrypoint == "doctor":
+        assert f"[PASS] station: OpcOS station exists: {station}" in result.stdout, result.stdout + result.stderr
+        assert "Basic workspace exists" not in result.stdout
+    else:
+        assert result.returncode == 0, result.stdout + result.stderr
+        assert json.loads((source / ".ads-binding.json").read_text(encoding="utf-8")) == {
+            "station_root": str(station)
+        }
+        assert (station / "config.env").is_file()
 
 
 @pytest.mark.parametrize("missing, expected", [
