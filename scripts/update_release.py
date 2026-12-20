@@ -71,7 +71,7 @@ def _candidate_paths_safe(repo: Path, old: str, target: str) -> bool:
     changed = [name for name in _git(repo, "diff", "--no-renames", "--name-only", "-z", old, target).stdout.split("\0") if name]
     if any(name.lower() == ".gitignore" or name.lower().endswith("/.gitignore") for name in changed):
         return False
-    private_roots = {"workspace", ".venv", "lab", "out", "audit"}
+    private_roots = {"workspaces", "workspace", ".venv", "lab", "out", "audit"}
     private_files = {".ads-binding.json", "config.env", "secrets.env", "policy.json", "knowledge.config.json"}
     for name in names:
         parts = name.replace("\\", "/").lower().split("/")

@@ -181,7 +181,7 @@
         <!-- Station -->
         <rect class="n" x="320" y="360" width="310" height="140" rx="12"/>
         <text x="475" y="386" text-anchor="middle" class="t-b" font-size="14">Trạm dữ liệu (ngoài Git)</text>
-        <text x="475" y="410" text-anchor="middle" font-size="12" class="t-mono t-mute">workspace/ hoặc ADS_DATA</text>
+        <text x="475" y="410" text-anchor="middle" font-size="12" class="t-mono t-mute">workspaces/ hoặc ADS_DATA</text>
         <text x="475" y="434" text-anchor="middle" font-size="12.5" class="t-mute">projects/ · knowledge/ · audit/</text>
         <text x="475" y="456" text-anchor="middle" font-size="12.5" class="t-mute">policy.json · INDEX · TIMELINE</text>
         <text x="475" y="480" text-anchor="middle" font-size="11.5" class="t-mute">từ chối ghi ra ngoài trạm</text>
@@ -212,7 +212,7 @@
           <tr><td class="lbl">Power BI Service</td><td>Truy vấn dataset đã publish — <span class="tag-warn">chưa nghiệm thu</span></td><td>REST <code>executeQueries</code>, xác thực MSAL</td></tr>
           <tr><td class="lbl">File .pbip</td><td>Model dạng TMDL, report dạng PBIR; chỉ ghi trang khi file đóng</td><td>Thư mục báo cáo của người dùng</td></tr>
           <tr><td class="lbl">skills/ · commands/ · agents/</td><td>Sổ tay, lệnh, agent chuyên trách — nguồn duy nhất</td><td>Repo; host đọc qua plugin đã cài</td></tr>
-          <tr><td class="lbl">Trạm dữ liệu</td><td>Hồ sơ dự án, tri thức, audit, PII blocklist</td><td><code>workspace/</code> hoặc <code>ADS_DATA</code>, ngoài Git</td></tr>
+          <tr><td class="lbl">Trạm dữ liệu</td><td>Hồ sơ dự án, tri thức, audit, PII blocklist</td><td><code>workspaces/</code> hoặc <code>ADS_DATA</code>, ngoài Git</td></tr>
           <tr><td class="lbl">powerbi-modeling-mcp</td><td>Modeling hàng loạt (tuỳ chọn); không đi qua policy của studio</td><td>Cài riêng, host gọi trực tiếp</td></tr>
         </tbody>
       </table>
@@ -479,12 +479,12 @@
   <section id="tram" style="padding-top:8px">
     <div class="sec-head reveal">
       <span class="eyebrow"><span class="dot"></span>Trạm dữ liệu</span>
-      <h2>Trạm dữ liệu: workspace/ hay ADS_DATA</h2>
+      <h2>Trạm dữ liệu: workspaces/ hay ADS_DATA</h2>
       <p>Engine, skill, script chạy từ repo; mọi thứ riêng của người dùng nằm ở trạm. Nguồn: <code class="inline">powerbi_agent/knowledge.py</code>, <code class="inline">_env.py</code>.</p>
     </div>
     <div class="code-card reveal tree">
       <div class="code-top"><span class="fn">Cấu trúc trạm</span></div>
-      <div class="code-scroll"><pre><code>workspace/                  <span class="cm"># trạm basic trong checkout, Git bỏ qua toàn bộ</span>
+      <div class="code-scroll"><pre><code>workspaces/                  <span class="cm"># trạm basic trong checkout, Git bỏ qua toàn bộ</span>
 <span class="cm"># hoặc</span> &lt;ADS_DATA&gt;/            <span class="cm"># trạm ngoài repo; liên kết lưu ở .ads-binding.json (cục bộ)</span>
 ├─ config.env               <span class="cm"># con trỏ POWERBI_PROJECT_DIR, không chứa secret</span>
 ├─ INDEX.md · TIMELINE.md · projects.json
@@ -645,7 +645,7 @@
         <ol class="ig-track">
           <li class="ig-step" style="--i:1"><span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-download"/></svg><span class="ig-num">2</span></span>
             <div class="ig-body"><h4>Cài và đăng ký host</h4><span class="kbd">install.ps1 -Hosts codex,claude,…</span>
-              <p>Tạo <code class="inline">.venv</code> và <code class="inline">workspace/</code>, gộp mục MCP vào cấu hình người dùng của từng host, kiểm skill trong repo. Không truyền <code class="inline">-Hosts</code> thì chọn <code class="inline">codex</code>.</p></div></li>
+              <p>Tạo <code class="inline">.venv</code> và <code class="inline">workspaces/</code>, gộp mục MCP vào cấu hình người dùng của từng host, kiểm skill trong repo. Không truyền <code class="inline">-Hosts</code> thì chọn <code class="inline">codex</code>.</p></div></li>
         </ol>
       </li>
       <li class="ig-phase c-ok">
@@ -668,7 +668,7 @@
               <p class="ig-exit"><svg class="ig-ico" aria-hidden="true"><use href="#i-ban"/></svg><span><b>Từ chối</b> khi <code class="inline">requirements.txt</code> hay file ignore đổi, hoặc checkout bẩn.</span></p></div></li>
           <li class="ig-step" style="--i:5"><span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-trash"/></svg><span class="ig-num">6</span></span>
             <div class="ig-body"><h4>Gỡ phần của checkout này</h4><span class="kbd">uninstall.ps1 -Hosts &lt;host&gt;</span>
-              <p>Chỉ gỡ mục trỏ tới checkout đang chạy lệnh, sao lưu trước khi xoá, không đụng <code class="inline">workspace/</code> hay trạm ngoài.</p></div></li>
+              <p>Chỉ gỡ mục trỏ tới checkout đang chạy lệnh, sao lưu trước khi xoá, không đụng <code class="inline">workspaces/</code> hay trạm ngoài.</p></div></li>
         </ol>
       </li>
     </ol>

@@ -46,7 +46,7 @@ sheet Data Dictionary đầy đủ, generator tái lập y hệt khi yêu cầu 
 
 `<skill>` = thư mục của skill này (`skills/data-mockup/`).
 
-## Bàn giao chuẩn (trong thư mục dự án người dùng chỉ định: `workspace/` bị Git loại trừ hoặc trạm ngoài)
+## Bàn giao chuẩn (trong thư mục dự án người dùng chỉ định: `workspaces/` bị Git loại trừ hoặc trạm ngoài)
 
 ```
 <ten-bo-du-lieu>/

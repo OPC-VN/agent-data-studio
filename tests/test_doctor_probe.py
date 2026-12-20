@@ -261,7 +261,7 @@ def test_preflight_runs_only_prereq_without_venv_or_install(tmp_path):
     assert re.search(r"^\[PASS\] prereq: Python 3\.1[1-4] \(.+\) within supported range 3\.11-3\.14\.$", stdout, re.M), stdout
     assert re.search(r"^\[PASS\] prereq: Git: git version ", stdout, re.M), stdout
     assert "ExecutionPolicy" in stdout and "MachinePolicy=" in stdout
-    assert not (source / "workspace").exists()
+    assert not (source / "workspaces").exists()
 
 
 @pytest.mark.skipif(not POWERSHELL or sys.platform != "win32", reason="Windows PowerShell required")

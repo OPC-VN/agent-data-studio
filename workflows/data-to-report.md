@@ -7,7 +7,7 @@ gates: [project-opened, discovery-approved, model-verified, numbers-checked, bri
 
 # Quy trình dữ liệu → báo cáo
 
-Đọc `SKILL.md` của bước đang làm từ `skills/` trong repo; chỉ mở reference liên quan. Source, script và workflow ở repo; artifact dự án ở `workspace/` (basic, bị Git bỏ qua) hoặc trạm ngoài do `ADS_DATA` chỉ định. Mỗi bước có cổng kiểm trước khi chuyển tiếp.
+Đọc `SKILL.md` của bước đang làm từ `skills/` trong repo; chỉ mở reference liên quan. Source, script và workflow ở repo; artifact dự án ở `workspaces/` (basic, bị Git bỏ qua) hoặc trạm ngoài do `ADS_DATA` chỉ định. Mỗi bước có cổng kiểm trước khi chuyển tiếp.
 
 Nếu đầu vào chỉ là CSV, thực hiện bước 0–1 để khảo sát và đánh giá dữ liệu; có thể phân tích CSV mà chưa cần Power BI Desktop hoặc MCP. Chỉ đi tới model và trang báo cáo khi mục tiêu dự án đòi hỏi và công cụ đã sẵn sàng. Publish chỉ khi người dùng yêu cầu rõ và đường tích hợp thực tế được kiểm.
 

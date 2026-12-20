@@ -7,14 +7,14 @@ updated: 2026-09-17
 # Knowledge OS
 
 **Nguyên tắc:** phần source được Git theo dõi luôn sạch. Tri thức làm việc nằm trong trạm dữ liệu:
-`workspace/` bị Git bỏ qua cho basic, hoặc thư mục `ADS_DATA` ngoài repo do người dùng chọn.
+`workspaces/` bị Git bỏ qua cho basic, hoặc thư mục `ADS_DATA` ngoài repo do người dùng chọn.
 
 ## 1. Luồng chuẩn (= 8 lệnh `/pbi-*`; host không có slash-command làm theo bảng)
 
 | Lệnh | Khi nào | Agent làm gì |
 |---|---|---|
 | `/pbi-help` | Chưa rõ dùng gì / vừa cài xong | `knowledge_status` + `list_templates` → báo trạng thái thật → bản đồ 9 skill → định tuyến |
-| `/pbi-setup` | Lần đầu, hoặc `knowledge_status` báo chưa setup | Basic: `setup_knowledge()` tại `workspace/`; trạm riêng: xác nhận đường ngoài repo rồi gọi `setup_knowledge(path)` |
+| `/pbi-setup` | Lần đầu, hoặc `knowledge_status` báo chưa setup | Basic: `setup_knowledge()` tại `workspaces/`; trạm riêng: xác nhận đường ngoài repo rồi gọi `setup_knowledge(path)` |
 | `/pbi-new <tên>` | Bắt đầu dự án | `init_project` → đọc `knowledge/` + `TIMELINE.md` khớp domain **trước khi hỏi user** → skill `data-discovery`; chuỗi ở `workflows/data-to-report.md` |
 | `/pbi-scan <path>` | Có `.pbip` / `.Report` cần hồ sơ thiết kế | `distill_report_design` → `projects/<slug>/design/`; kèm `distill_model_schema` nếu model đang mở |
 | `/pbi-kit <path>` | Muốn **tái dùng** thiết kế | Chọn trang → `distill_template(sanitize=True)` từng trang, `out_dir` riêng → gom bộ + theme + README |
@@ -39,9 +39,9 @@ Con trỏ tới thư mục dự án là dòng `POWERBI_PROJECT_DIR` trong `<tr�
 Không có con trỏ thì engine dùng chính trạm đã chọn. Thư mục người dùng chọn là gốc, không tự thêm cấp con.
 
 ## 3. Luật riêng tư (CỨNG)
-1. `config.env`, binding và toàn bộ dữ liệu trong trạm **không bao giờ commit** vào phần source; `workspace/` phải bị Git bỏ qua.
+1. `config.env`, binding và toàn bộ dữ liệu trong trạm **không bao giờ commit** vào phần source; `workspaces/` phải bị Git bỏ qua.
 2. Chỉ đưa kit vào bản công khai khi người dùng chủ động yêu cầu, có quyền phân phối từng tài sản, dùng `sanitize=True` và tự kiểm lại kết quả.
-3. Basic dùng `workspace/` sẵn có; trạm ngoài dùng `ADS_DATA`. Không gợi ý commit cấu hình trạm.
+3. Basic dùng `workspaces/` sẵn có; trạm ngoài dùng `ADS_DATA`. Không gợi ý commit cấu hình trạm.
 4. Schema model, audit, kit riêng: chỉ ở trạm dữ liệu, không ở thư mục đồng bộ công khai.
 
 ## 4. Chuẩn một file tri thức trong `knowledge/`

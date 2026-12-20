@@ -5,7 +5,7 @@
   "area_id": "data",
   "station_kind": "studio",
   "clients": false,
-  "standalone_dir": "workspace",
+  "standalone_dir": "workspaces",
   "legacy_envs": ["ADS_DATA"],
   "slots": {
     "audit": "audit",

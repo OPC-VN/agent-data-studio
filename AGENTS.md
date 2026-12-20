@@ -10,10 +10,10 @@
 nằm ở trạm.** Engine ưu tiên biến tương thích `ADS_DATA`, rồi liên kết do bộ cài lưu
 (`.ads-binding.json`). Nếu chưa chọn trạm, `scripts/station_resolve.py root` dùng
 tệp `workspace.station.json` v2 để phân giải `WS_AGENT_DATA_STUDIO`, cấu hình cục bộ
-hoặc trạm OpcOS. Chế độ basic dùng `workspace/` trong checkout (Git bỏ qua toàn bộ).
+hoặc trạm OpcOS. Chế độ basic dùng `workspaces/` trong checkout (Git bỏ qua toàn bộ).
 Nếu `ADS_DATA` khác liên kết đã lưu, engine dừng và yêu cầu xác nhận trạm. Không chép engine/skill sang trạm.
 
-`workspace/` là dữ liệu riêng dù nằm trong checkout: không commit, đóng gói hay chia sẻ cả
+`workspaces/` là dữ liệu riêng dù nằm trong checkout: không commit, đóng gói hay chia sẻ cả
 folder này. `.gitignore` không ngăn được `git add -f` hoặc file đã track; trước khi phát hành
 phải kiểm Git index và artifact. Không đưa tên khách hàng, schema thật, credential, policy
 hoặc log truy vấn vào phần source được Git theo dõi.
@@ -30,7 +30,7 @@ hoặc log truy vấn vào phần source được Git theo dõi.
 model schema đã distill, kit chưa sanitize, log truy vấn, blocklist PII.
 
 Chưa biết trạm hoặc dự án ở đâu → gọi `knowledge_status`; nếu chưa setup thì dùng
-`workspace/` mặc định hoặc hỏi người dùng chọn trạm ngoài. Không tự ghi vào source track.
+`workspaces/` mặc định hoặc hỏi người dùng chọn trạm ngoài. Không tự ghi vào source track.
 
 > Máy kiểm luật này, không phải mắt: `tests/test_no_leak.py` chặn tên nghiệp vụ trong kit,
 > file riêng tư bị track, đường dẫn home thật, và file lạ ở thư mục gốc.
@@ -70,7 +70,7 @@ agent-data-studio/
 │  └─ kpim-business-light/           kit mẫu, 12 block đã sanitize
 │
 ├─ .claude-plugin/ · .codex-plugin/  manifest plugin tùy chọn
-├─ workspace/                        trạm basic, toàn bộ bị Git bỏ qua
+├─ workspaces/                       trạm basic, toàn bộ bị Git bỏ qua
 ├─ install.ps1 · uninstall.ps1       cài/gỡ kết nối host; mặc định chỉ Codex
 ├─ scripts/                          tiện ích dev: cli.py (debug DAX không cần MCP) · test_mcp_local.py
 ├─ tests/ · .github/workflows/       pytest + ruff, CI windows-latest
@@ -86,7 +86,7 @@ dùng trước khi cài phần mềm hoặc cần quyền admin, chạy script b
 tiến trình, không đổi chính sách máy.
 
 Theo [`START-HERE.md`](START-HERE.md) và [`README.vi.md`](README.vi.md). Bộ cài chạy tại
-checkout, tạo trạm basic `workspace/` và đăng ký **host được chọn**; mặc định chỉ Codex.
+checkout, tạo trạm basic `workspaces/` và đăng ký **host được chọn**; mặc định chỉ Codex.
 Xem thứ tự chọn trạm và cách chỉ định trạm riêng trong `INSTALL.md`. Host đọc skill qua plugin
 `agent-data-studio` đã cài (nguồn là `skills/` của repo), không có bản chép trong repo. Sau khi cài, mở phiên host mới,
 kiểm đường source/trạm, rồi thực hành `samples/sales-demo.csv` trước khi dùng Power BI Desktop.
@@ -178,7 +178,7 @@ basic hoặc hỏi user nơi ngoài repo; (2) mọi file dự án ghi vào `proj
 - Skill là nguồn duy nhất ở `skills/`, xếp phẳng; host đọc qua plugin đã cài. Không dựng `.claude/skills/`,
   `.agents/skills/` hay bản chép nào khác (chuẩn repo OpcOS). Không sửa bản cache/plugin thay nguồn.
 - `.ps1` phải UTF-8 **có BOM** (PowerShell 5.1 + tiếng Việt); JSON PBIR ghi UTF-8 **không BOM**.
-- KHÔNG commit: `workspace/`, `.ads-binding.json`, `.env*`, `config.env`, `policy.json`, `.venv/`, kit chứa binding nghiệp vụ thật (sanitize trước),
+- KHÔNG commit: `workspaces/`, `.ads-binding.json`, `.env*`, `config.env`, `policy.json`, `.venv/`, kit chứa binding nghiệp vụ thật (sanitize trước),
   schema model khách (distill ghi ra NGOÀI repo), tham chiếu máy cá nhân.
 - Docs công khai (README/INSTALL/docs/) phải machine-agnostic — không đường dẫn/tên máy riêng, không tên khách hàng (dùng ví dụ generic như "KPIM Mart").
 - **Plugin manifest:** `plugin.json` CHỈ khai `skills` — KHÔNG khai `commands`/`agents` (Claude từ chối field `agents`; auto-discover theo convention `commands/` + `agents/`). marketplace.json dùng chung cho Claude + Codex.

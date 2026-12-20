@@ -177,7 +177,7 @@ if (Test-Path -LiteralPath $gitIndex) {
     $unsafeTracked = @($tracked | Where-Object {
         $name = ($_ -replace '\\', '/')
         $leaf = [IO.Path]::GetFileName($name)
-        $name -match '(^|/)workspace/' -or $name -eq '.ads-binding.json' -or
+        $name -match '(^|/)workspaces?/' -or $name -eq '.ads-binding.json' -or
         $name -in @('policy.json','knowledge.config.json','.claude.json') -or
         $name -match '(^|/)(\.claude|\.codex|\.gemini)/(settings(\.local)?\.json|config\.toml|mcp_config\.json)$' -or
         ($leaf -match '^\.env($|\.)' -and $leaf -ne '.env.example') -or
@@ -241,10 +241,21 @@ $stationRoot = if ($requestedStation) {
         if ($opcos.Stderr) { [Console]::Error.Write($opcos.Stderr) }
         if ($opcos.ExitCode -ne 0) { exit $opcos.ExitCode }
         $opcos.Path
-    } else { Join-Path $Root "workspace" }
+    } else { Join-Path $Root "workspaces" }
 }
 $repoFull = [System.IO.Path]::GetFullPath($Root).TrimEnd('\')
-$workspaceFull = [System.IO.Path]::GetFullPath((Join-Path $Root "workspace")).TrimEnd('\')
+$workspaceFull = [System.IO.Path]::GetFullPath((Join-Path $Root "workspaces")).TrimEnd('\')
+# Trạm basic đổi tên workspace/ → workspaces/ (0.11.0): một lần đổi tên thư mục, không chép, không xoá.
+$legacyWorkspace = Join-Path $Root 'workspace'
+if ((Test-Path -LiteralPath $legacyWorkspace -PathType Container) -and -not (Test-Path -LiteralPath $workspaceFull)) {
+    if ((Get-Item -LiteralPath $legacyWorkspace -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) {
+        Err "workspace/ (tên cũ) là junction/symlink; tự dời sang workspaces/ rồi cài lại."; exit 1
+    }
+    Rename-Item -LiteralPath $legacyWorkspace -NewName 'workspaces'
+    Info "Đã đổi tên trạm basic workspace/ (tên cũ) thành workspaces/."
+} elseif ((Test-Path -LiteralPath $legacyWorkspace -PathType Container) -and (Test-Path -LiteralPath $workspaceFull)) {
+    Warn "Checkout có cả workspace/ (tên cũ) lẫn workspaces/; installer không tự gộp — chuyển tay rồi xoá thư mục cũ."
+}
 $stationRoot = [System.IO.Path]::GetFullPath($stationRoot).TrimEnd('\')
 $isInRepo = $stationRoot.Equals($repoFull, [StringComparison]::OrdinalIgnoreCase) -or
     $stationRoot.StartsWith($repoFull + '\', [StringComparison]::OrdinalIgnoreCase)
@@ -274,7 +285,7 @@ foreach ($file in @('config.env', '.env')) {
 try { Assert-NoReparsePoint (Join-Path $Root '.env') 'Cấu hình đời cũ' }
 catch { Err $_.Exception.Message; exit 1 }
 
-# Xác nhận cấu hình cũ TRƯỚC khi tạo workspace/binding. Không in giá trị đã đọc.
+# Xác nhận cấu hình cũ TRƯỚC khi tạo workspaces/binding. Không in giá trị đã đọc.
 $envFile = Join-Path $stationRoot 'config.env'
 $envEx = Join-Path $Root '.env.example'
 $safeLines = $null
@@ -307,10 +318,10 @@ foreach ($subdir in @("projects", "knowledge", "outputs", "state")) {
 }
 Info "Trạm dữ liệu: $stationRoot"
 if (-not $isInRepo -and -not $priorStation) {
-    # Chuyển từ workspace/ trong checkout sang trạm ngoài: dữ liệu cũ ở lại nguyên chỗ, không tự di chuyển.
+    # Chuyển từ workspaces/ trong checkout sang trạm ngoài: dữ liệu cũ ở lại nguyên chỗ, không tự di chuyển.
     if ((Test-Path -LiteralPath $workspaceFull -PathType Container) -and
         @(Get-ChildItem -LiteralPath $workspaceFull -Recurse -File -Force -ErrorAction SilentlyContinue | Select-Object -First 1).Count -gt 0) {
-        Warn "workspace/ trong checkout còn dữ liệu; installer KHÔNG chuyển sang trạm mới $stationRoot. Dữ liệu cũ giữ nguyên tại $workspaceFull — tự chép nếu cần."
+        Warn "workspaces/ trong checkout còn dữ liệu; installer KHÔNG chuyển sang trạm mới $stationRoot. Dữ liệu cũ giữ nguyên tại $workspaceFull — tự chép nếu cần."
     }
     Write-Utf8NoBom $bindingFile ((@{ station_root = $stationRoot } | ConvertTo-Json -Compress) + "`n")
 }

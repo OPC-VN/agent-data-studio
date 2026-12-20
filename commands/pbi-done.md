@@ -4,7 +4,7 @@ description: Đóng dự án Power BI — checklist bàn giao, distill thiết k
 
 Đóng dự án Power BI hiện tại (hoặc: $ARGUMENTS)
 
-1. `knowledge_status` → xác định `projects/<slug>/` trong trạm `workspace/` hoặc `ADS_DATA`.
+1. `knowledge_status` → xác định `projects/<slug>/` trong trạm `workspaces/` hoặc `ADS_DATA`.
 2. **Checklist đóng** (thiếu cái nào thì làm nốt):
    - [ ] `artifacts/` đủ 4: PLAN · CHANGESET · VERIFICATION · HANDOFF
    - [ ] Đã qua skill `pbi-review` (không còn Blocker/Major); nếu đã publish, HANDOFF ghi cách refresh + quyền (skill `pbi-publish`)

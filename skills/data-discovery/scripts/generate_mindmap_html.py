@@ -167,7 +167,7 @@ def build(md_name: str) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Sinh bản xem mindmap từ tài liệu dự án")
-    parser.add_argument("--docs", required=True, help="Thư mục tài liệu trong workspace/ hoặc trạm ngoài")
+    parser.add_argument("--docs", required=True, help="Thư mục tài liệu trong workspaces/ hoặc trạm ngoài")
     parser.add_argument("names", nargs="*", help="Tên file Markdown; bỏ trống để quét toàn thư mục")
     args = parser.parse_args()
     repo_root = os.path.normpath(os.path.join(HERE, "..", "..", ".."))

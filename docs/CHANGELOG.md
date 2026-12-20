@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0 — 2026-12-20 — Trạm basic đổi tên thành `workspaces/`
+
+- Chế độ basic (cài riêng, không chọn trạm) lưu ở `workspaces/` trong checkout, cùng tên với các repo OpcOS khác; trước đây là `workspace/`.
+- `install.ps1` đổi tên `workspace/` cũ thành `workspaces/` một lần (không chép, không xoá); có cả hai thì cảnh báo, không tự gộp. Còn tên cũ mà chưa cài lại thì engine dừng và nhắc chạy installer, không tạo trạm rỗng bên cạnh.
+- `doctor.ps1` báo WARN khi còn `workspace/`. Git, đóng gói và cập nhật vẫn chặn cả hai tên.
+- Cài cùng OpcOS không đổi: trạm vẫn là `<OPCOS_WORKSPACES>/_STUDIOS/agent-data-studio`.
+
 ## 0.10.1 — 2026-12-16 — Tài liệu agent khớp trạm v2
 
 - `AGENTS.md` mục 0, mục cài đặt và mục 4b nêu đúng thứ tự chọn trạm v2: `ADS_DATA`, liên kết `.ads-binding.json`, rồi `scripts/station_resolve.py root` (`WS_AGENT_DATA_STUDIO`, cấu hình cục bộ, trạm OpcOS) và `workspace/` ở chế độ basic. Mã không đổi (RQ-851).

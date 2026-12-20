@@ -8,7 +8,7 @@ cd "$env:USERPROFILE\agent-data-studio"
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Hosts antigravity
 ```
 
-`-ExecutionPolicy Bypass` chỉ áp cho lệnh đó, không đổi chính sách của máy. Script tạo `.venv/` và `workspace/`, kiểm skill trong repo, rồi đăng ký MCP `powerbi-mcp-bridge` trong cấu hình người dùng của Antigravity (`~/.gemini/antigravity/mcp_config.json`). File cấu hình hiện có được sao lưu trước khi sửa; các server khác được giữ. Mọi thư mục mở trong Antigravity dùng chung server của checkout này; mỗi máy chỉ trỏ một checkout — xem [giới hạn](../README.md#mcp-được-đăng-ký-ở-cấu-hình-người-dùng). Khởi động lại Antigravity, mở folder repo và kiểm tra server trong mục MCP của ứng dụng hoặc yêu cầu agent gọi `knowledge_status`.
+`-ExecutionPolicy Bypass` chỉ áp cho lệnh đó, không đổi chính sách của máy. Script tạo `.venv/` và `workspaces/`, kiểm skill trong repo, rồi đăng ký MCP `powerbi-mcp-bridge` trong cấu hình người dùng của Antigravity (`~/.gemini/antigravity/mcp_config.json`). File cấu hình hiện có được sao lưu trước khi sửa; các server khác được giữ. Mọi thư mục mở trong Antigravity dùng chung server của checkout này; mỗi máy chỉ trỏ một checkout — xem [giới hạn](../README.md#mcp-được-đăng-ký-ở-cấu-hình-người-dùng). Khởi động lại Antigravity, mở folder repo và kiểm tra server trong mục MCP của ứng dụng hoặc yêu cầu agent gọi `knowledge_status`.
 
 Antigravity đọc skill qua plugin cài bằng OpcOS; không có OpcOS thì yêu cầu agent đọc [`skills/<tên>/SKILL.md`](../../skills/) trong repo. Script, template và reference cũng nằm trong repo. Bộ cài không chép skill vào thư mục Antigravity toàn máy. Để dùng quy trình như `pbi-help`, yêu cầu agent đọc [`commands/pbi-help.md`](../../commands/pbi-help.md) rồi làm theo.
 

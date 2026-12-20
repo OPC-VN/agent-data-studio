@@ -181,7 +181,7 @@ def test_t01_external_binding_used_and_same_station_spelling_accepted(checkout, 
 
 def test_t01_basic_without_binding_follows_ads_data_then_workspace(checkout, outside_cwd, tmp_path):
     station = _external_station(tmp_path)
-    workspace = checkout / "workspace"
+    workspace = checkout / "workspaces"
 
     assert _same(_probe_data_dir(checkout, outside_cwd, ADS_DATA=station)["data_dir"], station)
     assert _same(_probe_data_dir(checkout, outside_cwd)["data_dir"], workspace)
@@ -206,12 +206,12 @@ def test_t01_legacy_source_config_requires_explicit_station(checkout, outside_cw
 # ---------------------------------------------------------------------------
 
 def test_t02_station_inside_source_rejected(checkout, outside_cwd, tmp_path):
-    for bad in (checkout, checkout / "skills", checkout / "powerbi_agent", checkout / "workspace" / "team"):
+    for bad in (checkout, checkout / "skills", checkout / "powerbi_agent", checkout / "workspaces" / "team"):
         out = _probe_data_dir(checkout, outside_cwd, ADS_DATA=bad)
         assert out.get("error") == "ValueError", (bad, out)
 
     # Binding trạm ngoài không được trỏ về workspace của chính checkout.
-    _bind(checkout, checkout / "workspace")
+    _bind(checkout, checkout / "workspaces")
     out = _probe_data_dir(checkout, outside_cwd)
     assert out.get("error") == "ValueError", out
 
@@ -326,7 +326,7 @@ def test_t25a_external_install_keeps_repo_index_and_tree_clean(source_fixture):
     assert result.returncode == 0, result.stdout[-1500:] + result.stderr[-1500:]
 
     assert (station / "projects").is_dir() and (station / "config.env").is_file()
-    assert not (source / "workspace").exists()
+    assert not (source / "workspaces").exists()
     assert _git(source, "check-ignore", "-q", ".ads-binding.json").returncode == 0
     assert _git(source, "ls-files", "--cached").stdout.strip() == ""
     status = _git(source, "-c", "core.quotePath=false", "status", "--porcelain", "--ignored", "-uall")

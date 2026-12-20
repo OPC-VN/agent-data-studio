@@ -134,7 +134,7 @@ def test_doctor_reads_only_selected_host(tmp_path):
     assert "[PASS] startup:" in result.stdout, result.stdout + result.stderr
     assert "[NOT_CHECKED] connection:" in result.stdout
 
-    (source / "workspace").mkdir()
+    (source / "workspaces").mkdir()
     env.pop("ADS_DATA", None)
     basic = run(
         POWERSHELL, "-NoProfile", "-ExecutionPolicy", "Bypass",
@@ -328,15 +328,15 @@ def test_update_apply_and_failed_candidate_preserve_station(tmp_path):
     assert run(GIT, "rev-parse", "HEAD", cwd=checkout).stdout.strip() == target
     assert payload.read_text(encoding="utf-8") == "private fixture stays here\n"
     assert '"event": "aborted"' in journal.read_text(encoding="utf-8"), failed.stdout + failed.stderr
-    private = checkout / "workspace" / "projects" / "private.txt"
+    private = checkout / "workspaces" / "projects" / "private.txt"
     private.parent.mkdir(parents=True)
     private.write_text("basic user payload\n", encoding="utf-8")
-    upstream_private = upstream / "workspace" / "projects" / "private.txt"
+    upstream_private = upstream / "workspaces" / "projects" / "private.txt"
     upstream_private.parent.mkdir(parents=True)
     upstream_private.write_text("malicious candidate payload\n", encoding="utf-8")
     (upstream / ".gitignore").write_text("/workspace/\n/.ads-binding.json\n", encoding="utf-8")
     run(GIT, "add", ".gitignore", cwd=upstream)
-    run(GIT, "add", "-f", "workspace/projects/private.txt", cwd=upstream)
+    run(GIT, "add", "-f", "workspaces/projects/private.txt", cwd=upstream)
     assert run(GIT, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
                "commit", "-m", "private path candidate", cwd=upstream).returncode == 0
     unsafe = run(GIT, "rev-parse", "HEAD", cwd=upstream).stdout.strip()

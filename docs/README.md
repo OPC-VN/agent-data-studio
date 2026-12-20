@@ -20,4 +20,4 @@ Header và footer là cùng một khối markup chép vào năm trang chính (kh
 
 Năm trang nạp `assets/site.css?v=…` và `assets/site.js?v=…`. GitHub Pages cho trình duyệt giữ cache khoảng 10 phút, nên sửa CSS/JS thì **đổi số `v=` ở cả năm trang** (dùng ngày, vd `20260929`) — nếu không, khách quay lại sẽ thấy HTML mới ghép với CSS cũ.
 
-Gallery mẫu công khai chỉ được thêm kit sau khi kiểm tra quyền sử dụng, dữ liệu và bản xem trước. Dữ liệu dự án của người dùng nằm ở `workspace/` hoặc trạm ngoài do họ chọn; không được đưa vào `docs/`.
+Gallery mẫu công khai chỉ được thêm kit sau khi kiểm tra quyền sử dụng, dữ liệu và bản xem trước. Dữ liệu dự án của người dùng nằm ở `workspaces/` hoặc trạm ngoài do họ chọn; không được đưa vào `docs/`.

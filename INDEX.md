@@ -20,14 +20,14 @@
 | [`INSTALL.md`](INSTALL.md) | Hướng dẫn cài dành cho AI agent và bản gốc của prompt copy-dán | Có |
 | [`hosts/`](hosts/) | Hướng dẫn đăng ký MCP cho từng ứng dụng AI | Có |
 | [`samples/`](samples/) | Dữ liệu tổng hợp cho bài thử đầu tiên | Có |
-| `workspace/` | Dự án, tri thức, kết quả và cấu hình cá nhân của bản cài cơ bản | **Không** — Git bỏ qua cả thư mục |
+| `workspaces/` | Dự án, tri thức, kết quả và cấu hình cá nhân của bản cài cơ bản | **Không** — Git bỏ qua cả thư mục |
 | `ADS_DATA` bên ngoài repo | Trạm đã có của người dùng nâng cao | Không |
 
-Mã nguồn, skill và script luôn được đọc hoặc chạy từ checkout này. Bản cài cơ bản giữ `workspace/` cùng một thư mục repo cho dễ tìm; Git không theo dõi nó. Nếu dùng trạm ngoài, installer lưu đường dẫn trong `.ads-binding.json` cục bộ (cũng bị Git bỏ qua). Trước khi thêm file lên Git, xem `git status`.
+Mã nguồn, skill và script luôn được đọc hoặc chạy từ checkout này. Bản cài cơ bản giữ `workspaces/` cùng một thư mục repo cho dễ tìm; Git không theo dõi nó. Nếu dùng trạm ngoài, installer lưu đường dẫn trong `.ads-binding.json` cục bộ (cũng bị Git bỏ qua). Trước khi thêm file lên Git, xem `git status`.
 
 ## Bạn có thể làm gì?
 
-**Phân tích dữ liệu:** dùng [`data-discovery`](skills/data-discovery/SKILL.md) để tìm hiểu bài toán, [`data-mockup`](skills/data-mockup/SKILL.md) để tạo dữ liệu mẫu, rồi lưu kết quả trong `workspace/outputs/`. [CSV thực hành](samples/README.md) không cần Power BI.
+**Phân tích dữ liệu:** dùng [`data-discovery`](skills/data-discovery/SKILL.md) để tìm hiểu bài toán, [`data-mockup`](skills/data-mockup/SKILL.md) để tạo dữ liệu mẫu, rồi lưu kết quả trong `workspaces/outputs/`. [CSV thực hành](samples/README.md) không cần Power BI.
 
 **Làm Power BI:** dùng [`pbi-model`](skills/pbi-model/SKILL.md), [`pbi-analysis`](skills/pbi-analysis/SKILL.md), [`pbi-design`](skills/pbi-design/SKILL.md), [`pbi-build`](skills/pbi-build/SKILL.md), [`pbi-review`](skills/pbi-review/SKILL.md), [`pbi-publish`](skills/pbi-publish/SKILL.md) và [`pbi-knowledge`](skills/pbi-knowledge/SKILL.md). MCP có công cụ khám phá model, truy vấn DAX có policy, sửa model, áp kit và lưu tri thức dự án. Power BI Desktop và ADOMD.NET chỉ cần cho công việc với Desktop; Service có bước đăng nhập riêng.
 
@@ -48,6 +48,6 @@ Các lệnh có thể gọi và cách gọi khác nhau giữa các host. Tám fi
 
 ## Đường dẫn quan trọng
 
-`workspace/projects/<ten-du-an>/` dành cho dự án; `workspace/knowledge/` cho tri thức dùng lại; `workspace/outputs/` cho kết quả; `workspace/state/` cho trạng thái cục bộ. Cấu hình không chứa mật khẩu ở `workspace/config.env`. Khóa cho Power BI Service chỉ được cung cấp khi dùng Service, trong file secret riêng ngoài Git. Repo có [mẫu cấu hình](.env.example) và [mẫu policy](policy.example.json).
+`workspaces/projects/<ten-du-an>/` dành cho dự án; `workspaces/knowledge/` cho tri thức dùng lại; `workspaces/outputs/` cho kết quả; `workspaces/state/` cho trạng thái cục bộ. Cấu hình không chứa mật khẩu ở `workspaces/config.env`. Khóa cho Power BI Service chỉ được cung cấp khi dùng Service, trong file secret riêng ngoài Git. Repo có [mẫu cấu hình](.env.example) và [mẫu policy](policy.example.json).
 
 Khi sửa file PBIR trên đĩa, hãy đóng báo cáo `.pbip` trong Power BI Desktop trước để bản đang mở không ghi đè kết quả. Với model hoặc report có nhiều agent tham gia, chỉ một agent ghi tại một thời điểm.

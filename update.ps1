@@ -93,7 +93,7 @@ try:
     if any(name.lower() == ".gitignore" or name.lower().endswith("/.gitignore") for name in changed if name):
         print("CANDIDATE_FAIL ignore rules changed; manual upgrade required")
         sys.exit(1)
-    private_roots = {"workspace", ".venv", "lab", "out", "audit"}
+    private_roots = {"workspaces", "workspace", ".venv", "lab", "out", "audit"}
     private_files = {".ads-binding.json", "config.env", "secrets.env", "policy.json", "knowledge.config.json"}
     for name in names:
         parts = name.replace("\\", "/").lower().split("/")

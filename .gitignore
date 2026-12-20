@@ -39,6 +39,7 @@ knowledge.config.json
 # Local planning notes are not part of the public source release
 docs/plans/
 # Basic workspace and local binding are private machine data
+/workspaces/
 /workspace/
 /.ads-binding.json
 # Legacy runtime data

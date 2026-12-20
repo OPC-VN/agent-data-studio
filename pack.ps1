@@ -48,7 +48,7 @@ foreach ($name in $tracked) {
         throw "HEAD chứa file ngoài allowlist public: $normalized"
     }
     if ($normalized -ne '.env.example' -and
-        $normalized -match '(^|/)(workspace|\.venv|\.env(?:\.[^/]*)?|config\.env|secrets\.env|policy\.json|knowledge\.config\.json|docs/internal)(/|$)') {
+        $normalized -match '(^|/)(workspaces?|\.venv|\.env(?:\.[^/]*)?|config\.env|secrets\.env|policy\.json|knowledge\.config\.json|docs/internal)(/|$)') {
         throw "HEAD chứa dữ liệu/cấu hình riêng: $normalized"
     }
 }
@@ -91,7 +91,7 @@ $archive = [System.IO.Compression.ZipFile]::OpenRead($zip)
 try {
     $bad = @($archive.Entries | Where-Object {
         $name = $_.FullName.Replace('\','/').ToLowerInvariant()
-        $name -match '(^|/)(workspace|\.venv|\.env|config\.env|secrets\.env|policy\.json|knowledge\.config\.json|docs/internal)(/|$)' -or
+        $name -match '(^|/)(workspaces?|\.venv|\.env|config\.env|secrets\.env|policy\.json|knowledge\.config\.json|docs/internal)(/|$)' -or
         $name -eq '.ads-binding.json'
     })
     if ($bad.Count -gt 0) { throw 'Artifact chứa file dữ liệu/cấu hình riêng; không được phát hành.' }

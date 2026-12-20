@@ -121,7 +121,7 @@ def test_install_rejects_bad_manifest_before_writing(station_case, field, value)
     errors = result.stderr.splitlines()
     assert len(errors) == 1 and errors[0].startswith("WS_BAD_MANIFEST:")
     assert _files(source.parent) == before
-    assert not (source / "workspace").exists()
+    assert not (source / "workspaces").exists()
     assert not default.exists()
 
 
@@ -141,7 +141,7 @@ def test_install_uses_changed_map_target(station_case, root_env):
     assert json.loads((source / ".ads-binding.json").read_text(encoding="utf-8")) == {"station_root": str(moved)}
     assert (moved / "config.env").is_file()
     assert not default.exists()
-    assert not (source / "workspace").exists()
+    assert not (source / "workspaces").exists()
 
 
 @pytest.mark.parametrize("selection", ["ADS_DATA", "binding", "conflict"])
@@ -179,7 +179,7 @@ def test_install_standalone_does_not_need_manifest(station_case):
     result = _run(source, env)
 
     assert result.returncode == 0, result.stdout + result.stderr
-    assert (source / "workspace" / "config.env").is_file()
+    assert (source / "workspaces" / "config.env").is_file()
     assert not (source / ".ads-binding.json").exists()
     assert not default.exists()
 
@@ -194,7 +194,7 @@ def test_install_reports_missing_resolver_before_writing(station_case):
     assert result.returncode == 2, result.stdout + result.stderr
     assert "WS_BAD_CONFIG:" in result.stderr
     assert _files(source.parent) == before
-    assert not (source / "workspace").exists()
+    assert not (source / "workspaces").exists()
     assert not default.exists()
 
 
@@ -216,7 +216,7 @@ def test_doctor_reports_station_with_only_station_env(station_case):
     env.pop("OPCOS_ROOT")
     env["WS_AGENT_DATA_STUDIO"] = str(station)
     station.mkdir(parents=True)
-    (source / "workspace").mkdir()
+    (source / "workspaces").mkdir()
 
     result = _run(source, env, "doctor")
 
@@ -230,7 +230,7 @@ def test_local_station_link_without_opcos_env(station_case, entrypoint):
     env.pop("OPCOS_ROOT")
     station.mkdir(parents=True)
     _write_json(source / "studio.local.json", {"station": str(station)})
-    (source / "workspace").mkdir()
+    (source / "workspaces").mkdir()
 
     result = _run(source, env, entrypoint)
 

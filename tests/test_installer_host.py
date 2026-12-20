@@ -368,7 +368,7 @@ def test_unknown_host_is_refused_before_any_write(source_fixture):
     result = _install(source, home, "claude-dekstop")
     assert result.returncode == 1, result.stdout[-1800:] + result.stderr[-1800:]
     assert "claude-dekstop" in result.stdout
-    assert not (source / "workspace").exists()
+    assert not (source / "workspaces").exists()
     # PowerShell tự tạo thư mục hồ sơ của chính nó dưới hồ sơ giả; chỉ kiểm cấu hình host.
     assert not (home / ".codex").exists() and not (home / ".claude.json").exists()
     assert not _desktop_config(home).exists()

@@ -1,7 +1,7 @@
-"""Knowledge OS — dự án riêng trong `workspace/` basic hoặc trạm ADS_DATA.
+"""Knowledge OS — dự án riêng trong `workspaces/` basic hoặc trạm ADS_DATA.
 
 Engine, script và skill luôn thuộc source repo. Dữ liệu nằm trong station; riêng
-basic cho phép `workspace/` bị Git bỏ qua. Con trỏ dự án sống ở station/config.env,
+basic cho phép `workspaces/` bị Git bỏ qua. Con trỏ dự án sống ở station/config.env,
 credential chỉ được nạp khi dùng Power BI Service. Cấu hình đời cũ chỉ để đọc và
 migrate; không ghi nội dung dự án hay policy vào cây source được Git theo dõi.
 """
@@ -284,7 +284,7 @@ def ensure_outside_repo(path: str, what: str = "dữ liệu", allow_public_kits:
         # Host UNC không tồn tại/không phản hồi → không xác định được ⇒ FAIL CLOSED.
         raise ValueError(f"TỪ CHỐI ghi {what}: không phân giải được đường dẫn.") from None
 
-    workspace = os.path.join(_REPO_ROOT, "workspace")
+    workspace = os.path.join(_REPO_ROOT, "workspaces")
     anchored_workspace = os.path.normcase(os.path.abspath(workspace))
     lexical_workspace = (
         lexical == anchored_workspace

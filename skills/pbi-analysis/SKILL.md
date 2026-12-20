@@ -44,7 +44,7 @@ PII bị chặn, mọi truy vấn có audit. Chọn đúng tầng công cụ đ�
 | 3 | Chính sách: hỏi cột PII → `policy.json`; nhắc aggregate-only | [mcp-tools](references/kpim/mcp-tools.md) §an toàn | User đã trả lời (hoặc xác nhận không có PII) |
 | 4 | Truy vấn tổng hợp: viết DAX theo grain của câu hỏi | [operations](references/kpim/operations.md) | Bảng Markdown; audit không có verdict `blocked` bất thường |
 | 5 | Soát số trước thiết kế: đối chiếu 1–2 con số biết trước với `METRICS_CALCULATION` | — | Khớp → [`pbi-design`](../pbi-design/SKILL.md); lệch → [`pbi-review`](../pbi-review/SKILL.md) hoặc quay lại [`pbi-model`](../pbi-model/SKILL.md) |
-| 6 | (Tuỳ chọn) `distill_model_schema` vào `<trạm>/projects/<slug>/` | [mcp-tools](references/kpim/mcp-tools.md) | Blueprint + ERD ở `workspace/` bị Git bỏ qua hoặc trạm ngoài |
+| 6 | (Tuỳ chọn) `distill_model_schema` vào `<trạm>/projects/<slug>/` | [mcp-tools](references/kpim/mcp-tools.md) | Blueprint + ERD ở `workspaces/` bị Git bỏ qua hoặc trạm ngoài |
 
 Truy vấn bị chặn → viết lại theo gợi ý của engine, **không** tìm cách lách (vd `TOPN` cực lớn).
 

@@ -36,7 +36,7 @@ def test_python_override_without_skipvenv_is_refused_before_write(source_fixture
     assert "POWERBI_INSTALL_PYTHON" in result.stdout and "-SkipVenv (CI/test)" in result.stdout
     # Không pip install vào Python chỉ định, không dựng trạm, không coi nó là venv.
     assert not calls.exists(), calls.read_text(encoding="ascii", errors="replace")
-    assert not (source / "workspace").exists()
+    assert not (source / "workspaces").exists()
     assert not (source / ".venv").exists()
 
 
@@ -76,12 +76,12 @@ def test_switch_from_workspace_with_data_to_external_station_warns(source_fixtur
     source = source_fixture
     first = run_install(source)
     assert first.returncode == 0, first.stdout[-1500:] + first.stderr[-1500:]
-    keep = source / "workspace" / "projects" / "keep.txt"
+    keep = source / "workspaces" / "projects" / "keep.txt"
     keep.write_text("user data", encoding="utf-8")
     station = source.parent / "station"
     second = run_install(source, ads_data=str(station))
     assert second.returncode == 0, second.stdout[-1500:] + second.stderr[-1500:]
-    assert "[!] workspace/" in second.stdout, second.stdout[-1500:]
+    assert "[!] workspaces/" in second.stdout, second.stdout[-1500:]
     assert keep.read_text(encoding="utf-8") == "user data"  # không di chuyển dữ liệu
     assert not (station / "projects" / "keep.txt").exists()
     assert Path(station / "config.env").is_file()
