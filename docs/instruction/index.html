@@ -120,7 +120,7 @@
         <div class="ficon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 12h16"/><path d="M10 7.5h4"/><path d="M10 16.5h4"/></svg></div>
         <h3>Tủ hồ sơ riêng của bạn<small>= trạm dữ liệu</small></h3>
         <p>Ghi chú, quyết định và bài học của từng dự án nằm ở đây, trên máy bạn. Tủ này không bao giờ được đưa lên GitHub.</p>
-        <span class="kbd">workspace/ · ADS_DATA</span>
+        <span class="kbd">workspaces/ · ADS_DATA</span>
       </div>
       <div class="card">
         <div class="ficon ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></div>
@@ -180,7 +180,7 @@
     <div class="example">
       <div class="copy reveal">
         <p>Repo có sẵn file <code class="inline">samples/sales-demo.csv</code>: 12 dòng bán hàng giả lập theo tháng, vùng và nhóm hàng. Bạn chưa cần cài Power BI để thử.</p>
-        <p>Agent mở chương <b>khảo sát dữ liệu</b> trong sổ tay (skill <code class="inline">data-discovery</code>), kiểm file, tính con số và lưu ghi chú vào tủ hồ sơ của bạn (<code class="inline">workspace/outputs/</code>).</p>
+        <p>Agent mở chương <b>khảo sát dữ liệu</b> trong sổ tay (skill <code class="inline">data-discovery</code>), kiểm file, tính con số và lưu ghi chú vào tủ hồ sơ của bạn (<code class="inline">workspaces/outputs/</code>).</p>
         <p><b>Mẹo bắt lỗi:</b> con số đúng nằm sẵn trong <code class="inline">samples/README.md</code>. Nếu agent báo khác 182 đơn, hãy bảo nó chỉ ra các dòng đã cộng trước khi tin.</p>
       </div>
       <div class="dialog reveal" role="group" aria-label="Hội thoại mẫu với dữ liệu CSV">
@@ -192,7 +192,7 @@
           <span class="who ag">AGENT</span>
           <div class="say">
             <span class="tool">đọc skill data-discovery</span>
-            <p>Đã kiểm 12 dòng, không có ô trống. Tổng <b>182 đơn · 20.350.000 VND</b>. Gợi ý: (1) Vùng North hay South tăng doanh thu nhanh hơn qua 3 tháng? (2) Notebook ít đơn hơn Accessory nhưng chiếm bao nhiêu phần doanh thu? (3) Giá trị trung bình mỗi đơn có đổi theo tháng không? Ghi chú đã lưu vào <code class="inline">workspace/outputs/</code>.</p>
+            <p>Đã kiểm 12 dòng, không có ô trống. Tổng <b>182 đơn · 20.350.000 VND</b>. Gợi ý: (1) Vùng North hay South tăng doanh thu nhanh hơn qua 3 tháng? (2) Notebook ít đơn hơn Accessory nhưng chiếm bao nhiêu phần doanh thu? (3) Giá trị trung bình mỗi đơn có đổi theo tháng không? Ghi chú đã lưu vào <code class="inline">workspaces/outputs/</code>.</p>
           </div>
         </div>
         <div class="line">
@@ -371,7 +371,7 @@
       <dt><code>Agent chuyên trách</code></dt>
       <dd>Đồng nghiệp làm một vai hẹp; có 2 agent: <b>pbi-knowledge-curator</b> đóng gói bài học, <b>pbi-render-reviewer</b> chấm ảnh chụp trang. <a href="../architecture/#lenh-agent">Bản kỹ thuật</a></dd>
       <dt><code>Trạm dữ liệu</code> / Knowledge Dir</dt>
-      <dd>Tủ hồ sơ riêng trên máy bạn: <code class="inline">workspace/</code> trong repo, hoặc một thư mục khác do bạn chọn qua <code class="inline">ADS_DATA</code>. <a href="../architecture/#tram">Bản kỹ thuật</a></dd>
+      <dd>Tủ hồ sơ riêng trên máy bạn: <code class="inline">workspaces/</code> trong repo, hoặc một thư mục khác do bạn chọn qua <code class="inline">ADS_DATA</code>. <a href="../architecture/#tram">Bản kỹ thuật</a></dd>
       <dt><code>Template kit</code></dt>
       <dd>Một trang báo cáo đẹp đã được cắt thành khuôn, để dựng trang mới giữ nguyên kiểu dáng. <a href="../architecture/#template-kit">Bản kỹ thuật</a></dd>
       <dt><code>PBIP / PBIR</code></dt>

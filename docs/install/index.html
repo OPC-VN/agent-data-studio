@@ -86,7 +86,7 @@
     <p class="crumb"><a href="../">Trang chủ</a> / Cài đặt</p>
     <span class="eyebrow"><span class="dot"></span>Cài bằng ứng dụng AI bạn đang dùng</span>
     <h1>Dán một yêu cầu.<br><span style="color:var(--accent)">Agent cài giúp bạn.</span></h1>
-    <p class="lead">Codex, Claude Code, Claude Desktop hay Google Antigravity đều dùng chung một yêu cầu. Agent đọc hướng dẫn cài ngay trong repo, <b>hỏi bạn trước</b> khi cài thêm phần mềm, rồi cài, kiểm tra và báo lại từng bước. Dữ liệu của bạn nằm trong <code class="inline">workspace/</code> của repo.</p>
+    <p class="lead">Codex, Claude Code, Claude Desktop hay Google Antigravity đều dùng chung một yêu cầu. Agent đọc hướng dẫn cài ngay trong repo, <b>hỏi bạn trước</b> khi cài thêm phần mềm, rồi cài, kiểm tra và báo lại từng bước. Dữ liệu của bạn nằm trong <code class="inline">workspaces/</code> của repo.</p>
     <!-- Infographic: bốn bước cài, mỗi bước là link tới chặng chi tiết bên dưới (cùng số, cùng màu với đường ray) -->
     <ol class="ig ig-track ig-h path-ig reveal" aria-label="Bốn bước cài đặt">
       <li class="ig-step c-acc" style="--i:0"><span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-clip"/></svg><span class="ig-num">1</span></span>
@@ -185,9 +185,9 @@ winget install --id 9NTXR16HNW1T --source msstore</code></pre></div>
       <p class="mode-note">Dòng cuối là Power BI Desktop, có thể cài sau. Script của repo chạy bằng <code class="inline">-ExecutionPolicy Bypass</code> cho riêng lệnh đó; agent không đổi chính sách của máy. Nếu tổ chức chặn script, hãy nhờ IT.</p>
       <div class="station-map" aria-label="Cấu trúc sau khi cài">
         <div><b>agent-data-studio/</b><span>Mã nguồn, engine, scripts, skills. Cập nhật tại đây.</span></div>
-        <div><b>workspace/</b><span>Projects, knowledge, outputs và state cá nhân. Git bỏ qua toàn bộ.</span></div>
+        <div><b>workspaces/</b><span>Projects, knowledge, outputs và state cá nhân. Git bỏ qua toàn bộ.</span></div>
       </div>
-      <p class="mode-note">Đã có trạm dữ liệu riêng? Nói với agent đường dẫn đó trước khi cài để nó đặt <code class="inline">ADS_DATA</code>. Chế độ mặc định dùng <code class="inline">workspace/</code>.</p>
+      <p class="mode-note">Đã có trạm dữ liệu riêng? Nói với agent đường dẫn đó trước khi cài để nó đặt <code class="inline">ADS_DATA</code>. Chế độ mặc định dùng <code class="inline">workspaces/</code>.</p>
       <div class="step-check"><svg class="ig-ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Kiểm tra:</b> Bạn biết agent sẽ cài gì, ở đâu, và đã đồng ý.</span></div>
     </section>
 
@@ -213,13 +213,13 @@ winget install --id 9NTXR16HNW1T --source msstore</code></pre></div>
       <span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-table"/></svg><span class="ig-num">4</span></span>
       <span class="step-kicker">Bước 04 / Làm việc đầu tiên</span>
       <h2>Thử với dữ liệu mẫu, rồi nối Power BI</h2>
-      <p>Agent thường đã làm bài mẫu ở cuối lượt cài. Muốn tự thử lại, gửi yêu cầu dưới đây. Kết quả nằm trong <code class="inline">workspace/outputs/</code>, không đưa vào Git; con số đúng là <b>182 đơn, 20.350.000 VND</b>.</p>
+      <p>Agent thường đã làm bài mẫu ở cuối lượt cài. Muốn tự thử lại, gửi yêu cầu dưới đây. Kết quả nằm trong <code class="inline">workspaces/outputs/</code>, không đưa vào Git; con số đúng là <b>182 đơn, 20.350.000 VND</b>.</p>
       <div class="code-card">
         <div class="code-top"><span class="fn">Yêu cầu đầu tiên</span><button class="copy-btn" type="button" aria-label="Sao chép yêu cầu đầu tiên"><span class="lbl">Sao chép</span></button></div>
         <div class="code-scroll"><pre><code>Trong repo này, đọc skills/data-discovery/SKILL.md
 và samples/sales-demo.csv. Hãy tóm tắt bộ dữ liệu,
 đề xuất 3 câu hỏi kinh doanh, kiểm tra tổng số đơn
-và doanh thu, rồi lưu ghi chú vào workspace/outputs/.</code></pre></div>
+và doanh thu, rồi lưu ghi chú vào workspaces/outputs/.</code></pre></div>
       </div>
       <p class="mode-note">Với Power BI, mở tệp <code class="inline">.pbix</code> trước rồi hỏi: “Liệt kê các model đang mở và các bảng của model; chưa chỉnh sửa gì.”</p>
       <div class="step-check"><svg class="ig-ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Hoàn tất:</b> AI tạo được ghi chú mẫu với đúng con số và bạn biết kết quả nằm ở đâu.</span></div>

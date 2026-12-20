@@ -103,7 +103,7 @@ class TestNoPrivateArtifactsTracked:
 
 
 class TestSourceBoundary:
-    """Chỉ source được theo dõi; đầu ra nằm ở workspace/ bị ignore hoặc trạm ngoài."""
+    """Chỉ source được theo dõi; đầu ra nằm ở workspaces/ bị ignore hoặc trạm ngoài."""
 
     # Danh sách file gốc repo được phép — mọi thứ khác là ứng viên "lỡ tay".
     ALLOWED_ROOT_FILES = {

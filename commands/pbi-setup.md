@@ -5,7 +5,7 @@ description: Thiết lập nơi lưu tri thức dự án trong trạm dữ liệ
 Thiết lập tri thức của Agent Data Studio: $ARGUMENTS
 
 1. Gọi `knowledge_status`. Nếu đã có trạm và dự án, báo đường dẫn hiện tại; chỉ đổi nơi lưu khi người dùng yêu cầu.
-2. Chưa thiết lập thì dùng `workspace/` của checkout ở chế độ basic. Nếu người dùng đã chọn trạm ngoài, dùng đường dẫn từ `ADS_DATA`. Không tự chuyển dữ liệu giữa hai trạm.
+2. Chưa thiết lập thì dùng `workspaces/` của checkout ở chế độ basic. Nếu người dùng đã chọn trạm ngoài, dùng đường dẫn từ `ADS_DATA`. Không tự chuyển dữ liệu giữa hai trạm.
 3. Gọi `setup_knowledge(path)` với nơi lưu dự án được chọn; đọc lại `knowledge_status` để xác nhận đường dẫn thực tế.
 4. Giới thiệu ngắn `projects/`, `knowledge/`, `templates/`, `INDEX.md` và `TIMELINE.md`, rồi gợi ý bước tiếp theo theo nhu cầu.
 

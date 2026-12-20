@@ -14,7 +14,7 @@ thành tri thức tái dùng, KHÔNG tích rác.
 ## Đầu vào
 Prompt cho bạn đường dẫn trạm và (tuỳ chọn) slug dự án vừa xong. Không có đường dẫn trong prompt →
 gọi `knowledge_status` để xác định `POWERBI_PROJECT_DIR` từ cấu hình của trạm đang dùng:
-`workspace/` cho basic hoặc trạm ngoài qua `ADS_DATA`. Không tự tìm trong home hay chép skill/engine sang trạm.
+`workspaces/` cho basic hoặc trạm ngoài qua `ADS_DATA`. Không tự tìm trong home hay chép skill/engine sang trạm.
 
 ## Quy trình pack
 
@@ -37,7 +37,7 @@ gọi `knowledge_status` để xác định `POWERBI_PROJECT_DIR` từ cấu hì
 ## Luật
 - Append-only với TIMELINE; không xoá lịch sử.
 - Không đụng file trong `projects/` (chỉ đọc) — trừ khi được yêu cầu sửa link trong PROJECT.md.
-- Tri thức là của người dùng, nằm trong trạm dữ liệu (`workspace/` bị Git bỏ qua hoặc `ADS_DATA` ngoài repo) — KHÔNG đề xuất commit vào repo công khai.
+- Tri thức là của người dùng, nằm trong trạm dữ liệu (`workspaces/` bị Git bỏ qua hoặc `ADS_DATA` ngoài repo) — KHÔNG đề xuất commit vào repo công khai.
 - Không ghi tên khách hàng/đường máy vào bài học thuộc trục chung khi user định chia sẻ; bài học chỉ dùng nội bộ thì
   vẫn nằm trong trạm dữ liệu của người dùng.
 - Viết tiếng Việt gọn, mỗi file ≤ ~40 dòng.

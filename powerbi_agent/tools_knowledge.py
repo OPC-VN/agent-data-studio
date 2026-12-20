@@ -47,7 +47,7 @@ def register(mcp):
     @mcp.tool()
     def setup_knowledge(path: str = "") -> str:
         """
-        Thiết lập thư mục dự án tại `path`; mặc định là workspace/ trong checkout.
+        Thiết lập thư mục dự án tại `path`; mặc định là workspaces/ trong checkout.
         Nếu chọn nơi khác, phải là thư mục ngoài vùng source của repo.
 
         Con trỏ ghi thành 1 dòng POWERBI_PROJECT_DIR trong station/config.env (có backup).

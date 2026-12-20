@@ -4,7 +4,7 @@ description: Chọn quy trình dữ liệu và Power BI theo nhu cầu và công
 
 Hỗ trợ chọn bước tiếp theo: $ARGUMENTS
 
-Đọc skill và workflow từ repo đang chạy. Dữ liệu dự án ở `workspace/` (basic, bị Git bỏ qua) hoặc trạm ngoài do `ADS_DATA` chỉ định. Không chép skill, engine hay workflow sang trạm.
+Đọc skill và workflow từ repo đang chạy. Dữ liệu dự án ở `workspaces/` (basic, bị Git bỏ qua) hoặc trạm ngoài do `ADS_DATA` chỉ định. Không chép skill, engine hay workflow sang trạm.
 
 Nếu người dùng đã nêu việc cụ thể, trả lời thẳng quy trình phù hợp. Nếu chưa, hỏi họ muốn khảo sát dữ liệu, tạo dữ liệu mẫu, phân tích CSV, làm Power BI hay tra lại kinh nghiệm cũ.
 

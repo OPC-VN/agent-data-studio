@@ -22,7 +22,7 @@ MANIFEST = {
     "area_id": "data",
     "station_kind": "studio",
     "clients": False,
-    "standalone_dir": "workspace",
+    "standalone_dir": "workspaces",
     "legacy_envs": ["ADS_DATA"],
     "slots": {
         name: name for name in
@@ -95,13 +95,13 @@ def test_standalone(checkout, git_marker):
         (checkout / ".git").mkdir()
     result = _root(checkout)
     if git_marker:
-        assert (result.returncode, result.stdout.splitlines()) == (0, [str(checkout / "workspace")]), result.stderr
+        assert (result.returncode, result.stdout.splitlines()) == (0, [str(checkout / "workspaces")]), result.stderr
     else:
         assert result.returncode == 3
         assert not result.stdout
         assert result.stderr.startswith("WS_STATION_UNSET:")
-    assert _env.data_dir() == str(checkout / "workspace")
-    assert not (checkout / "workspace").exists()
+    assert _env.data_dir() == str(checkout / "workspaces")
+    assert not (checkout / "workspaces").exists()
 
 
 def test_rf5_engine_follows_station_env(checkout, tmp_path, monkeypatch):
@@ -139,7 +139,7 @@ def test_engine_rejects_station_env_pointing_to_plugin_cache(checkout, tmp_path,
     with pytest.raises(RuntimeError, match="WS_STATION_UNSET:.*bộ nhớ đệm"):
         _env.data_dir()
     assert not cache.exists()
-    assert not (checkout / "workspace").exists()
+    assert not (checkout / "workspaces").exists()
 
 
 @pytest.mark.parametrize("shell", ["pwsh", "powershell"])

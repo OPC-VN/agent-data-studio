@@ -55,7 +55,7 @@ def test_basic_station_created_and_idempotent(source_fixture):
     source = source_fixture
     first = run_install(source)
     assert first.returncode == 0, first.stdout[-1500:] + first.stderr[-1500:]
-    station = source / "workspace"
+    station = source / "workspaces"
     for name in ("projects", "knowledge", "outputs", "state", "config.env"):
         assert (station / name).exists(), name
     marker = station / "projects" / "keep.txt"
@@ -74,7 +74,7 @@ def test_external_station_binding_and_conflict(source_fixture):
     assert first.returncode == 0, first.stdout[-1500:] + first.stderr[-1500:]
     assert (station / "projects").is_dir()
     assert (station / "config.env").is_file()
-    assert not (source / "workspace").exists()
+    assert not (source / "workspaces").exists()
     binding = source / ".ads-binding.json"
     before = binding.read_bytes()
     different = source.parent / "different-station"
@@ -87,23 +87,23 @@ def test_external_station_binding_and_conflict(source_fixture):
 @pytest.mark.skipif(sys.platform != "win32", reason="installer chạy trên Windows")
 def test_nested_workspace_refused_before_write(source_fixture):
     source = source_fixture
-    result = run_install(source, ads_data=str(source / "workspace" / "team"))
+    result = run_install(source, ads_data=str(source / "workspaces" / "team"))
     assert result.returncode != 0
-    assert not (source / "workspace").exists()
+    assert not (source / "workspaces").exists()
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="installer chạy trên Windows")
 def test_forced_tracked_workspace_refused_before_write(source_fixture):
     source = source_fixture
     subprocess.run(["git", "init", "-q", str(source)], check=True, capture_output=True)
-    candidate = source / "workspace" / "private.txt"
+    candidate = source / "workspaces" / "private.txt"
     candidate.parent.mkdir()
     candidate.write_text("fixture only", encoding="utf-8")
-    subprocess.run(["git", "-C", str(source), "add", "-f", "workspace/private.txt"],
+    subprocess.run(["git", "-C", str(source), "add", "-f", "workspaces/private.txt"],
                    check=True, capture_output=True)
     result = run_install(source)
     assert result.returncode != 0
-    assert not (source / "workspace" / "projects").exists()
+    assert not (source / "workspaces" / "projects").exists()
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="installer chạy trên Windows")
@@ -112,7 +112,7 @@ def test_plugin_check_does_not_create_station(source_fixture):
     (source / ".ads-binding.json").write_text("{}", encoding="utf-8")
     result = run_install(source, only_plugin=True)
     assert result.returncode == 0, result.stdout[-1500:] + result.stderr[-1500:]
-    assert not (source / "workspace").exists()
+    assert not (source / "workspaces").exists()
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="installer chạy trên Windows")
@@ -249,7 +249,7 @@ def test_installer_adomd_check_uses_engine_rules(source_fixture):
     assert "Tìm thấy ADOMD.NET" not in result.stdout  # không lặng lẽ rơi về SSMS/GAC
 
     del env["ADOMD_LIB_DIR"]
-    (source / "workspace" / "config.env").write_text(f"ADOMD_LIB_DIR={chosen}\n", encoding="utf-8")
+    (source / "workspaces" / "config.env").write_text(f"ADOMD_LIB_DIR={chosen}\n", encoding="utf-8")
     result = _install_utf8(source, env, "-SkipVenv", "-SkipHosts")
     assert result.returncode == 0, result.stdout[-1500:] + result.stderr[-1500:]
     assert f"Tìm thấy ADOMD.NET (ADOMD_LIB_DIR): {chosen}" in result.stdout, result.stdout[-1500:]

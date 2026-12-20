@@ -13,7 +13,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Hosts claude-
 powershell -NoProfile -ExecutionPolicy Bypass -File .\doctor.ps1 -Hosts claude-desktop
 ```
 
-`-ExecutionPolicy Bypass` chỉ áp cho lần chạy đó, không đổi chính sách của máy. Bộ cài tạo môi trường Python và trạm `workspace/`, rồi gộp server `powerbi-mcp-bridge` vào `%APPDATA%\Claude\claude_desktop_config.json` (khoá `mcpServers`, dạng `command`/`args`/`env` như tài liệu MCP). Nó sao lưu file cũ thành `.bak.*` trước khi ghi, giữ các server và thiết lập khác, và từ chối ghi đè nếu đã có server cùng tên trỏ checkout khác. `-Hosts claude` (Claude Code) **không** tự đăng ký Claude Desktop; cần cả hai thì cài bằng `-Hosts claude,claude-desktop` (chạy được cả qua `-File`), còn `doctor.ps1`/`uninstall.ps1` qua `-File` thì chạy riêng cho từng host.
+`-ExecutionPolicy Bypass` chỉ áp cho lần chạy đó, không đổi chính sách của máy. Bộ cài tạo môi trường Python và trạm `workspaces/`, rồi gộp server `powerbi-mcp-bridge` vào `%APPDATA%\Claude\claude_desktop_config.json` (khoá `mcpServers`, dạng `command`/`args`/`env` như tài liệu MCP). Nó sao lưu file cũ thành `.bak.*` trước khi ghi, giữ các server và thiết lập khác, và từ chối ghi đè nếu đã có server cùng tên trỏ checkout khác. `-Hosts claude` (Claude Code) **không** tự đăng ký Claude Desktop; cần cả hai thì cài bằng `-Hosts claude,claude-desktop` (chạy được cả qua `-File`), còn `doctor.ps1`/`uninstall.ps1` qua `-File` thì chạy riêng cho từng host.
 
 ## Khởi động lại và kiểm tra
 

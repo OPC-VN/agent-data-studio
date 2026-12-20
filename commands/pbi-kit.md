@@ -10,7 +10,7 @@ Dựng bộ template kit từ báo cáo Power BI: $ARGUMENTS
 
 ## Luồng
 
-1. `knowledge_status` — chưa thiết lập thì theo `commands/pbi-setup.md` trong repo. Trạm đang dùng là `workspace/` hoặc `ADS_DATA`.
+1. `knowledge_status` — chưa thiết lập thì theo `commands/pbi-setup.md` trong repo. Trạm đang dùng là `workspaces/` hoặc `ADS_DATA`.
 
 2. Xác định `report_path` từ tham số: file `.pbip` hoặc folder `*.Report`.
    File `.pbix` → **KHÔNG** quét được: bảo user `Save As` sang `.pbip` (Power BI Desktop →

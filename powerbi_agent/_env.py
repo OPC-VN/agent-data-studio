@@ -1,7 +1,7 @@
 """Hợp đồng env: config.env, credential và dữ liệu tách khỏi mã nguồn.
 
 Engine chọn ADS_DATA, binding của bộ cài hoặc bộ phân giải station_resolve.py.
-Chế độ basic dùng workspace/ trong checkout. Git bỏ qua toàn bộ thư mục này.
+Chế độ basic dùng workspaces/ trong checkout. Git bỏ qua toàn bộ thư mục này.
 Mã nguồn không được đọc dữ liệu từ thư mục package hoặc site-packages.
 """
 
@@ -66,7 +66,7 @@ def _validated_station(path: str, *, external_only: bool = False) -> str:
     lexical = os.path.abspath(_local_path(path))
     real = os.path.realpath(lexical)
     repo = os.path.realpath(_PKG_PARENT)
-    workspace = os.path.join(repo, "workspace")
+    workspace = os.path.join(repo, "workspaces")
     try:
         in_repo = _inside_by_identity(lexical, repo) or _inside_by_identity(real, repo)
         in_workspace = (
@@ -153,7 +153,16 @@ def data_dir() -> str:
         ".env", "knowledge.config.json", "policy.json"
     )):
         raise RuntimeError("Phát hiện cấu hình dữ liệu đời cũ ở source; chọn ADS_DATA rồi chạy lại installer trước khi mở phiên mới.")
-    return bound or _resolved_data_dir() or _validated_station(os.path.join(_PKG_PARENT, "workspace"))
+    chosen = bound or _resolved_data_dir()
+    if chosen:
+        return chosen
+    # Trạm basic đổi tên workspace/ → workspaces/ (0.11.0). Còn thư mục tên cũ mà chưa có tên mới thì dừng:
+    # không tạo trạm rỗng bên cạnh, để dữ liệu không bị tách đôi; installer đổi tên một lần.
+    if (os.path.isdir(os.path.join(_PKG_PARENT, "workspace"))
+            and not os.path.exists(os.path.join(_PKG_PARENT, "workspaces"))):
+        raise RuntimeError("Trạm basic còn tên cũ workspace/; chạy lại installer để đổi thành workspaces/ "
+                           "trước khi mở phiên mới.")
+    return _validated_station(os.path.join(_PKG_PARENT, "workspaces"))
 
 
 def env_file() -> str:

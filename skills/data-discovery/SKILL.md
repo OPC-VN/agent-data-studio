@@ -30,7 +30,7 @@ Trọn gói: `workflows/data-to-report.md` (gốc repo).
 - **Bắt buộc** — đọc kinh nghiệm cũ trong Knowledge Dir **trước khi** hỏi user.
 - **Bắt buộc** — hỏi ngược có phương án + khuyến nghị; điều user không biết → tự quyết theo mặc định ngành và ghi **Giả định**.
 - **Bắt buộc** — hỏi cột nhạy cảm (PII) ngay từ đầu; ghi vào tài liệu để `pbi-analysis` khai `policy.json`.
-- **Bắt buộc** — mọi đầu ra ghi vào `<trạm>/projects/<slug>/`; basic dùng `workspace/` bị Git bỏ qua, trạm riêng dùng `ADS_DATA` ngoài repo.
+- **Bắt buộc** — mọi đầu ra ghi vào `<trạm>/projects/<slug>/`; basic dùng `workspaces/` bị Git bỏ qua, trạm riêng dùng `ADS_DATA` ngoài repo.
 - **Ưu tiên** — nhân bản bộ mẫu `templates/documents/` (gốc repo) rồi thay nội dung, thay vì viết từ trắng.
 - **Ưu tiên** — mindmap nguồn là khối mermaid trong `.md`; HTML chỉ là bản xem sinh lại.
 - **Tránh** — phỏng vấn thụ động ("bạn cần gì?"); hỏi rời rạc từng câu nhiều vòng.

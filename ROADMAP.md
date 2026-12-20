@@ -4,7 +4,7 @@
 > Antigravity · mọi MCP client) làm việc **trực tiếp và đúng chuẩn** với Power BI — từ Power Query
 > đến trang báo cáo hoàn thiện — với chính sách an toàn dữ liệu enforce ở tầng server.
 >
-> Trạng thái: 0.7.1 — 16 tool (đọc + ghi model qua TOM + template engine) + 9 skill; chạy thẳng từ checkout, dữ liệu và tri thức nằm ở trạm dữ liệu (`workspace/` hoặc `ADS_DATA`); bộ cài / doctor / update / gỡ cho Claude Code · Codex · Antigravity, và Claude Desktop ở dạng chỉ MCP; cài bằng một prompt copy-dán theo `INSTALL.md`. Chưa đạt Definition of Done v1.0 (mục 4) → tiếp tục theo roadmap dưới đây.
+> Trạng thái: 0.7.1 — 16 tool (đọc + ghi model qua TOM + template engine) + 9 skill; chạy thẳng từ checkout, dữ liệu và tri thức nằm ở trạm dữ liệu (`workspaces/` hoặc `ADS_DATA`); bộ cài / doctor / update / gỡ cho Claude Code · Codex · Antigravity, và Claude Desktop ở dạng chỉ MCP; cài bằng một prompt copy-dán theo `INSTALL.md`. Chưa đạt Definition of Done v1.0 (mục 4) → tiếp tục theo roadmap dưới đây.
 
 ---
 

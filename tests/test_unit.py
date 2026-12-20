@@ -561,7 +561,7 @@ class TestOutputsStayOutsideRepo:
     def test_allows_only_basic_workspace_inside_repo(self):
         from powerbi_agent import knowledge as kn
         repo = os.path.dirname(os.path.dirname(os.path.abspath(kn.__file__)))
-        workspace = os.path.join(repo, "workspace")
+        workspace = os.path.join(repo, "workspaces")
         assert kn.ensure_outside_repo(os.path.join(workspace, "projects", "demo")) == os.path.join(
             workspace, "projects", "demo")
         with pytest.raises(ValueError):
@@ -781,8 +781,28 @@ def test_env_data_dir_follows_ads_data(monkeypatch, tmp_path):
         with pytest.raises(RuntimeError, match="cấu hình dữ liệu đời cũ"):
             _env.data_dir()
     else:
-        assert _env.data_dir() == os.path.join(_env._PKG_PARENT, "workspace")
+        assert _env.data_dir() == os.path.join(_env._PKG_PARENT, "workspaces")
 
+
+def test_data_dir_refuses_legacy_basic_workspace_until_renamed(monkeypatch, tmp_path):
+    """0.11.0 đổi trạm basic workspace/ → workspaces/: còn tên cũ mà chưa có tên mới thì dừng, không
+    trả về trạm rỗng bên cạnh (dữ liệu tách đôi); có tên mới rồi thì dùng tên mới."""
+    from powerbi_agent import _env
+
+    repo = tmp_path / "checkout"
+    for item in ("install.ps1", "mcp_server_powerbi.py"):
+        (repo / item).parent.mkdir(parents=True, exist_ok=True)
+        (repo / item).write_text("", encoding="utf-8")
+    (repo / "skills").mkdir()
+    (repo / "workspace" / "projects").mkdir(parents=True)
+    monkeypatch.setattr(_env, "_PKG_PARENT", str(repo))
+    monkeypatch.setattr(_env, "_BINDING_FILE", str(repo / ".ads-binding.json"))
+    monkeypatch.setattr(_env, "_resolved_data_dir", lambda: None)
+    monkeypatch.delenv("ADS_DATA", raising=False)
+    with pytest.raises(RuntimeError, match="tên cũ workspace/"):
+        _env.data_dir()
+    (repo / "workspace").rename(repo / "workspaces")
+    assert os.path.normcase(_env.data_dir()) == os.path.normcase(os.path.realpath(repo / "workspaces"))
 
 def test_env_secrets_file_default_and_override(monkeypatch, tmp_path):
     """Secret tách khỏi .env: mặc định $ADS_DATA/secrets.env, đổi bằng ADS_SECRETS_FILE."""
@@ -827,7 +847,7 @@ def test_station_rejects_workspace_junction_back_to_source(monkeypatch, tmp_path
 
     repo = tmp_path / "source"
     repo.mkdir()
-    workspace = repo / "workspace"
+    workspace = repo / "workspaces"
     try:
         workspace.symlink_to(repo, target_is_directory=True)
     except (OSError, NotImplementedError):

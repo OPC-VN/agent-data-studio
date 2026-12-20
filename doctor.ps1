@@ -168,7 +168,7 @@ if ($Hosts -contains 'codex' -or $Hosts -contains 'antigravity' -or $Hosts -cont
     elseif ($skillDirs.Count -eq 0) { Report FAIL skills 'No skills\<name>\SKILL.md found in the checkout.' }
     else { Report PASS skills "$($skillDirs.Count) skill(s) in skills\. Hosts read them through the plugin; whether it is installed is not checked here (INSTALL.md, Cài skill qua plugin)." }
 }
-$station = Join-Path $repoRoot 'workspace'
+$station = Join-Path $repoRoot 'workspaces'
 if (Test-Path -LiteralPath $binding -PathType Leaf) {
     try {
         $data = Get-Content -LiteralPath $binding -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -187,6 +187,9 @@ if (Test-Path -LiteralPath $binding -PathType Leaf) {
     } else { Report WARN station "OpcOS station has not been created: $opcosStation" }
 } elseif (Test-Path -LiteralPath $station -PathType Container) { Report PASS station 'Basic workspace exists.' }
 else { Report WARN station 'Basic workspace has not been created.' }
+if (Test-Path -LiteralPath (Join-Path $repoRoot 'workspace') -PathType Container) {
+    Report WARN station 'Legacy workspace\ folder found (renamed to workspaces\ in 0.11.0). Run install.ps1 to rename it.'
+}
 $venvPython = Join-Path (Resolve-AdsVenvRoot $repoRoot) 'Scripts\python.exe'
 $python = if (Test-Path -LiteralPath $venvPython -PathType Leaf) { $venvPython } elseif ($env:POWERBI_INSTALL_PYTHON) { $env:POWERBI_INSTALL_PYTHON } else { $null }
 if (-not $python -or -not (Test-Path -LiteralPath $python -PathType Leaf)) {

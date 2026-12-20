@@ -12,7 +12,7 @@ metadata:
 # pbi-knowledge — Knowledge OS (lối vào & lối ra của mọi dự án)
 
 ## Mục đích
-Giữ tri thức dự án trong **trạm dữ liệu** do engine chọn. Thứ tự là `ADS_DATA` (biến cũ còn nhận), liên kết đã lưu, rồi bộ phân giải v2 (`WS_AGENT_DATA_STUDIO`, cấu hình cục bộ, trạm OpcOS hoặc `workspace/` cho chế độ basic). Nạp kinh nghiệm cũ trước khi hỏi người dùng và đóng gói bài học tái dùng khi
+Giữ tri thức dự án trong **trạm dữ liệu** do engine chọn. Thứ tự là `ADS_DATA` (biến cũ còn nhận), liên kết đã lưu, rồi bộ phân giải v2 (`WS_AGENT_DATA_STUDIO`, cấu hình cục bộ, trạm OpcOS hoặc `workspaces/` cho chế độ basic). Nạp kinh nghiệm cũ trước khi hỏi người dùng và đóng gói bài học tái dùng khi
 kết thúc — để lần sau làm nhanh và đúng hơn.
 
 ## Trước / Sau trong chuỗi
@@ -27,7 +27,7 @@ Chuỗi đầy đủ: `workflows/data-to-report.md` (gốc repo). Lệnh: `comma
 
 ## Bắt buộc / Ưu tiên / Tránh
 - **Bắt buộc** — gọi `knowledge_status` trước luồng tri thức; nếu chưa có cấu trúc, chạy `setup_knowledge()` tại trạm mặc định. Chỉ hỏi đường dẫn khi người dùng muốn trạm ngoài hoặc cấu hình đang xung đột.
-- **Bắt buộc** — mọi file dự án ghi vào `<trạm>/projects/<slug>/`; với basic, `<trạm>` là `workspace/` bị Git bỏ qua. Không ghi dữ liệu vào phần source được Git theo dõi.
+- **Bắt buộc** — mọi file dự án ghi vào `<trạm>/projects/<slug>/`; với basic, `<trạm>` là `workspaces/` bị Git bỏ qua. Không ghi dữ liệu vào phần source được Git theo dõi.
 - **Bắt buộc** — `/pbi-new`: đọc `INDEX.md` + `TIMELINE.md` + `knowledge/` khớp domain **trước khi** hỏi user.
 - **Bắt buộc** — kit đưa vào repo công khai chỉ khi có quyền phân phối từng tài sản, `sanitize=True`, người dùng duyệt và kiểm lại không còn dữ liệu riêng; sanitize không thay thế quyền.
 - **Ưu tiên** — `/pbi-pack` giao agent `pbi-knowledge-curator` (host không có subagent → tự làm đúng quy trình của agent).
@@ -39,7 +39,7 @@ Chuỗi đầy đủ: `workflows/data-to-report.md` (gốc repo). Lệnh: `comma
 
 | Lệnh | Bước chính | Cổng kiểm |
 |---|---|---|
-| `/pbi-setup` | `knowledge_status` → basic dùng `setup_knowledge()` tại `workspace/`; trạm riêng dùng `setup_knowledge(path)` sau khi xác nhận đường ngoài repo | `knowledge_status` báo đúng trạm đã chọn |
+| `/pbi-setup` | `knowledge_status` → basic dùng `setup_knowledge()` tại `workspaces/`; trạm riêng dùng `setup_knowledge(path)` sau khi xác nhận đường ngoài repo | `knowledge_status` báo đúng trạm đã chọn |
 | `/pbi-new <tên>` | `init_project` → recall kinh nghiệm → [`data-discovery`](../data-discovery/SKILL.md) | Có `projects/<slug>/` + tóm tắt kinh nghiệm cũ |
 | `/pbi-scan <path>` | `.pbix` → bảo Save As `.pbip`; `distill_report_design` (+ `distill_model_schema`) | `design/` có REPORT_CATALOG + DESIGN + theme |
 | `/pbi-kit <path>` | Scan → user chốt trang → `distill_template` từng trang, `out_dir` khác nhau → README bộ + theme | Mỗi `<slug>/kit.json` tồn tại |

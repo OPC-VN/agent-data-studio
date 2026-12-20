@@ -2,7 +2,7 @@
 
 `sales-demo.csv` là dữ liệu tổng hợp tự tạo cho bài hướng dẫn, không lấy từ khách hàng hay báo cáo thật. Đơn vị doanh thu: VND; mỗi dòng là một tháng × vùng × nhóm hàng. Toàn bộ mẫu thuộc giấy phép MIT của repo.
 
-Trong folder repo, nhờ AI Agent: “Đọc `samples/sales-demo.csv` bằng skill `data-discovery` gốc trong repo. Kiểm chất lượng dữ liệu, tính tổng doanh thu theo tháng và lưu báo cáo ngắn vào `workspace/outputs/first-report.md`. Không cần Power BI Desktop.”
+Trong folder repo, nhờ AI Agent: “Đọc `samples/sales-demo.csv` bằng skill `data-discovery` gốc trong repo. Kiểm chất lượng dữ liệu, tính tổng doanh thu theo tháng và lưu báo cáo ngắn vào `workspaces/outputs/first-report.md`. Không cần Power BI Desktop.”
 
 Kết quả kiểm tay: 12 dòng, không ô trống, tổng 182 đơn hàng, doanh thu 20.350.000 VND. Agent cần tính từ CSV và đối chiếu con số này trước khi bàn giao.
 

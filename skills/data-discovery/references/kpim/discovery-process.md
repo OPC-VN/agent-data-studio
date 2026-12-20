@@ -9,7 +9,7 @@ updated: 2026-09-17
 Nguyên tắc: **Chuẩn hoá trước — Tự động hoá sau — Phân tích sau cùng.** Không gắn với công cụ BI: làm được
 khi chưa có Power BI; bàn giao cho `pbi-model` (có Power BI) hoặc `data-mockup` (chưa có dữ liệu).
 
-Mọi đầu ra ghi vào `projects/<slug>/` của trạm dữ liệu (skill `pbi-knowledge`): `workspace/` bị Git loại trừ cho basic, hoặc trạm ngoài khi đã chọn.
+Mọi đầu ra ghi vào `projects/<slug>/` của trạm dữ liệu (skill `pbi-knowledge`): `workspaces/` bị Git loại trừ cho basic, hoặc trạm ngoài khi đã chọn.
 
 ## Pha −1 — KHỞI TẠO
 - `knowledge_status` → `init_project(<tên>)` (hoặc `/pbi-new`).

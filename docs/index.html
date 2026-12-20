@@ -180,7 +180,7 @@
         <span data-i18n="vi">Mã nguồn mở &nbsp;·&nbsp; <b>Truy vấn DAX qua policy của repo</b></span><span data-i18n="en">Open source &nbsp;·&nbsp; <b>DAX queries checked by repo policy</b></span>
       </span>
       <h1><span data-i18n="vi">Bắt đầu với AI và dữ liệu.<br><span class="hl">Đi từng bước tới Power BI.</span></span><span data-i18n="en">Start with AI and data.<br><span class="hl">Take clear steps to Power BI.</span></span></h1>
-      <p class="lead"><span data-i18n="vi">Một repo chứa engine, kỹ năng và hướng dẫn. Cài bằng ứng dụng AI bạn đang dùng, thử ngay với dữ liệu mẫu, rồi nối báo cáo Power BI khi bạn sẵn sàng. Công việc cá nhân ở <b>workspace/</b> và được Git bỏ qua.</span><span data-i18n="en">One repo contains the engine, skills, and guide. Install with the AI app you already use, try the sample data, then connect Power BI when ready. Your work stays in the Git-ignored <b>workspace/</b>.</span></p>
+      <p class="lead"><span data-i18n="vi">Một repo chứa engine, kỹ năng và hướng dẫn. Cài bằng ứng dụng AI bạn đang dùng, thử ngay với dữ liệu mẫu, rồi nối báo cáo Power BI khi bạn sẵn sàng. Công việc cá nhân ở <b>workspaces/</b> và được Git bỏ qua.</span><span data-i18n="en">One repo contains the engine, skills, and guide. Install with the AI app you already use, try the sample data, then connect Power BI when ready. Your work stays in the Git-ignored <b>workspaces/</b>.</span></p>
       <p style="margin-top:14px;font-size:14px;color:var(--muted)"><span data-i18n="vi">Mã nguồn mở · Cài đặt và Power BI Desktop trên Windows.</span><span data-i18n="en">Open source · Windows setup and Power BI Desktop.</span></p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="install/">
@@ -283,7 +283,7 @@
       <div class="feat reveal">
         <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div>
         <span class="ig-tag c-mute"><svg class="ig-ico" aria-hidden="true"><use href="#i-loop"/></svg>Vòng sau</span><h3>Tri thức dự án, dùng lại khi cần</h3>
-        <p>Ghi chú và kết quả nằm trong <code class="inline">workspace/knowledge/</code> ở chế độ mặc định. Nếu bạn dùng trạm riêng qua <code class="inline">ADS_DATA</code>, tri thức được lưu tại trạm đó.</p>
+        <p>Ghi chú và kết quả nằm trong <code class="inline">workspaces/knowledge/</code> ở chế độ mặc định. Nếu bạn dùng trạm riêng qua <code class="inline">ADS_DATA</code>, tri thức được lưu tại trạm đó.</p>
         <span class="kbd">knowledge_status · distill_report_design</span>
       </div>
       <div class="feat reveal">
@@ -463,12 +463,12 @@
     <div class="sec-head reveal">
       <span class="eyebrow"><span class="dot"></span>Cấu trúc repo</span>
       <h2>Source và nơi làm việc, cùng một chỗ</h2>
-      <p>Người mới chỉ cần mở folder repo trong AI host. Skill và công cụ lấy từ source; kết quả cá nhân được lưu trong <code class="inline">workspace/</code> và Git bỏ qua folder này.</p>
+      <p>Người mới chỉ cần mở folder repo trong AI host. Skill và công cụ lấy từ source; kết quả cá nhân được lưu trong <code class="inline">workspaces/</code> và Git bỏ qua folder này.</p>
     </div>
     <div class="layers reveal">
       <div class="layer"><span class="lnum">SOURCE</span><div><h3>skills/ · powerbi_agent/ · scripts/</h3><p>Kỹ năng, engine, công cụ cài và kiểm tra. Bốn host cùng dùng source này; Claude Desktop (tab chat) chỉ dùng phần MCP.</p></div></div>
       <div class="layer"><span class="lnum">HOST</span><div><h3>plugin agent-data-studio</h3><p>Codex, Antigravity và Claude Code đọc skill trong skills/ qua plugin đã cài; Claude Desktop không nạp skill. Xác nhận khả năng nạp trong từng host sau cài.</p></div></div>
-      <div class="layer"><span class="lnum">WORK</span><div><h3>workspace/projects/ · knowledge/ · outputs/</h3><p>Nơi lưu dữ liệu công việc mặc định. Trạm riêng ngoài repo được hỗ trợ qua <code class="inline">ADS_DATA</code>.</p></div></div>
+      <div class="layer"><span class="lnum">WORK</span><div><h3>workspaces/projects/ · knowledge/ · outputs/</h3><p>Nơi lưu dữ liệu công việc mặc định. Trạm riêng ngoài repo được hỗ trợ qua <code class="inline">ADS_DATA</code>.</p></div></div>
     </div>
   </div>
 </section>
@@ -482,7 +482,7 @@
       <p>Dán một yêu cầu vào Codex, Claude Code, Claude Desktop hoặc Google Antigravity. Agent hỏi bạn trước khi cài thêm phần mềm, rồi cài, kiểm tra và báo lại. Mở lại AI trong repo, rồi thử một yêu cầu với dữ liệu mẫu.</p>
       <div class="req"><ul>
         <li><span class="ic"><svg class="ig-ico" aria-hidden="true" style="width:14px;height:14px;stroke-width:2.4"><use href="#i-check"/></svg></span><span><b>Source:</b> engine, scripts và skills đều nằm trong repo.</span></li>
-        <li><span class="ic"><svg class="ig-ico" aria-hidden="true" style="width:14px;height:14px;stroke-width:2.4"><use href="#i-check"/></svg></span><span><b>Trạm mặc định:</b> <code class="inline">workspace/</code> trong repo, bị Git bỏ qua.</span></li>
+        <li><span class="ic"><svg class="ig-ico" aria-hidden="true" style="width:14px;height:14px;stroke-width:2.4"><use href="#i-check"/></svg></span><span><b>Trạm mặc định:</b> <code class="inline">workspaces/</code> trong repo, bị Git bỏ qua.</span></li>
         <li><span class="ic"><svg class="ig-ico" aria-hidden="true" style="width:14px;height:14px;stroke-width:2.4"><use href="#i-check"/></svg></span><span><b>Việc đầu tiên:</b> mở <code class="inline">samples/sales-demo.csv</code> cùng AI.</span></li>
       </ul></div>
       <p style="margin-top:22px"><a class="btn btn-primary" href="install/">Lấy yêu cầu cài đặt</a> <a class="btn btn-ghost" href="about/">Đọc Giới thiệu</a></p>
