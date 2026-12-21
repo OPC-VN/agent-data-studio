@@ -138,6 +138,11 @@ def test_install_uses_changed_map_target(station_case, root_env):
     result = _run(source, env)
 
     assert result.returncode == 0, result.stdout + result.stderr
+    # Dòng "[i] Trạm dữ liệu: …" có thể mất dấu tùy bảng mã PowerShell.
+    stdout = result.stdout.replace("\\", "/")
+    target_suffix = f": {moved.as_posix()}"
+    assert any(line.startswith("[i] ") and line.endswith(target_suffix) for line in stdout.splitlines()), result.stdout
+    assert default.as_posix() not in stdout, result.stdout
     assert json.loads((source / ".ads-binding.json").read_text(encoding="utf-8")) == {"station_root": str(moved)}
     assert (moved / "config.env").is_file()
     assert not default.exists()
