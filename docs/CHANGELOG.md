@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.1 — 2026-12-21 — Đồng bộ khuôn trạm
+
+- Đồng bộ khuôn `scripts/station_resolve.py` từ create-repo (OpcOS SPR-232): `--help` không vỡ khi console không UTF-8; `studio.local.json#station` nhận đường tương đối (giải theo gốc repo) và `~`; API trong tiến trình có `ignore_station_env`.
+
 ## 0.11.0 — 2026-12-20 — Trạm basic đổi tên thành `workspaces/`
 
 - Chế độ basic (cài riêng, không chọn trạm) lưu ở `workspaces/` trong checkout, cùng tên với các repo OpcOS khác; trước đây là `workspace/`.

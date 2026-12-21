@@ -14,7 +14,7 @@ from powerbi_agent import _env
 
 REPO = Path(__file__).resolve().parents[1]
 RESOLVER = REPO / "scripts" / "station_resolve.py"
-TEMPLATE_SHA256 = "edaa388e7debc5f1cc78cc7bf3f28b84e46032aefb71f1abaf7e471dd5c200fe"
+TEMPLATE_SHA256 = "10c4f71358dcaaba2dc142847fbcf86d085f7771c98a69d5d7689aa3ff6ff91d"
 MANIFEST = {
     "version": 2,
     "repo_key": "agent-data-studio",
