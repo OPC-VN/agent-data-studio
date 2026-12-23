@@ -23,7 +23,7 @@ A step-by-step starter in Vietnamese is in [START-HERE.md](START-HERE.md).
 | Tables, relationships, DAX | Power BI modelling |
 | Page layout and visuals | report design, then report build |
 | Check numbers or an existing report | analysis or review |
-| Publish to Microsoft Fabric | publish (each step is confirmed with you) |
+| Publish to Microsoft Fabric | publish (each step is confirmed with you; not yet tried on a real Fabric workspace) |
 
 ## Your data
 

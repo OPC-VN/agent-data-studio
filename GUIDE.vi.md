@@ -23,7 +23,7 @@ Hướng dẫn từng bước cho người mới: [START-HERE.md](START-HERE.md)
 | Bảng, quan hệ, DAX | mô hình Power BI |
 | Bố cục trang và biểu đồ | thiết kế rồi dựng báo cáo |
 | Kiểm số hoặc rà báo cáo có sẵn | phân tích hoặc review |
-| Đưa lên Microsoft Fabric | publish (xác nhận với bạn từng bước) |
+| Đưa lên Microsoft Fabric | publish (xác nhận với bạn từng bước; chưa chạy thử trên workspace Fabric thật) |
 
 ## Dữ liệu của bạn
 

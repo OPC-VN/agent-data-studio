@@ -11,7 +11,7 @@ Agent Data Studio gives AI agents a shared set of data analysis skills, scripts 
 - **Integrated in OpcOS:** Follow OpcOS workspace rules; the working station resolves automatically via `OPCOS_WORKSPACES` and `workspace.station.json` (`ws-resolve`), keeping all working data outside the repository.
 - **Standalone (without OpcOS):** Ignore OpcOS integration and follow [INSTALL.md](INSTALL.md); runtime dependencies and station outputs stay self-contained under your own local station folder.
 
-[User guide](INSTALL.md) · [Ecosystem role](ECOSYSTEM.md) · [Explore OpcOS](https://opc-os.one/)
+[Install guide](INSTALL.md) · [User guide](GUIDE.md) · [Ecosystem role](ECOSYSTEM.md) · [Explore OpcOS](https://opc-os.one/)
 
 ## Install — paste one prompt into your AI app
 
