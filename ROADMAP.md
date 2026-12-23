@@ -94,7 +94,7 @@ Kèm: installer in-place 3 host (`install.ps1`), CLI debug (`scripts/cli.py`), s
 ### M4 — Sản phẩm hóa
 
 - [ ] Docs song ngữ (README EN + VI) · demo GIF/video · ví dụ end-to-end (CSV → model → 2 trang báo cáo theo kit).
-- [x] Versioned release + CHANGELOG — tag + GitHub Release từ v0.7.0, ghi chú ở `docs/CHANGELOG.md`.
+- [x] Versioned release + CHANGELOG — tag + GitHub Release từ v0.7.0, ghi chú ở `CHANGELOG.md`.
 - [ ] (Cân nhắc) Đăng MCP registry/marketplace cộng đồng.
 
 ### M5 — Knowledge OS: dự án, tri thức, timeline — ✅ CORE XONG 2026-07-14 (v0.3.0)

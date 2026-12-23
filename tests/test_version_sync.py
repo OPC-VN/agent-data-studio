@@ -1,6 +1,6 @@
 """Một số phiên bản cho mọi manifest phát hành.
 
-Bump version phải đổi đủ năm chỗ cùng lúc và có mục tương ứng ở đầu `docs/CHANGELOG.md`;
+Bump version phải đổi đủ năm chỗ cùng lúc và có mục tương ứng ở đầu `CHANGELOG.md`;
 lệch một chỗ thì marketplace, gói Python và ghi chú phát hành nói ba phiên bản khác nhau.
 """
 
@@ -39,7 +39,7 @@ def test_all_manifests_share_one_version():
 
 def test_changelog_leads_with_current_version():
     version = next(iter(manifest_versions().values()))
-    first = re.search(r"^## (\S+)", read("docs/CHANGELOG.md"), re.MULTILINE)
+    first = re.search(r"^## (\S+)", read("CHANGELOG.md"), re.MULTILINE)
     assert first and first.group(1) == version, (
-        f"Mục đầu docs/CHANGELOG.md phải là {version}, đang là {first.group(1) if first else None}"
+        f"Mục đầu CHANGELOG.md phải là {version}, đang là {first.group(1) if first else None}"
     )
