@@ -11,7 +11,7 @@ Agent Data Studio là bộ công cụ và hướng dẫn để làm việc với
 - **Khi cài tích hợp trong OpcOS:** Đọc và tuân thủ quy tắc OpcOS; thư mục trạm phân giải tự động qua `OPCOS_WORKSPACES` và `workspace.station.json` (`ws-resolve`), tách hẳn dữ liệu khỏi mã nguồn.
 - **Khi cài riêng lẻ (không có OpcOS):** Bỏ qua phần OpcOS, chỉ đọc và làm theo [INSTALL.md](INSTALL.md) cùng cấu trúc trạm độc lập của chính repo này.
 
-[Hướng dẫn chi tiết](INSTALL.md) · [Vai trò hệ sinh thái](ECOSYSTEM.md) · [Tìm hiểu OpcOS](https://opc-os.one/)
+[Hướng dẫn cài](INSTALL.md) · [Hướng dẫn dùng](GUIDE.vi.md) · [Vai trò hệ sinh thái](ECOSYSTEM.md) · [Tìm hiểu OpcOS](https://opc-os.one/)
 
 ## Cài đặt — dán một yêu cầu vào ứng dụng AI của bạn
 
