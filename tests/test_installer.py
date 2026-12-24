@@ -11,31 +11,6 @@ import pytest
 REPO = Path(__file__).resolve().parents[1]
 
 
-@pytest.fixture
-def source_fixture(tmp_path):
-    """Tạo source tối thiểu, không chép credential/config của máy."""
-    source = tmp_path / "source"
-    source.mkdir()
-    for name in ("install.ps1", "mcp_server_powerbi.py", ".gitignore"):
-        shutil.copy2(REPO / name, source / name)
-    (source / ".env.example").write_text("POWERBI_AGGREGATE_ONLY=1\n", encoding="utf-8")
-    (source / "scripts").mkdir()
-    for name in ("ads-venv.ps1", "opcos-station.ps1"):
-        shutil.copy2(REPO / "scripts" / name, source / "scripts" / name)
-    for skill in (REPO / "skills").iterdir():
-        if skill.is_dir() and (skill / "SKILL.md").exists():
-            target = source / "skills" / skill.name
-            target.mkdir(parents=True)
-            (target / "SKILL.md").write_text(
-                f"---\nname: {skill.name}\ndescription: Test skill.\n---\n", encoding="utf-8"
-            )
-    for command in (REPO / "commands").glob("pbi-*.md"):
-        target = source / "commands" / command.name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text("---\ndescription: Test command.\n---\n", encoding="utf-8")
-    return source
-
-
 def run_install(source: Path, *, ads_data: str | None = None, only_plugin: bool = False):
     env = os.environ.copy()
     for name in ("ADS_DATA", "POWERBI_PROJECT_DIR", "POWERBI_POLICY_FILE", "POWERBI_AUDIT_DIR"):

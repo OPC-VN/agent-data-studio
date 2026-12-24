@@ -10,7 +10,6 @@ import tomllib
 
 import pytest
 
-from test_installer import source_fixture  # noqa: F401 (shared synthetic source fixture)
 
 REPO = Path(__file__).resolve().parents[1]
 

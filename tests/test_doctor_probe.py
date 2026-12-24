@@ -15,49 +15,16 @@ from pathlib import Path
 
 import pytest
 
+from conftest import _copy_doctor
+
 REPO = Path(__file__).resolve().parents[1]
 POWERSHELL = shutil.which("powershell") or shutil.which("pwsh")
 
-NO_INSTANCE_DISCOVERY = (
-    '"""Bản giả cho test: máy không có Power BI Desktop nào đang mở."""\n'
-    "from pathlib import Path\n\n\n"
-    "def find_active_pbi_ports():\n"
-    "    Path(__file__).with_name('discovery-called.txt').write_text('1', encoding='utf-8')\n"
-    "    return []\n"
-)
 # v0.7.1 WP-C: 7 dòng `prereq` (PowerShell, ExecutionPolicy, Git, Python, ADOMD.NET, Node, az) đứng TRƯỚC
 # các dòng cũ; thứ tự/nhãn các dòng cũ giữ nguyên.
 PREREQ_AREAS = ["prereq"] * 7
 DEFAULT_AREAS = PREREQ_AREAS + ["source", "skills", "station", "python", "import", "driver", "syntax",
                                 "startup", "connection", "mcp", "host"]
-
-
-def _copy_doctor(source):
-    shutil.copy2(REPO / "doctor.ps1", source / "doctor.ps1")
-    (source / "scripts").mkdir(exist_ok=True)
-    for name in ("ads-venv.ps1", "opcos-station.ps1"):
-        shutil.copy2(REPO / "scripts" / name, source / "scripts" / name)
-
-
-@pytest.fixture
-def doctor_checkout(tmp_path):
-    source = tmp_path / "checkout có dấu"
-    source.mkdir()
-    _copy_doctor(source)
-    (source / "mcp_server_powerbi.py").write_text("pass\n", encoding="utf-8")
-    shutil.copytree(REPO / "powerbi_agent", source / "powerbi_agent",
-                    ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-    (source / "powerbi_agent" / "discovery.py").write_text(NO_INSTANCE_DISCOVERY, encoding="utf-8")
-    (source / "skills" / "pbi-model").mkdir(parents=True)
-    (source / "skills" / "pbi-model" / "SKILL.md").write_text("---\nname: pbi-model\ndescription: d\n---\n", encoding="utf-8")
-    profile = tmp_path / "profile"
-    profile.mkdir()
-    env = os.environ.copy()
-    env.pop("ADOMD_LIB_DIR", None)
-    env["USERPROFILE"] = str(profile)
-    env["POWERBI_INSTALL_PYTHON"] = sys.executable
-    env["PYTHONDONTWRITEBYTECODE"] = "1"
-    return source, env
 
 
 def _doctor(source, env, *extra, hosts="codex"):

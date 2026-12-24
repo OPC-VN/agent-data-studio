@@ -10,9 +10,6 @@ from pathlib import Path
 
 import pytest
 
-from test_doctor_probe import doctor_checkout as doctor_source  # noqa: F401
-from test_installer import source_fixture as installer_source  # noqa: F401
-
 
 REPO = Path(__file__).resolve().parents[1]
 MANIFEST = json.loads((REPO / "workspace.station.json").read_text(encoding="utf-8-sig"))
@@ -67,8 +64,8 @@ def _set_station(base, relative):
 
 
 @pytest.fixture
-def station_case(installer_source):
-    source = installer_source
+def station_case(source_fixture):
+    source = source_fixture
     # Dùng dấu cách để kiểm cách truyền đường dẫn resolver và manifest cho tiến trình Python.
     checkout = source.with_name("test checkout")
     source.rename(checkout)
@@ -254,8 +251,8 @@ def test_local_station_link_without_opcos_env(station_case, entrypoint):
     ("workspace.station.json", "WS_BAD_MANIFEST:"),
     ("system/operations/lib/ws_resolve.py", "WS_BAD_CONFIG:"),
 ])
-def test_doctor_warns_and_continues_when_resolution_fails(doctor_source, tmp_path, missing, expected):
-    source, env = doctor_source
+def test_doctor_warns_and_continues_when_resolution_fails(doctor_checkout, tmp_path, missing, expected):
+    source, env = doctor_checkout
     opcos = tmp_path / "fake OpcOS"
     fake_opcos_station(opcos, source)
     env.pop("ADS_DATA", None)
