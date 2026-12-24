@@ -14,7 +14,6 @@ from pathlib import Path
 
 import pytest
 
-from test_installer import source_fixture  # noqa: F401 (nguồn giả dùng chung)
 from test_station_resolver import fake_opcos_station
 
 REPO = Path(__file__).resolve().parents[1]

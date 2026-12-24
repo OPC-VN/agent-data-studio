@@ -11,9 +11,13 @@ tiến trình con kế thừa trạm tạm qua `os.environ.copy()`.
 
 import os
 import shutil
+import sys
 import tempfile
+from pathlib import Path
 
 import pytest
+
+REPO = Path(__file__).resolve().parents[1]
 
 # Biến đường dẫn có thể kéo engine ra khỏi trạm tạm (chọn trạm, dự án, audit, policy...).
 _PATH_OVERRIDES = (
@@ -63,6 +67,69 @@ def _isolated_powershell_cache(tmp_path_factory):
     with pytest.MonkeyPatch.context() as patch:
         patch.setenv("PSModuleAnalysisCachePath", str(cache))
         yield
+
+
+# Fixture dùng chung giữa nhiều tệp test.
+@pytest.fixture
+def source_fixture(tmp_path):
+    """Tạo source tối thiểu, không chép credential/config của máy."""
+    source = tmp_path / "source"
+    source.mkdir()
+    for name in ("install.ps1", "mcp_server_powerbi.py", ".gitignore"):
+        shutil.copy2(REPO / name, source / name)
+    (source / ".env.example").write_text("POWERBI_AGGREGATE_ONLY=1\n", encoding="utf-8")
+    (source / "scripts").mkdir()
+    for name in ("ads-venv.ps1", "opcos-station.ps1"):
+        shutil.copy2(REPO / "scripts" / name, source / "scripts" / name)
+    for skill in (REPO / "skills").iterdir():
+        if skill.is_dir() and (skill / "SKILL.md").exists():
+            target = source / "skills" / skill.name
+            target.mkdir(parents=True)
+            (target / "SKILL.md").write_text(
+                f"---\nname: {skill.name}\ndescription: Test skill.\n---\n", encoding="utf-8"
+            )
+    for command in (REPO / "commands").glob("pbi-*.md"):
+        target = source / "commands" / command.name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text("---\ndescription: Test command.\n---\n", encoding="utf-8")
+    return source
+
+
+NO_INSTANCE_DISCOVERY = (
+    '"""Bản giả cho test: máy không có Power BI Desktop nào đang mở."""\n'
+    "from pathlib import Path\n\n\n"
+    "def find_active_pbi_ports():\n"
+    "    Path(__file__).with_name('discovery-called.txt').write_text('1', encoding='utf-8')\n"
+    "    return []\n"
+)
+
+
+def _copy_doctor(source):
+    shutil.copy2(REPO / "doctor.ps1", source / "doctor.ps1")
+    (source / "scripts").mkdir(exist_ok=True)
+    for name in ("ads-venv.ps1", "opcos-station.ps1"):
+        shutil.copy2(REPO / "scripts" / name, source / "scripts" / name)
+
+
+@pytest.fixture
+def doctor_checkout(tmp_path):
+    source = tmp_path / "checkout có dấu"
+    source.mkdir()
+    _copy_doctor(source)
+    (source / "mcp_server_powerbi.py").write_text("pass\n", encoding="utf-8")
+    shutil.copytree(REPO / "powerbi_agent", source / "powerbi_agent",
+                    ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    (source / "powerbi_agent" / "discovery.py").write_text(NO_INSTANCE_DISCOVERY, encoding="utf-8")
+    (source / "skills" / "pbi-model").mkdir(parents=True)
+    (source / "skills" / "pbi-model" / "SKILL.md").write_text("---\nname: pbi-model\ndescription: d\n---\n", encoding="utf-8")
+    profile = tmp_path / "profile"
+    profile.mkdir()
+    env = os.environ.copy()
+    env.pop("ADOMD_LIB_DIR", None)
+    env["USERPROFILE"] = str(profile)
+    env["POWERBI_INSTALL_PYTHON"] = sys.executable
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    return source, env
 
 
 def pytest_unconfigure(config):

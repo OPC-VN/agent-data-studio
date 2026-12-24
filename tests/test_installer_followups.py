@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from test_installer import run_install, source_fixture  # noqa: F401 (fixture dùng chung)
+from test_installer import run_install
 from test_installer_host import _install
 
 pytestmark = pytest.mark.skipif(sys.platform != "win32", reason="installer chạy trên Windows")

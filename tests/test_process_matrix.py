@@ -17,7 +17,7 @@ import threading
 
 import pytest
 
-from test_installer import run_install, source_fixture  # noqa: F401 (shared synthetic source fixture)
+from test_installer import run_install
 
 REPO = Path(__file__).resolve().parents[1]
 # Biến có thể đổi trạm/đường dẫn của tiến trình con; mỗi ca tự đặt đúng biến nó cần.
