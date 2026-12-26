@@ -1,6 +1,6 @@
 ---
 name: pbi-analysis
-description: "Query and explore Power BI data safely: run aggregate DAX against Power BI Desktop or Service through the studio engine, discover tables/columns/measures, check numbers before design, choose the lightest tool tier (CLI, skill, studio MCP, Microsoft Modeling MCP), and respect the aggregate-only, PII and audit policy. Use when: list open reports, run a DAX query, connect read-only to a source database to list its tables or inspect source metadata, inspect model metadata with INFO functions, answer a data question from a model, ADOMD connection errors, decide which Power BI tool to call. Not: business discovery and project documents -> data-discovery; creating or fixing measures, relationships, Power Query -> pbi-model; page layout -> pbi-design / pbi-build; formal review of SQL/DAX/model -> pbi-review."
+description: "Query and explore Power BI data safely: aggregate-only DAX on Desktop or Service, table, column and measure discovery, PII and audit policy. Use when: list open reports, run a DAX query, answer a data question from a model, read source database or model metadata (read-only), fix ADOMD connection errors, choose a Power BI tool. Not: project documents -> data-discovery; changing measures, relationships or Power Query -> pbi-model; page layout -> pbi-design; formal review -> pbi-review."
 metadata:
   group: powerbi
   chain_position: 3

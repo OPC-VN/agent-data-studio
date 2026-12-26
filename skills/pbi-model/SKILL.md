@@ -1,6 +1,6 @@
 ---
 name: pbi-model
-description: "Bring data into Power BI and model it: Power Query / M connections and transforms, star schema and date table, relationships, DAX measures and calculated columns in TMDL, naming and performance, and writing measures safely (TMDL when the .pbip is closed, TOM only to try formulas). Use when: connect a source, fix types or query folding, design fact/dimension tables, add or fix a measure, relationship or date table, tune DAX. Not: business discovery or project documents -> data-discovery; querying or exploring data under the safety policy -> pbi-analysis; report pages and visuals -> pbi-design / pbi-build; reviewing an existing model -> pbi-review; deploying to Fabric -> pbi-publish."
+description: "Bring data into Power BI and model it: Power Query / M, star schema, date table, relationships, DAX measures in TMDL (written only while the .pbip is closed). Use when: connect a source, fix types or query folding, design fact/dimension tables, add or fix a measure, calculated column or relationship, tune DAX. Not: requirements -> data-discovery; querying data -> pbi-analysis; report pages -> pbi-design / pbi-build; model review -> pbi-review; deploying -> pbi-publish."
 metadata:
   group: powerbi
   chain_position: 2
